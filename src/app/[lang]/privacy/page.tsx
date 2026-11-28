@@ -41,13 +41,22 @@ function Bs() {
           <b>Tehnički podaci.</b> Vrijeme zadnje aktivnosti, sesije za prijavu (token za obnovu čuvamo samo kao kriptografski otisak) i IP adresa u logovima servera.
         </li>
         <li>
+          <b>Statistika korištenja.</b> Da znamo kako se aplikacija koristi i šta da poboljšamo: platforma (Android / iOS) i verzija aplikacije, dani i broj ulazaka u
+          aplikaciju, odigrane partije po igri, prikazane reklame i koja su dugmad u prodavnici pritisnuta. Vezano je za tvoj nalog i briše se sa njim.
+        </li>
+        <li>
+          <b>Web stranica.</b> Brojimo posjete stranicama i odakle posjetioci dolaze (npr. pretraživač), bez kolačića. Za broj različitih posjetilaca server od IP adrese
+          i preglednika napravi otisak sa tajnom koja se mijenja svaki dan; IP adresu ne čuvamo, a otisak brišemo poslije dva dana. Ako preglednik šalje „Do Not
+          Track“ ili „Global Privacy Control“, posjetu ne brojimo.
+        </li>
+        <li>
           <b>Kupovine.</b> Kad kupiš nešto u aplikaciji (energija, pomoć, Bez reklama), plaćanje obavlja Google Play ili App Store. Mi dobijemo samo identifikator
-          kupovine, proizvod i vrijeme (preko usluge RevenueCat), nikad podatke o kartici.
+          kupovine, proizvod, cijenu i vrijeme (preko usluge RevenueCat), nikad podatke o kartici.
         </li>
         <li>
           <b>Reklame.</b> Aplikacija prikazuje reklame preko Google AdMoba: reklame za nagradu samo kad ih sam pokreneš i reklamu između partija (najviše svaka treća
           partija, nikad u rangiranim mečevima ni turnirima). Google za prikaz i mjerenje reklama koristi identifikator za oglašavanje, podatke o uređaju i IP adresu,
-          po svojim pravilima. Mi od toga dobijemo samo potvrdu da je reklama za nagradu odgledana.
+          po svojim pravilima. Mi od toga dobijemo samo potvrdu da je reklama za nagradu odgledana (i broj prikazanih reklama između partija).
         </li>
       </ul>
       <p>
@@ -139,13 +148,22 @@ function En() {
           <b>Technical data.</b> Last activity time, sign-in sessions (we only store a cryptographic hash of the refresh token) and the IP address in server logs.
         </li>
         <li>
+          <b>Usage statistics.</b> To learn how the app is used and what to improve: platform (Android / iOS) and app version, the days and number of times you open the
+          app, games played per game, ads shown and which shop buttons were tapped. It is linked to your account and deleted with it.
+        </li>
+        <li>
+          <b>Website.</b> We count page visits and where visitors come from (e.g. a search engine), without cookies. To count distinct visitors the server makes a hash
+          of the IP address and browser with a secret that changes every day; we do not store the IP address and delete the hash after two days. If your browser sends
+          “Do Not Track” or “Global Privacy Control”, the visit is not counted.
+        </li>
+        <li>
           <b>Purchases.</b> When you buy something in the app (energy, hints, No ads), Google Play or the App Store handles the payment. We only receive the purchase
-          identifier, product and time (through RevenueCat), never card details.
+          identifier, product, price and time (through RevenueCat), never card details.
         </li>
         <li>
           <b>Ads.</b> The app shows ads through Google AdMob: reward ads only when you start them, and an ad between games (at most every third game, never in ranked
           matches or tournaments). Google uses the advertising ID, device data and IP address to show and measure ads, under its own policies. We only receive a
-          confirmation that a reward ad was watched.
+          confirmation that a reward ad was watched (and the number of ads shown between games).
         </li>
       </ul>
       <p>
