@@ -38,5 +38,5 @@ pnpm lint
 - `pnpm build` i `npx next typegen` pišu u `.next` dok `pnpm dev` radi: poslije toga dev server zna služiti stari CSS (nove boje iz `@theme` se ne pojave). Zaustavi dev, obriši `.next`, `npx next typegen`, pa ponovo `pnpm dev`.
 
 ## Pravila
-- Bez riječi "slot" i "casino". Coinsi se ne kupuju niti mijenjaju za novac (tako i piše na stranici).
+- Bez riječi "slot" i "casino". Coinsi se mogu kupiti (paketi u storu, od 2026-11-29), ali se nikad ne mijenjaju nazad za novac (tako piše na stranici i u uslovima).
 - Ne koristiti zvanične Google Play / App Store bedževe bez njihovih smjernica (sada su obična dugmad sa tekstom).

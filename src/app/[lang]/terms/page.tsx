@@ -38,9 +38,9 @@ function Bs() {
 
       <h2>Kupovine i reklame</h2>
       <p>
-        U aplikaciji se mogu kupiti energija, pomoć, neograničena energija na određeno vrijeme i „Bez reklama“. To je digitalni sadržaj koji se isporučuje odmah;
-        plaćanje i povrat novca idu preko Google Play-a ili App Store-a, po njihovim pravilima. Ako je novac vraćen, uklanjamo ono što je kupovina dala. Coinsi se ne
-        prodaju. Kupljeno ne daje prednost u rangiranim mečevima ni turnirima. „Bez reklama“ ukida reklame između partija; reklame za nagradu ostaju dobrovoljne, uz
+        U aplikaciji se mogu kupiti coinsi, energija, pomoć, neograničena energija (na određeno vrijeme ili zauvijek) i „Bez reklama“. To je digitalni sadržaj koji se isporučuje odmah;
+        plaćanje i povrat novca idu preko Google Play-a ili App Store-a, po njihovim pravilima. Ako je novac vraćen, uklanjamo ono što je kupovina dala (već potrošeni coinsi se ne
+        vraćaju). Kupljeni coinsi se ne mogu zamijeniti nazad za novac. Kupljeno ne daje prednost u rangiranim mečevima ni turnirima. „Bez reklama“ ukida reklame između partija; reklame za nagradu ostaju dobrovoljne, uz
         dnevni limit.
       </p>
 
@@ -103,8 +103,8 @@ function En() {
 
       <h2>Purchases and ads</h2>
       <p>
-        You can buy energy, hints, unlimited energy for a limited time and “No ads” in the app. This is digital content delivered immediately; payment and refunds go
-        through Google Play or the App Store, under their rules. If a purchase is refunded, we remove what it gave. Coins are not sold. Purchases give no advantage in
+        You can buy coins, energy, hints, unlimited energy (for a limited time or forever) and “No ads” in the app. This is digital content delivered immediately; payment and refunds go
+        through Google Play or the App Store, under their rules. If a purchase is refunded, we remove what it gave (coins already spent are not returned). Bought coins cannot be exchanged back for money. Purchases give no advantage in
         ranked matches or tournaments. “No ads” removes ads between games; reward ads stay optional, with a daily limit.
       </p>
 
