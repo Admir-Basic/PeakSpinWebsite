@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><defs><radialGradient id="gc" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#fff1a8"/><stop offset="1" stop-color="#f0a91c"/></radialGradient></defs><ellipse cx="50" cy="92" rx="30" ry="5" fill="#000" opacity="0.18"/><circle cx="50" cy="50" r="40" fill="url(#gc)" stroke="#a86b05" stroke-width="4"/>
-     <path d="M38 38 Q38 24 51 24 Q64 24 64 36 Q64 45 54 49 Q50 51 50 58" fill="none" stroke="#6a3f00" stroke-width="8" stroke-linecap="round"/>
-     <circle cx="50" cy="72" r="5.5" fill="#6a3f00"/>
-     <ellipse cx="34" cy="30" rx="10" ry="5" transform="rotate(-30 34 30)" fill="#fff" opacity="0.55"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 108 108" width="108" height="108"><defs><filter id="st" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/><feFlood flood-color="#fffdf7"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse cx="50" cy="93" rx="28" ry="4.5" fill="#000" opacity="0.22"/><g filter="url(#st)"><circle cx="50" cy="50" r="41" fill="#f2b51d" stroke="#1a2236" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+     <circle cx="50" cy="50" r="32" fill="none" stroke="#c98a00" stroke-width="2.5"/>
+     <path d="M38 39 Q38 25 51 25 Q64 25 64 37 Q64 46 54 50 Q50 52 50 59" fill="none" stroke="#1a2236" stroke-width="8" stroke-linecap="round"/>
+     <circle cx="50" cy="72" r="5.5" fill="#1a2236"/>
+     <path d="M24 38 C27 28 34 21 43 18 C36 24 31 31 29 40 Z" fill="#fff" opacity="0.45"/></g></svg>
