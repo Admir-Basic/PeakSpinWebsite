@@ -45,6 +45,14 @@ function Bs() {
           aplikaciju, odigrane partije po igri, prikazane reklame i koja su dugmad u prodavnici pritisnuta. Vezano je za tvoj nalog i briše se sa njim.
         </li>
         <li>
+          <b>Država.</b> Iz IP adrese određujemo samo državu (npr. „BA“), preko baze koja je na našem serveru (
+          <a href="https://db-ip.com" className="underline">
+            IP Geolocation by DB-IP
+          </a>
+          ); IP adresu za to ne čuvamo i ne šaljemo nikome. Kad iz IP adrese ne ide, uzmemo regiju iz jezika telefona. Državu koristimo samo za statistiku (odakle se
+          igra), a kod kupovine je dobijemo i od RevenueCata.
+        </li>
+        <li>
           <b>Web stranica.</b> Brojimo posjete stranicama i odakle posjetioci dolaze (npr. pretraživač), bez kolačića. Za broj različitih posjetilaca server od IP adrese
           i preglednika napravi otisak sa tajnom koja se mijenja svaki dan; IP adresu ne čuvamo, a otisak brišemo poslije dva dana. Ako preglednik šalje „Do Not
           Track“ ili „Global Privacy Control“, posjetu ne brojimo.
@@ -56,7 +64,8 @@ function Bs() {
         <li>
           <b>Reklame.</b> Aplikacija prikazuje reklame preko Google AdMoba: reklame za nagradu samo kad ih sam pokreneš i reklamu između partija (najviše svaka treća
           partija, nikad u rangiranim mečevima ni turnirima). Google za prikaz i mjerenje reklama koristi identifikator za oglašavanje, podatke o uređaju i IP adresu,
-          po svojim pravilima. Mi od toga dobijemo samo potvrdu da je reklama za nagradu odgledana (i broj prikazanih reklama između partija).
+          po svojim pravilima. Mi od toga dobijemo samo potvrdu da je reklama za nagradu odgledana, broj prikazanih reklama između partija i koliko je koji prikaz
+          zaradio (iznos, bez podataka o oglašivaču).
         </li>
       </ul>
       <p>
@@ -152,6 +161,14 @@ function En() {
           app, games played per game, ads shown and which shop buttons were tapped. It is linked to your account and deleted with it.
         </li>
         <li>
+          <b>Country.</b> From the IP address we determine only the country (e.g. “BA”), using a database on our own server (
+          <a href="https://db-ip.com" className="underline">
+            IP Geolocation by DB-IP
+          </a>
+          ); we do not store the IP address for this or send it to anyone. When the IP address does not tell us, we use the region from the phone&apos;s language
+          settings. The country is used only for statistics (where people play from); for purchases we also get it from RevenueCat.
+        </li>
+        <li>
           <b>Website.</b> We count page visits and where visitors come from (e.g. a search engine), without cookies. To count distinct visitors the server makes a hash
           of the IP address and browser with a secret that changes every day; we do not store the IP address and delete the hash after two days. If your browser sends
           “Do Not Track” or “Global Privacy Control”, the visit is not counted.
@@ -163,7 +180,7 @@ function En() {
         <li>
           <b>Ads.</b> The app shows ads through Google AdMob: reward ads only when you start them, and an ad between games (at most every third game, never in ranked
           matches or tournaments). Google uses the advertising ID, device data and IP address to show and measure ads, under its own policies. We only receive a
-          confirmation that a reward ad was watched (and the number of ads shown between games).
+          confirmation that a reward ad was watched, the number of ads shown between games and how much each view earned (an amount, with no advertiser details).
         </li>
       </ul>
       <p>
