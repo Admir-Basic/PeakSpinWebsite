@@ -48,7 +48,7 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
             </Link>
             <nav className="ml-auto flex items-center gap-0.5 text-sm text-white/75 sm:gap-1">
               <Link className="rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-peaks hover:bg-white/10 sm:px-2.5" href={`/${lang}/peaks/`}>
-                Peaks
+                Solitaire
               </Link>
               <Link className="rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-mahjong hover:bg-white/10 sm:px-2.5" href={`/${lang}/mahjong/`}>
                 Mahjong
@@ -66,7 +66,7 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
                 {lang === 'bs' ? 'Kockice' : 'Dice'}
               </Link>
               <Link className="rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-spin hover:bg-white/10 sm:px-2.5" href={`/${lang}/spin-yamb/`}>
-                Spin Yamb
+                Pickup
               </Link>
               <Link className="hidden rounded-md px-2.5 py-1.5 hover:bg-white/10 hover:text-white sm:block" href={`/${lang}/contact/`}>
                 {d.contact}

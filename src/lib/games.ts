@@ -11,7 +11,7 @@ export const games = {
     howTo: 'Kako se igra',
     ways: 'Načini igre',
     peaks: {
-      title: 'Peaks',
+      title: 'Solitaire',
       tagline: 'Soliter u tri načina. Kratke partije, dugi nizovi.',
       intro:
         'Partija traje dvije minute. Skidaš karte sa stola na odlagalište, gradiš niz bez vučenja iz špila i pokušavaš očistiti sto prije isteka vremena. Svaki način ima svoju rang listu i sezonu.',
@@ -20,7 +20,7 @@ export const games = {
           id: 'tripeaks',
           name: 'TriPeaks',
           text: 'Tri vrha od 28 karata. Slobodna karta ide na odlagalište ako je za jedan veća ili manja (As se veže i sa 2 i sa K). Kad skineš kartu, otkriva se ona ispod.',
-          tips: ['Pokrivene karte su licem dolje: svaki potez je malo iznenađenje', 'Niz od 5 karata otvara drugo odlagalište', 'Ključ otključava karte pod lancem'],
+          tips: ['Pokrivene karte su licem dolje: svaki potez je malo iznenađenje', 'Niz od 5 karata otvara drugo odlagalište', 'Ključ otključava karte sa lokotom'],
         },
         {
           id: 'golf',
@@ -50,7 +50,7 @@ export const games = {
       obstaclesTitle: 'Prepreke i specijalne karte',
       obstaclesNote: 'Pojavljuju se u kampanji i na nekim rasporedima brze igre, u TriPeaksu, Golfu i Piramidi. U utrci svi imaju iste prepreke.',
       obstacles: [
-        ['🔑', 'Ključ i lanac', 'Karta pod lancem čeka svoj ključ. Svaki ključ ima svoju boju, iste boje su i njegovi lanci.'],
+        ['🔑', 'Ključ i lokot', 'Karta sa lokotom čeka svoj ključ. Svaki ključ ima svoju boju, iste boje su i njegovi lokoti.'],
         ['❄️', 'Led', 'Zaleđena karta se ne može uzeti. Svaka karta sa stola skine jedan sloj leda (do 3 sloja).'],
         ['💣', 'Bomba', 'Kad se otkrije, broji poteze unazad. Uzmi je prije nule, inače eksplodira i nosi bodove.'],
         ['🔒', 'Lokot boje', 'Otključava se kad sa stola odigraš dovoljno crvenih (♥♦) ili crnih (♠♣) karata.'],
@@ -66,7 +66,7 @@ export const games = {
       ],
     },
     spin: {
-      title: 'Spin Yamb',
+      title: 'Pickup',
       tagline: 'Yamb na pet rolni. Zavrti, zadrži, upiši.',
       intro:
         'Umjesto kockica, pet rolni sa simbolima. U svakoj rundi imaš do tri vrtnje i cilj koji treba dostići. Zadrži simbole koji ti trebaju i upiši najbolju kombinaciju prije isteka vremena.',
@@ -241,7 +241,7 @@ export const games = {
     howTo: 'How to play',
     ways: 'Ways to play',
     peaks: {
-      title: 'Peaks',
+      title: 'Solitaire',
       tagline: 'Solitaire in three modes. Short games, long streaks.',
       intro:
         'A game lasts two minutes. Move cards from the table to the pile, build a streak without drawing from the deck and try to clear the table before time runs out. Each mode has its own leaderboard and season.',
@@ -250,7 +250,7 @@ export const games = {
           id: 'tripeaks',
           name: 'TriPeaks',
           text: 'Three peaks of 28 cards. A free card goes to the pile if it is one higher or lower (Ace connects to both 2 and King). Removing a card reveals the one below.',
-          tips: ['Covered cards are face down: every move is a small surprise', 'A streak of 5 cards opens a second pile', 'A key unlocks chained cards'],
+          tips: ['Covered cards are face down: every move is a small surprise', 'A streak of 5 cards opens a second pile', 'A key opens padlocked cards'],
         },
         {
           id: 'golf',
@@ -276,7 +276,7 @@ export const games = {
       obstaclesTitle: 'Obstacles and special cards',
       obstaclesNote: 'They appear in the campaign and on some quick play layouts, in TriPeaks, Golf and Pyramid. In a race everyone gets the same obstacles.',
       obstacles: [
-        ['🔑', 'Key and chain', 'A chained card waits for its key. Each key has its own colour, and so do its chains.'],
+        ['🔑', 'Key and padlock', 'A padlocked card waits for its key. Each key has its own colour, and so do its padlocks.'],
         ['❄️', 'Ice', 'A frozen card can’t be taken. Every card played from the table removes one layer of ice (up to 3).'],
         ['💣', 'Bomb', 'Once revealed it counts your moves down. Take it before zero, or it explodes and costs points.'],
         ['🔒', 'Colour lock', 'Opens once you play enough red (♥♦) or black (♠♣) cards from the table.'],
@@ -292,7 +292,7 @@ export const games = {
       ],
     },
     spin: {
-      title: 'Spin Yamb',
+      title: 'Pickup',
       tagline: 'Yamb on five reels. Spin, hold, score.',
       intro:
         'Instead of dice, five reels with symbols. Each round gives you up to three spins and a goal to reach. Hold the symbols you need and score the best combination before time runs out.',
