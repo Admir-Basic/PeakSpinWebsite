@@ -4,7 +4,7 @@ import type { Lang } from './site';
  * Kampanje na stranicama igara (PLAN A8): vodič, priča i poglavlja. Brojevi su trenutni sadržaj
  * (`pnpm gen:campaign` u backendu); admin dodaje nivoe u dashboardu, pa piše "i stalno ih je više".
  */
-export type CampaignGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb';
+export type CampaignGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'kockice' | 'spinyamb';
 
 interface CampaignText {
   guide: string;
@@ -64,6 +64,14 @@ export const campaigns: Record<Lang, Record<CampaignGame, CampaignText>> = {
       chapters: ['Šumski rub', 'Isprepleteno granje', 'Srce šume'],
       levels: 22,
     },
+    blocks: {
+      guide: 'Zidarka Ciglica',
+      guideId: 'zidarka',
+      quote: 'Red po red, pa do oblaka!',
+      story: 'Zidarka Ciglica gradi toranj do oblaka, a za to treba mnogo pospremljenih redova. Put vodi kroz kamenolom, ledenu pećinu, rudnik zlata, staru kapiju pod lokotom i skladište baruta, sve do vrha tornja.',
+      chapters: ['Gradilište', 'Kamenolom', 'Ledena pećina', 'Rudnik zlata', 'Stara kapija', 'Skladište baruta', 'Vrh tornja'],
+      levels: 68,
+    },
     kockice: {
       guide: 'Kocko',
       guideId: 'kocko',
@@ -113,6 +121,14 @@ export const campaigns: Record<Lang, Record<CampaignGame, CampaignText>> = {
       story: 'In the Dark Forest a kind spider weaves a bridge from every finished run so travellers can find their way. The deeper you go, the more suits are tangled.',
       chapters: ['Forest Edge', 'Tangled Branches', 'Heart of the Forest'],
       levels: 22,
+    },
+    blocks: {
+      guide: 'Bricky the Builder',
+      guideId: 'zidarka',
+      quote: 'Row by row, all the way to the clouds!',
+      story: 'Bricky the Builder is building a tower to the clouds, and that takes lots of tidy rows. The road leads through the quarry, an ice cave, a gold mine, an old locked gate and a powder store, all the way to the top of the tower.',
+      chapters: ['Building Site', 'The Quarry', 'Ice Cave', 'Gold Mine', 'The Old Gate', 'Powder Store', 'Top of the Tower'],
+      levels: 68,
     },
     kockice: {
       guide: 'Dicey',

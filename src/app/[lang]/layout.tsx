@@ -62,6 +62,9 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
               <Link className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-spider hover:bg-white/10 md:block sm:px-2.5" href={`/${lang}/spider/`}>
                 Spider
               </Link>
+              <Link className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-blocks hover:bg-white/10 lg:block sm:px-2.5" href={`/${lang}/blocks/`}>
+                {lang === 'bs' ? 'Blokovi' : 'Blocks'}
+              </Link>
               <Link className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-kockice hover:bg-white/10 sm:block sm:px-2.5" href={`/${lang}/kockice/`}>
                 {lang === 'bs' ? 'Kockice' : 'Dice'}
               </Link>

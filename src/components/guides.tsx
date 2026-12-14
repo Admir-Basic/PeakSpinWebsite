@@ -103,6 +103,18 @@ const ART: Record<string, React.ReactNode> = {
       <Face x={50} y={38} gap={12} eye={5.5} mouthY={12} cheeks="#fb7185" />
     </g>
   ),
+  zidarka: (
+    <g transform="rotate(3 50 60)">
+      <rect x={15} y={34} width={72} height={58} rx={10} fill="#8e3a22" />
+      <rect x={13} y={31} width={72} height={58} rx={10} fill="#d0643b" />
+      <rect x={13} y={31} width={72} height={14} rx={10} fill="#fff" opacity={0.14} />
+      <path d="M16 74 L82 74 M34 74 L34 88 M64 74 L64 88" stroke="#a84a2a" strokeWidth={2} />
+      <path d="M22 34 Q22 12 50 12 Q78 12 78 34 Z" fill="#f2c53d" />
+      <rect x={16} y={31} width={68} height={7} rx={3.5} fill="#e0a820" />
+      <rect x={46} y={13} width={8} height={20} rx={3} fill="#ffe07a" />
+      <Face x={49} y={53} gap={13} eye={5.5} mouthY={11} cheeks="#f59a7a" />
+    </g>
+  ),
 };
 
 /** Nacrtan vodič (SVG). */

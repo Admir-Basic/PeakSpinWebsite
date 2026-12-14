@@ -13,6 +13,7 @@
   --color-freecell: #7fb6ff;
   --color-kockice: #f0a85a;
   --color-spider: #6fd3a4;
+  --color-blocks: #8fa9f5;
   --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -193,6 +194,31 @@ body {
 .group:hover .fan-anim > * { transform: translate(calc(var(--tx, 0) * 1.6), calc(var(--ty, 0) - 4px)) rotate(calc(var(--rot, 0) * 1.5)) scale(var(--s, 1)); }
 /* kocke se okreću oko svog centra (karte oko tačke ispod, pa bi kocka pri bacanju otišla dolje preko teksta) */
 .fan-dice > * { transform-origin: 50% 50%; }
+
+/* Blokovi (src/components/blocks.tsx): komad I pada polje po polje u bunar, četiri reda bljesnu i nestanu,
+   gornji dio padne, pa redovi izađu odozdo i sve kreće ispočetka (6 s). Bez animacije komad stoji u zraku. */
+@keyframes bl-fall {
+  0% { transform: translateY(-180px); opacity: 1; animation-timing-function: steps(18, end); }
+  45%, 60% { transform: translateY(0); opacity: 1; }
+  66%, 100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes bl-ghost { 0%, 44% { opacity: 0.5; } 46%, 100% { opacity: 0; } }
+@keyframes bl-flash { 0%, 46% { opacity: 0; } 50% { opacity: 0.85; } 54% { opacity: 0.15; } 58% { opacity: 0.85; } 64%, 100% { opacity: 0; } }
+@keyframes bl-clear {
+  0%, 60% { transform: translateY(0); opacity: 1; }
+  66% { transform: translateY(0); opacity: 0; }
+  70%, 84% { transform: translateY(40px); opacity: 0; }
+  85% { transform: translateY(40px); opacity: 1; }
+  98%, 100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes bl-drop { 0%, 66% { transform: translateY(0); } 72%, 85% { transform: translateY(40px); } 98%, 100% { transform: translateY(0); } }
+@keyframes bl-pop { 0%, 60% { opacity: 0; transform: translateY(6px); } 64%, 76% { opacity: 1; transform: translateY(0); } 84%, 100% { opacity: 0; transform: translateY(-12px); } }
+.bl-fall { transform: translateY(-80px); animation: bl-fall 6s linear infinite; }
+.bl-ghost { opacity: 0.5; animation: bl-ghost 6s linear infinite; }
+.bl-flash { opacity: 0; animation: bl-flash 6s linear infinite; }
+.bl-clear { animation: bl-clear 6s ease-out infinite; }
+.bl-drop { animation: bl-drop 6s ease-in-out infinite; }
+.bl-pop { opacity: 0; animation: bl-pop 6s ease-out infinite; }
 
 /* kontakt forma: odabrana tema, greška, poslana poruka */
 @keyframes chip-pop { 0% { transform: scale(1); } 40% { transform: scale(1.45) rotate(-12deg); } 100% { transform: scale(1); } }

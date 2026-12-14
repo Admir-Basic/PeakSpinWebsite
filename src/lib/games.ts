@@ -1,7 +1,7 @@
 import type { Lang } from './site';
 
 /**
- * Tekstovi stranica igara (/peaks/, /mahjong/, /spin-yamb/). Brojevi su trenutna default pravila igre
+ * Tekstovi stranica igara (/peaks/, /mahjong/, /freecell/, /spider/, /blocks/, /kockice/, /spin-yamb/). Brojevi su trenutna default pravila igre
  * (admin ih može promijeniti u dashboardu), zato piše "trenutno".
  */
 export const games = {
@@ -192,6 +192,49 @@ export const games = {
         ['🏁', 'Utrka', '2–6 igrača, isto dijeljenje, istovremeno, bez undo-a. Na istom Wi-Fi-ju ili online.'],
         ['☀️', 'Izazov dana', 'Isto dijeljenje za sve igrače, jedan pokušaj dnevno.'],
         ['🕸️', 'Tri težine', 'Jedna boja za opuštenu partiju, dvije za izazov, četiri za majstore.'],
+      ],
+    },
+    blocks: {
+      title: 'Blokovi',
+      tagline: 'Slaži komade, popuni red, obriši ga.',
+      intro:
+        'Komadi od po četiri kocke padaju na tablu od 9 × 18 polja. Pomjeraj ih i okreći tako da popuniš cijeli red: pun red nestane i donese bodove. Partija traje 3 minute, a svakih 10 obrisanih redova komadi padaju brže. Vođena lekcija "Kako se igra" te provede kroz prve poteze.',
+      board: { hold: 'Čuvaj', next: 'Dalje' },
+      steps: [
+        ['1', 'Pomjeri i okreni', 'Komad pada sam. Pomjeri ga lijevo ili desno i okreni, a senka pokazuje gdje će pasti.'],
+        ['2', 'Spusti', 'Spusti ga brže ili ga baci pravo do dna. Oba donose bodove za svako polje.'],
+        ['3', 'Popuni red', 'Pun red se obriše. Više redova odjednom vrijedi mnogo više, a brisanje zaredom gradi niz.'],
+        ['4', 'Čuvaj i planiraj', 'Skloni jedan komad za kasnije (jednom po komadu) i gledaj sljedeća tri. Kad se tabla napuni do vrha, partija je gotova.'],
+      ],
+      scoringTitle: 'Bodovanje',
+      scoring: [
+        ['Jedan red', '100 × nivo'],
+        ['Dva reda', '300 × nivo'],
+        ['Tri reda', '500 × nivo'],
+        ['Četiri reda', '800 × nivo'],
+        ['Prazna tabla', '+2.000 × nivo'],
+        ['Spuštanje / bacanje do dna', '1 / 2 po polju'],
+      ],
+      scoringNotes: [
+        'Nivo raste svakih 10 obrisanih redova: komadi padaju brže, a bodovi za redove se množe nivoom.',
+        'Niz: kad i sljedeći komad obriše red, dobiješ još 50 × niz × nivo. Komad bez brisanja prekida niz.',
+        'Kraj: novi komad nema mjesta ili komad stane iznad vrha table. Partija traje 3 minute.',
+      ],
+      obstaclesTitle: 'Prepreke u kampanji',
+      obstaclesNote: 'Na nivoima kampanje tabla ne počinje prazna. Cilj nivoa je obrisati zadani broj redova ili ukloniti sve prepreke.',
+      obstacles: [
+        ['🪨', 'Kamen', 'Redovi kamenja sa jednom rupom. Popuni rupu i red nestane kao svaki drugi.'],
+        ['❄️', 'Led', 'Prvo brisanje reda samo napukne led, a tvoje kocke iz tog reda nestanu. Drugo brisanje ga ukloni.'],
+        ['💣', 'Bomba', 'Svaki spušten komad je odbroji za jedan. Obriši njen red prije nule, inače eksplodira i partija je gotova.'],
+        ['⭐', 'Zlatna kocka', 'Obriši njen red i dobiješ 500 × nivo bonus bodova.'],
+        ['🔑', 'Ključ i lokot', 'Red sa lokotom se ne briše. Obriši red sa ključem i svi lokoti se otvore.'],
+        ['👑', 'Boss nivoi', 'Zadnji nivo poglavlja: svakih 25 sekundi odozdo izađe red kamenja sa jednom rupom i digne cijelu tablu.'],
+      ],
+      waysList: [
+        ['⚡', 'Brza igra', 'Partija od 3 minute. Rezultat ide na rang listu Blokova i u sezonu.'],
+        ['🧘', 'Zen', 'Bez sata i rang liste: igraš dok se tabla ne napuni.'],
+        ['🏁', 'Utrka', '2–6 igrača, isti niz komada za sve, istovremeno. Online, na istom Wi-Fi-ju ili preko hotspota.'],
+        ['⚔️', 'Dvoboj', 'Obrisani redovi šalju protivnicima sive redove sa jednom rupom, a tvoje brisanje prvo poništi one koji čekaju tebe. Može i do zadnjeg preživjelog.'],
       ],
     },
     kockice: {
@@ -418,6 +461,49 @@ export const games = {
         ['🏁', 'Race', '2–6 players, the same deal, at the same time, no undo. On the same Wi-Fi or online.'],
         ['☀️', 'Daily challenge', 'The same deal for every player, one try a day.'],
         ['🕸️', 'Three levels', 'One suit for a relaxed game, two for a challenge, four for masters.'],
+      ],
+    },
+    blocks: {
+      title: 'Blocks',
+      tagline: 'Stack the pieces, fill a row, clear it.',
+      intro:
+        'Pieces of four blocks fall onto a board of 9 × 18 cells. Move and rotate them to fill a whole row: a full row disappears and scores. A game lasts 3 minutes, and every 10 lines cleared the pieces fall faster. A guided "How to play" lesson walks you through your first moves.',
+      board: { hold: 'Hold', next: 'Next' },
+      steps: [
+        ['1', 'Move and rotate', 'The piece falls on its own. Move it left or right and rotate it; the shadow shows where it will land.'],
+        ['2', 'Drop', 'Drop it faster or send it straight to the bottom. Both score for every cell.'],
+        ['3', 'Fill a row', 'A full row is cleared. Several rows at once are worth much more, and clears in a row build a combo.'],
+        ['4', 'Hold and plan', 'Put one piece aside for later (once per piece) and watch the next three. When the board fills to the top, the game is over.'],
+      ],
+      scoringTitle: 'Scoring',
+      scoring: [
+        ['One line', '100 × level'],
+        ['Two lines', '300 × level'],
+        ['Three lines', '500 × level'],
+        ['Four lines', '800 × level'],
+        ['Empty board', '+2,000 × level'],
+        ['Soft drop / hard drop', '1 / 2 per cell'],
+      ],
+      scoringNotes: [
+        'The level goes up every 10 lines: pieces fall faster, and line points are multiplied by the level.',
+        'Combo: when the next piece clears a line too, you get another 50 × combo × level. A piece that clears nothing ends the combo.',
+        'Game over: a new piece has no room, or a piece locks above the top of the board. A game lasts 3 minutes.',
+      ],
+      obstaclesTitle: 'Campaign obstacles',
+      obstaclesNote: 'On campaign levels the board does not start empty. To pass a level, clear the target number of lines or remove every obstacle.',
+      obstacles: [
+        ['🪨', 'Stone', 'Rows of stone with one gap. Fill the gap and the row clears like any other.'],
+        ['❄️', 'Ice', 'The first clear only cracks the ice, and your blocks in that row vanish. The second clear removes it.'],
+        ['💣', 'Bomb', 'Every piece you drop counts it down by one. Clear its row before zero, or it explodes and the game is over.'],
+        ['⭐', 'Gold block', 'Clear its row for 500 × level bonus points.'],
+        ['🔑', 'Key and lock', 'A row with a lock won’t clear. Clear the row with the key and every lock opens.'],
+        ['👑', 'Boss levels', 'The last level of a chapter: every 25 seconds a row of stone with one gap rises from below and lifts the whole board.'],
+      ],
+      waysList: [
+        ['⚡', 'Quick play', 'A 3-minute game. Your score goes to the Blocks leaderboard and the season.'],
+        ['🧘', 'Zen', 'No clock, no leaderboard: play until the board fills up.'],
+        ['🏁', 'Race', '2–6 players, the same pieces for everyone, at the same time. Online, on the same Wi-Fi or over a hotspot.'],
+        ['⚔️', 'Versus', 'Cleared lines send your opponents grey rows with one gap, and your own clears first cancel the rows waiting for you. Can be played to the last one standing.'],
       ],
     },
     kockice: {
