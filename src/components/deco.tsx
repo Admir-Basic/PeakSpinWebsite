@@ -3,16 +3,18 @@ import { Cell as BfCell } from './blockfit';
 import { Cell as BlCell } from './blocks';
 import { PlayingCard } from './cards';
 import { Die } from './dice';
+import { PawnIcon } from './ludo';
 import { MahjongTile } from './mahjong';
 
 /** Igra čija stranica je otvorena; ukrasi u pozadini su iz te igre (bez igre: mješavina). */
-export type DecoGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb' | 'blocks' | 'blockfit';
+export type DecoGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb' | 'blocks' | 'blockfit' | 'ludo';
 
 type Item =
   | { kind: 'card'; rank: number; suit: number }
   | { kind: 'symbol'; s: string }
   | { kind: 'tile'; face: number }
   | { kind: 'die'; value: number }
+  | { kind: 'pawn'; color: number }
   | { kind: 'blocks'; k: string; cells: [number, number][] }
   | { kind: 'blockfit'; k: string; cells: [number, number][] };
 
@@ -65,6 +67,16 @@ const SETS: Record<DecoGame | 'mix', Item[]> = {
     { kind: 'blockfit', k: '5', cells: L },
     { kind: 'blockfit', k: '7', cells: CORNER },
   ],
+  // Ne ljuti se: figure u četiri boje i kocke
+  ludo: [
+    { kind: 'pawn', color: 0 },
+    { kind: 'die', value: 6 },
+    { kind: 'pawn', color: 1 },
+    { kind: 'pawn', color: 2 },
+    { kind: 'die', value: 4 },
+    { kind: 'pawn', color: 3 },
+    { kind: 'pawn', color: 0 },
+  ],
 };
 
 /** Komad od kocki (SVG), visina reda = `size` rem. */
@@ -93,6 +105,8 @@ function render(it: Item, size: number): ReactNode {
       return <MahjongTile face={it.face} style={{ fontSize: `${size * 0.95}rem` }} />;
     case 'die':
       return <Die value={it.value} size={`${size * 0.9}rem`} />;
+    case 'pawn':
+      return <PawnIcon color={it.color} size={size * 1.1} />;
     default:
       return <Piece it={it} size={size} />;
   }

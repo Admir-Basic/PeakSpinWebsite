@@ -1,15 +1,17 @@
-import Link from 'next/link';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { FloatingDeco } from '@/components/deco';
+import { GameCard } from '@/components/game-card';
 import { DiceFan, FreeCellFan, MahjongFan, PeaksFan, SpiderFan } from '@/components/autoplay';
 import { BlocksBoard } from '@/components/blocks';
 import { BlockFitBoard } from '@/components/blockfit';
+import { LudoBoard } from '@/components/ludo';
 import { BrandMark } from '@/components/brand-mark';
 import { Mascot } from '@/components/mascot';
 import { Reels } from '@/components/reels';
 import { StatCard } from '@/components/stat-card';
 import { StoreButtons } from '@/components/store-buttons';
 import { dict } from '@/lib/dict';
+import { GAME_LIST, type GameKey } from '@/lib/game-list';
 import { games } from '@/lib/games';
 import { isLang } from '@/lib/site';
 
@@ -22,6 +24,28 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   const g = games[lang];
   // "Dvije igre. Jedan izazov." → drugi dio svjetluca
   const [first, ...rest] = d.heroTitle.split(/(?<=\.)\s/);
+  // kartice igara: tekst iz dict.ts, crtež iz komponenti igara (lepeze se same igraju, table su umanjene)
+  const fan = (el: ReactNode) => <div className="scale-[1.55]">{el}</div>;
+  const card: Record<GameKey, { title: string; text: string; points: string[]; art: ReactNode }> = {
+    peaks: { title: d.peaksTitle, text: d.peaksText, points: d.peaksPoints, art: fan(<PeaksFan />) },
+    mahjong: { title: d.mahjongTitle, text: d.mahjongText, points: d.mahjongPoints, art: fan(<MahjongFan />) },
+    freecell: { title: d.freecellTitle, text: d.freecellText, points: d.freecellPoints, art: fan(<FreeCellFan />) },
+    spider: { title: d.spiderTitle, text: d.spiderText, points: d.spiderPoints, art: fan(<SpiderFan />) },
+    blocks: { title: d.blocksTitle, text: d.blocksText, points: d.blocksPoints, art: <BlocksBoard compact className="h-28 w-auto" /> },
+    blockfit: { title: d.blockfitTitle, text: d.blockfitText, points: d.blockfitPoints, art: <BlockFitBoard compact className="h-28 w-auto" /> },
+    kockice: { title: d.kockiceTitle, text: d.kockiceText, points: d.kockicePoints, art: fan(<DiceFan />) },
+    spin: {
+      title: d.spinTitle,
+      text: d.spinText,
+      points: d.spinPoints,
+      art: (
+        <div className="w-full px-4">
+          <Reels labels={g.reels} compact autoPlay />
+        </div>
+      ),
+    },
+    ludo: { title: d.ludoTitle, text: d.ludoText, points: d.ludoPoints, art: <LudoBoard compact className="h-32 w-auto" /> },
+  };
 
   return (
     <>
@@ -65,159 +89,16 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           ))}
         </div>
 
+      </section>
+
+      {/* igre: tri u redu, šira sekcija (devet igara = 3 × 3) */}
+      <section id="igre" className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6">
         <h2 className="reveal mb-5 text-2xl font-bold">{d.games}</h2>
-        <div className="grid gap-5 md:grid-cols-2">
-          <Link href={`/${lang}/peaks/`} className="reveal group relative block hover:z-10" style={delay(0)}>
-            <article className="lift shine h-full rounded-3xl bg-gradient-to-br from-[#2e7d5b] to-[#0f3d2c] p-6 shadow-xl shadow-black/40">
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="text-2xl font-extrabold">{d.peaksTitle}</h3>
-                <PeaksFan />
-              </div>
-              <p className="mt-3 text-white/85">{d.peaksText}</p>
-              <ul className="mt-4 space-y-1.5">
-                {d.peaksPoints.map((p) => (
-                  <li key={p} className="flex gap-2 text-white/85">
-                    <span className="text-peaks">✓</span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-5 inline-flex items-center gap-1 font-bold text-peaks transition group-hover:gap-2">{g.more} →</span>
-            </article>
-          </Link>
-
-          <Link href={`/${lang}/mahjong/`} className="reveal group relative block hover:z-10" style={delay(120)}>
-            <article className="lift shine h-full rounded-3xl bg-gradient-to-br from-[#a8452a] to-[#3a140a] p-6 shadow-xl shadow-black/40">
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="text-2xl font-extrabold">{d.mahjongTitle}</h3>
-                <MahjongFan />
-              </div>
-              <p className="mt-3 text-white/85">{d.mahjongText}</p>
-              <ul className="mt-4 space-y-1.5">
-                {d.mahjongPoints.map((p) => (
-                  <li key={p} className="flex gap-2 text-white/85">
-                    <span className="text-mahjong">✓</span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-5 inline-flex items-center gap-1 font-bold text-mahjong transition group-hover:gap-2">{g.more} →</span>
-            </article>
-          </Link>
-
-          <Link href={`/${lang}/freecell/`} className="reveal group relative block hover:z-10" style={delay(180)}>
-            <article className="lift shine h-full rounded-3xl bg-gradient-to-br from-[#2f6fb3] to-[#0c2442] p-6 shadow-xl shadow-black/40">
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="text-2xl font-extrabold">{d.freecellTitle}</h3>
-                <FreeCellFan />
-              </div>
-              <p className="mt-3 text-white/85">{d.freecellText}</p>
-              <ul className="mt-4 space-y-1.5">
-                {d.freecellPoints.map((p) => (
-                  <li key={p} className="flex gap-2 text-white/85">
-                    <span className="text-freecell">✓</span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-5 inline-flex items-center gap-1 font-bold text-freecell transition group-hover:gap-2">{g.more} →</span>
-            </article>
-          </Link>
-
-          <Link href={`/${lang}/spider/`} className="reveal group relative block hover:z-10" style={delay(195)}>
-            <article className="lift shine h-full rounded-3xl bg-gradient-to-br from-[#3f8f6b] to-[#0c2a1d] p-6 shadow-xl shadow-black/40">
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="text-2xl font-extrabold">{d.spiderTitle}</h3>
-                <SpiderFan />
-              </div>
-              <p className="mt-3 text-white/85">{d.spiderText}</p>
-              <ul className="mt-4 space-y-1.5">
-                {d.spiderPoints.map((p) => (
-                  <li key={p} className="flex gap-2 text-white/85">
-                    <span className="text-spider">✓</span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-5 inline-flex items-center gap-1 font-bold text-spider transition group-hover:gap-2">{g.more} →</span>
-            </article>
-          </Link>
-
-          <Link href={`/${lang}/blocks/`} className="reveal group relative block hover:z-10" style={delay(200)}>
-            <article className="lift shine h-full rounded-3xl bg-gradient-to-br from-[#3d5fb8] to-[#0c1a3d] p-6 shadow-xl shadow-black/40">
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="text-2xl font-extrabold">{d.blocksTitle}</h3>
-                <BlocksBoard compact className="h-16 w-auto shrink-0" />
-              </div>
-              <p className="mt-3 text-white/85">{d.blocksText}</p>
-              <ul className="mt-4 space-y-1.5">
-                {d.blocksPoints.map((p) => (
-                  <li key={p} className="flex gap-2 text-white/85">
-                    <span className="text-blocks">✓</span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-5 inline-flex items-center gap-1 font-bold text-blocks transition group-hover:gap-2">{g.more} →</span>
-            </article>
-          </Link>
-
-          <Link href={`/${lang}/blockfit/`} className="reveal group relative block hover:z-10" style={delay(205)}>
-            <article className="lift shine h-full rounded-3xl bg-gradient-to-br from-[#c0582e] to-[#3a1508] p-6 shadow-xl shadow-black/40">
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="text-2xl font-extrabold">{d.blockfitTitle}</h3>
-                <BlockFitBoard compact className="h-16 w-auto shrink-0" />
-              </div>
-              <p className="mt-3 text-white/85">{d.blockfitText}</p>
-              <ul className="mt-4 space-y-1.5">
-                {d.blockfitPoints.map((p) => (
-                  <li key={p} className="flex gap-2 text-white/85">
-                    <span className="text-blockfit">✓</span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-5 inline-flex items-center gap-1 font-bold text-blockfit transition group-hover:gap-2">{g.more} →</span>
-            </article>
-          </Link>
-
-          <Link href={`/${lang}/kockice/`} className="reveal group relative block hover:z-10" style={delay(210)}>
-            <article className="lift shine h-full rounded-3xl bg-gradient-to-br from-[#c77a26] to-[#3d1f07] p-6 shadow-xl shadow-black/40">
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="text-2xl font-extrabold">{d.kockiceTitle}</h3>
-                <DiceFan />
-              </div>
-              <p className="mt-3 text-white/85">{d.kockiceText}</p>
-              <ul className="mt-4 space-y-1.5">
-                {d.kockicePoints.map((p) => (
-                  <li key={p} className="flex gap-2 text-white/85">
-                    <span className="text-kockice">✓</span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-5 inline-flex items-center gap-1 font-bold text-kockice transition group-hover:gap-2">{g.more} →</span>
-            </article>
-          </Link>
-
-          <Link href={`/${lang}/spin-yamb/`} className="reveal group relative block hover:z-10" style={delay(240)}>
-            <article className="lift shine h-full rounded-3xl bg-gradient-to-br from-[#7a3ea8] to-[#2e1747] p-6 shadow-xl shadow-black/40">
-              <h3 className="text-2xl font-extrabold">{d.spinTitle}</h3>
-              <div className="mt-3">
-                <Reels labels={g.reels} compact autoPlay />
-              </div>
-              <p className="mt-3 text-white/85">{d.spinText}</p>
-              <ul className="mt-4 space-y-1.5">
-                {d.spinPoints.map((p) => (
-                  <li key={p} className="flex gap-2 text-white/85">
-                    <span className="text-spin">✓</span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-5 inline-flex items-center gap-1 font-bold text-spin transition group-hover:gap-2">{g.more} →</span>
-            </article>
-          </Link>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {GAME_LIST.map((m, i) => {
+            const c = card[m.key];
+            return <GameCard key={m.key} href={`/${lang}/${m.slug}/`} accent={m.accent} kind={m.kind[lang]} title={c.title} text={c.text} points={c.points} more={g.more} art={c.art} style={delay((i % 3) * 90)} />;
+          })}
         </div>
       </section>
 

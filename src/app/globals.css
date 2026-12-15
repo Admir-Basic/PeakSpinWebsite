@@ -15,6 +15,7 @@
   --color-spider: #6fd3a4;
   --color-blocks: #8fa9f5;
   --color-blockfit: #f39a6b;
+  --color-ludo: #f27aa3;
   --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -238,6 +239,47 @@ body {
 .bf-clear { transform-origin: 40px 40px; animation: bf-clear 6s ease-out infinite; }
 .bf-pop { opacity: 0; animation: bf-pop 6s ease-out infinite; }
 
+/* Ne ljuti se (src/components/ludo.tsx): kocka se zavrti i stane na 4, zelena figura skoči četiri polja i pojede
+   ljubičastu, koja odleti u svoju kolibu; obje se vrate na početak (6 s). Bez animacije figure stoje na početku. */
+@keyframes ld-roll {
+  0%, 8% { transform: rotate(0deg) scale(1); }
+  15% { transform: rotate(200deg) scale(1.18); }
+  22%, 100% { transform: rotate(360deg) scale(1); }
+}
+@keyframes ld-face { 0%, 7.9% { opacity: 1; } 8%, 21.9% { opacity: 0; } 22%, 100% { opacity: 1; } }
+@keyframes ld-flick { 0%, 3.4% { opacity: 1; } 3.5%, 100% { opacity: 0; } }
+@keyframes ld-walk {
+  0%, 26% { transform: translate(0, 0); opacity: 1; }
+  29% { transform: translate(5px, -4px); }
+  32% { transform: translate(10px, 0); }
+  35% { transform: translate(15px, -4px); }
+  38% { transform: translate(20px, 0); }
+  41% { transform: translate(25px, -4px); }
+  44% { transform: translate(30px, 0); }
+  47% { transform: translate(30px, -9px); }
+  50%, 86% { transform: translate(30px, -10px); opacity: 1; }
+  91% { transform: translate(30px, -10px); opacity: 0; }
+  92% { transform: translate(0, 0); opacity: 0; }
+  97%, 100% { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes ld-fly {
+  0%, 49% { transform: translate(0, 0); opacity: 1; }
+  55% { transform: translate(30px, -28px); }
+  61%, 86% { transform: translate(60px, -20px); opacity: 1; }
+  91% { transform: translate(60px, -20px); opacity: 0; }
+  92% { transform: translate(0, 0); opacity: 0; }
+  97%, 100% { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes ld-burst { 0%, 48% { opacity: 0; transform: scale(0.5); } 50% { opacity: 0.9; transform: scale(0.8); } 58%, 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes ld-glow { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.65; } }
+.ld-roll { transform-box: fill-box; transform-origin: center; animation: ld-roll 6s ease-in-out infinite; }
+.ld-face { animation: ld-face 6s linear infinite; }
+.ld-flick { opacity: 0; animation: ld-flick 6s linear infinite; }
+.ld-walk { animation: ld-walk 6s ease-in-out infinite; }
+.ld-fly { animation: ld-fly 6s ease-in-out infinite; }
+.ld-burst { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ld-burst 6s ease-out infinite; }
+.ld-glow { opacity: 0.35; animation: ld-glow 2.4s ease-in-out infinite; }
+
 /* kontakt forma: odabrana tema, greška, poslana poruka */
 @keyframes chip-pop { 0% { transform: scale(1); } 40% { transform: scale(1.45) rotate(-12deg); } 100% { transform: scale(1); } }
 @keyframes shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
@@ -269,3 +311,11 @@ body {
 /* mala igra Blokova: bljesak kad nestane red */
 @keyframes bp-flash { from { opacity: 0.35; } to { opacity: 0; } }
 .bp-flash { animation: bp-flash 0.35s ease-out forwards; pointer-events: none; }
+
+/* Kartice igara na početnoj (src/components/game-card.tsx): prozor sa crtežom u blagoj boji igre, obrub u boji na hover */
+.game-card-art {
+  background:
+    radial-gradient(110% 95% at 50% 105%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 72%),
+    linear-gradient(180deg, #ffffff08, #ffffff00);
+}
+.group:hover .game-card { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }

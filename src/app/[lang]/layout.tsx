@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { GamesMenu } from '@/components/games-menu';
 import { NavLink } from '@/components/nav-link';
 import { notFound } from 'next/navigation';
 import { LangSwitch } from '@/components/lang-switch';
 import { RevealObserver } from '@/components/reveal';
 import { VisitBeacon } from '@/components/visit';
 import { dict } from '@/lib/dict';
+import { menuGames } from '@/lib/game-list';
 import { LANGS, isLang, site, type Lang } from '@/lib/site';
 import '../globals.css';
 
@@ -48,34 +50,9 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
               </span>
             </Link>
             <nav className="ml-auto flex items-center gap-0.5 text-sm text-white/75 sm:gap-1">
-              <NavLink className="rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-peaks hover:bg-white/10 sm:px-2.5" href={`/${lang}/peaks/`}>
-                Solitaire
-              </NavLink>
-              <NavLink className="rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-mahjong hover:bg-white/10 sm:px-2.5" href={`/${lang}/mahjong/`}>
-                Mahjong
-              </NavLink>
-              <NavLink
-                className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-freecell hover:bg-white/10 min-[420px]:block sm:px-2.5"
-                href={`/${lang}/freecell/`}
-              >
-                FreeCell
-              </NavLink>
-              <NavLink className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-spider hover:bg-white/10 md:block sm:px-2.5" href={`/${lang}/spider/`}>
-                Spider
-              </NavLink>
-              <NavLink className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-blocks hover:bg-white/10 lg:block sm:px-2.5" href={`/${lang}/blocks/`}>
-                {lang === 'bs' ? 'Blokovi' : 'Blocks'}
-              </NavLink>
-              <NavLink className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-blockfit hover:bg-white/10 xl:block sm:px-2.5" href={`/${lang}/blockfit/`}>
-                {lang === 'bs' ? 'Slagalica' : 'Block Fit'}
-              </NavLink>
-              <NavLink className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-kockice hover:bg-white/10 sm:block sm:px-2.5" href={`/${lang}/kockice/`}>
-                {lang === 'bs' ? 'Kockice' : 'Dice'}
-              </NavLink>
-              <NavLink className="rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-spin hover:bg-white/10 sm:px-2.5" href={`/${lang}/spin-yamb/`}>
-                Pickup
-              </NavLink>
-              <NavLink className="hidden rounded-md px-2.5 py-1.5 hover:bg-white/10 hover:text-white sm:block" activeClass="text-white" href={`/${lang}/contact/`}>
+              {/* sve igre su u jednom padajućem izboru (više igara ne staje u red) */}
+              <GamesMenu label={d.games} all={d.allGames} allHref={`/${lang}/#igre`} items={menuGames(lang)} />
+              <NavLink className="rounded-md px-2.5 py-1.5 hover:bg-white/10 hover:text-white" activeClass="text-white" href={`/${lang}/contact/`}>
                 {d.contact}
               </NavLink>
               <LangSwitch lang={lang} other={other} />

@@ -1,7 +1,7 @@
 import type { Lang } from './site';
 
 /**
- * Tekstovi stranica igara (/peaks/, /mahjong/, /freecell/, /spider/, /blocks/, /blockfit/, /kockice/, /spin-yamb/). Brojevi su trenutna default pravila igre
+ * Tekstovi stranica igara (/peaks/, /mahjong/, /freecell/, /spider/, /blocks/, /blockfit/, /ludo/, /kockice/, /spin-yamb/). Brojevi su trenutna default pravila igre
  * (admin ih može promijeniti u dashboardu), zato piše "trenutno".
  */
 export const games = {
@@ -300,6 +300,66 @@ export const games = {
         ['🏁', 'Utrka', '2–6 igrača, isti komadi za sve, 3 minute. Online, na istom Wi-Fi-ju ili preko hotspota.'],
         ['⚔️', 'Dvoboj', 'Dvije i više linija odjednom šalju protivnicima kamene kocke na prazna polja. Ko ostane bez mjesta, čeka kraj sa svojim bodovima.'],
         ['☀️', 'Izazov dana', 'Isti komadi za sve igrače, jedan pokušaj dnevno.'],
+      ],
+    },
+    ludo: {
+      title: 'Ne ljuti se',
+      tagline: 'Baci kocku, izvedi figure i dovedi ih kući prije svih.',
+      intro:
+        'Klasična igra sa kockom za 2–4 igrača. Svako ima četiri figure u kolibi, a šestica ih izvodi na stazu. Cilj je obići cijelu tablu i dovesti sve četiri figure u svoju kućicu. Staneš li na tuđu figuru, ona se vraća na početak. Zato se igra i zove Ne ljuti se.',
+      steps: [
+        ['1', 'Baci kocku', 'Dodirni kocku. Šestica izvodi figuru iz kolibe na tvoj start i daje još jedno bacanje.'],
+        ['2', 'Izaberi figuru', 'Kad možeš ići sa više figura, one svijetle. Dodirni figuru koju pomjeraš.'],
+        ['3', 'Pojedi', 'Staneš li na tuđu figuru, ona se vraća u kolibu. Pazi i na figure iza sebe.'],
+        ['4', 'Uđi u kućicu', 'Obiđi cijelu stazu i uđi u svoju kućicu do vrha. Prvi sa sve četiri figure kod kuće pobjeđuje.'],
+      ],
+      rulesTitle: 'Pravila',
+      rules: [
+        ['👥', '2–4 igrača, svaki sa četiri figure svoje boje: zelena, ljubičasta, žuta i plava.'],
+        ['🎲', 'Dok nemaš nijednu figuru na stazi, imaš tri bacanja da dobiješ šesticu.'],
+        ['6️⃣', 'Šestica izvodi figuru na tvoj start i daje još jedno bacanje, najviše tri puta zaredom.'],
+        ['💥', 'Figura koja stane na tuđu vraća je u njenu kolibu. Jesti nije obavezno, a na svoju figuru ne možeš stati.'],
+        ['🏠', 'U kućicu se ulazi tačnim brojem i figure u njoj se ne preskaču. Kad nemaš poteza, igra sljedeći.'],
+        ['⏱️', 'U sobi sa drugim igračima svaki potez ima sat od 15 sekundi, pa niko ne čeka predugo.'],
+      ],
+      funTitle: 'Zabava: "?" polja i pojačanja',
+      funNote: 'Način Zabava biraš u solo igri ili u postavkama sobe. Zabava se nikad ne računa za rang listu.',
+      fun: [
+        ['❓', 'Zlatno "?" polje', 'Završi potez na njemu i dobiješ nasumično pojačanje u džep, najviše dva. Novo "?" nikne na drugom mjestu.'],
+        ['🛡️', 'Štit', 'Izabranu figuru niko ne može pojesti do tvog sljedećeg poteza.'],
+        ['🎲', 'Baci opet', 'Ne sviđa ti se bacanje? Staro se ne igra, bacaš ponovo.'],
+        ['🚪', 'Izlazak', 'Prije bacanja izvedi figuru iz kolibe na start bez šestice.'],
+        ['❄️', 'Zaledi', 'Izabrani protivnik preskače svoj sljedeći potez.'],
+        ['☝️', 'Jedno po potezu', 'U jednom potezu možeš iskoristiti samo jedno pojačanje.'],
+      ],
+      scoringTitle: 'Rang lista',
+      scoringIntro: 'Bodovi za svakog protivnika koji završi iza tebe:',
+      scoring: [
+        ['Lak bot', '5'],
+        ['Srednji bot', '10'],
+        ['Težak bot ili igrač', '15'],
+        ['Pobjeda protiv tri teška bota', '45'],
+      ],
+      scoringNotes: [
+        ['📈', 'Lista je zbir bodova u periodu: dan, sedmica, sve vrijeme i sezona. Svaka partija dodaje, pa vrijedi i drugo mjesto.'],
+        ['⚖️', 'Broji se samo Klasik: solo partije protiv botova (server provjeri svaki potez bota) i online sobe.'],
+        ['📶', 'Partije na LAN-u i u Zabavi se ne broje.'],
+      ],
+      medalsTitle: 'Medalje',
+      medalsNote: 'Pobjede i pojedene figure se broje u solo igri protiv botova i online. Najdražu medalju možeš prikazati pored imena.',
+      medals: [
+        ['♟️', 'Prva pobjeda', 'Pobijedi prvi put.'],
+        ['🏠', 'Uvijek kući', '25 pobjeda.'],
+        ['🎩', 'Kralj table', '100 pobjeda.'],
+        ['💥', 'Lovac', '20 pojedenih figura.'],
+        ['🦖', 'Proždrljivac', '250 pojedenih figura.'],
+        ['😤', 'Bez milosti', 'Pobijedi tri teška protivnika u istoj partiji.'],
+      ],
+      waysList: [
+        ['🤖', 'Solo protiv botova', '1–3 bota, težina Lako, Srednje ili Teško. Biraš Klasik ili Zabavu.'],
+        ['🌍', 'Online soba', 'Pozovi prijatelje kodom sobe. Prazna mjesta mogu popuniti botovi.'],
+        ['📶', 'LAN i hotspot', 'Napravi sobu na telefonu, ostali uđu preko istog Wi-Fi-ja, hotspota ili QR koda. I ovdje botovi popune prazna mjesta.'],
+        ['🎓', 'Kako se igra', 'Kratka vođena lekcija sa Vrhkom te provede kroz prve poteze.'],
       ],
     },
     kockice: {
@@ -634,6 +694,66 @@ export const games = {
         ['🏁', 'Race', '2–6 players, the same pieces for everyone, 3 minutes. Online, on the same Wi-Fi or over a hotspot.'],
         ['⚔️', 'Versus', 'Two or more lines at once send stone blocks to your opponents’ empty cells. Whoever runs out of room waits for the end with their points.'],
         ['☀️', 'Daily challenge', 'The same pieces for every player, one try a day.'],
+      ],
+    },
+    ludo: {
+      title: 'Don’t Get Mad',
+      tagline: 'Roll the die, bring your pawns out and get them home first.',
+      intro:
+        'The classic dice game for 2–4 players. Everyone has four pawns in their hut, and a six brings them out onto the track. The goal is to go all the way around the board and bring all four pawns into your home lane. Land on a rival pawn and it goes back to the start. That is why the game is called Don’t Get Mad.',
+      steps: [
+        ['1', 'Roll the die', 'Tap the die. A six brings a pawn out of your hut onto your start and gives you another roll.'],
+        ['2', 'Pick a pawn', 'When more than one pawn can move, they glow. Tap the pawn you want to move.'],
+        ['3', 'Capture', 'Land on a rival pawn and it goes back to its hut. Watch out for pawns behind you too.'],
+        ['4', 'Get home', 'Go all the way around and into your home lane up to the summit. First with all four pawns home wins.'],
+      ],
+      rulesTitle: 'Rules',
+      rules: [
+        ['👥', '2–4 players, each with four pawns of their own color: green, purple, yellow and blue.'],
+        ['🎲', 'While you have no pawn on the track, you get three rolls to get a six.'],
+        ['6️⃣', 'A six brings a pawn onto your start and gives another roll, at most three in a row.'],
+        ['💥', 'A pawn that lands on a rival sends it back to its hut. Capturing is optional, and you cannot land on your own pawn.'],
+        ['🏠', 'You enter the home lane with an exact roll and cannot jump pawns inside it. With no move, the next player goes.'],
+        ['⏱️', 'In a room with other players every turn has a 15-second clock, so nobody waits too long.'],
+      ],
+      funTitle: 'Fun: "?" fields and power-ups',
+      funNote: 'Pick Fun mode in solo play or in the room settings. Fun games never count for the leaderboard.',
+      fun: [
+        ['❓', 'Golden "?" field', 'End your move on one and you get a random power-up in your pocket, two at most. A new "?" appears elsewhere.'],
+        ['🛡️', 'Shield', 'Nobody can capture the chosen pawn until your next turn.'],
+        ['🎲', 'Roll again', 'Don’t like the roll? The old one is dropped and you roll once more.'],
+        ['🚪', 'Exit', 'Before rolling, bring a pawn out of the hut onto your start without a six.'],
+        ['❄️', 'Freeze', 'The chosen rival skips their next turn.'],
+        ['☝️', 'One per turn', 'You can use only one power-up per turn.'],
+      ],
+      scoringTitle: 'Leaderboard',
+      scoringIntro: 'Points for every opponent who finishes behind you:',
+      scoring: [
+        ['Easy bot', '5'],
+        ['Medium bot', '10'],
+        ['Hard bot or player', '15'],
+        ['Win against three hard bots', '45'],
+      ],
+      scoringNotes: [
+        ['📈', 'The board is the sum of your points in the period: day, week, all time and season. Every game adds up, so second place counts too.'],
+        ['⚖️', 'Only Classic counts: solo games against bots (the server checks every bot move) and online rooms.'],
+        ['📶', 'LAN games and Fun games do not count.'],
+      ],
+      medalsTitle: 'Medals',
+      medalsNote: 'Wins and captures count in solo play against bots and online. Show your favorite medal next to your name.',
+      medals: [
+        ['♟️', 'First win', 'Win your first game.'],
+        ['🏠', 'Always home', '25 wins.'],
+        ['🎩', 'King of the board', '100 wins.'],
+        ['💥', 'Hunter', '20 pawns captured.'],
+        ['🦖', 'Devourer', '250 pawns captured.'],
+        ['😤', 'No mercy', 'Beat three hard opponents in one game.'],
+      ],
+      waysList: [
+        ['🤖', 'Solo against bots', '1–3 bots, Easy, Medium or Hard. Choose Classic or Fun.'],
+        ['🌍', 'Online room', 'Invite friends with the room code. Bots can fill the empty seats.'],
+        ['📶', 'LAN and hotspot', 'Host a room on your phone; others join over the same Wi-Fi, a hotspot or a QR code. Bots fill the empty seats here too.'],
+        ['🎓', 'How to play', 'A short guided lesson with Peaky walks you through your first moves.'],
       ],
     },
     kockice: {
