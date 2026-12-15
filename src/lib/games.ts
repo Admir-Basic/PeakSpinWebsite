@@ -1,7 +1,7 @@
 import type { Lang } from './site';
 
 /**
- * Tekstovi stranica igara (/peaks/, /mahjong/, /freecell/, /spider/, /blocks/, /kockice/, /spin-yamb/). Brojevi su trenutna default pravila igre
+ * Tekstovi stranica igara (/peaks/, /mahjong/, /freecell/, /spider/, /blocks/, /blockfit/, /kockice/, /spin-yamb/). Brojevi su trenutna default pravila igre
  * (admin ih može promijeniti u dashboardu), zato piše "trenutno".
  */
 export const games = {
@@ -235,6 +235,56 @@ export const games = {
         ['🧘', 'Zen', 'Bez sata i rang liste: igraš dok se tabla ne napuni.'],
         ['🏁', 'Utrka', '2–6 igrača, isti niz komada za sve, istovremeno. Online, na istom Wi-Fi-ju ili preko hotspota.'],
         ['⚔️', 'Dvoboj', 'Obrisani redovi šalju protivnicima sive redove sa jednom rupom, a tvoje brisanje prvo poništi one koji čekaju tebe. Može i do zadnjeg preživjelog.'],
+      ],
+    },
+    blockfit: {
+      title: 'Slagalica',
+      tagline: 'Prevuci komad, popuni red ili kolonu, očisti tablu.',
+      intro:
+        'Tabla od 8 × 8 polja i tri komada u ladici. Prevuci komad prstom na tablu: pun red ili puna kolona nestane i donese bodove. Kad postaviš sva tri, stižu nova tri. Komadi se ne okreću, a igra traje dok bar jedan komad ima mjesta. Vođena lekcija "Kako se igra" te provede kroz prve poteze.',
+      steps: [
+        ['1', 'Prevuci', 'Uhvati komad iz ladice i prevuci ga na tablu. Sjena pokazuje gdje će stati, a zlatni okvir koje linije nestaju.'],
+        ['2', 'Popuni liniju', 'Pun red ili puna kolona nestane. Red i kolona odjednom vrijede mnogo više.'],
+        ['3', 'Gradi niz', 'Kad i sljedeći komad očisti liniju, niz raste i donosi dodatne bodove. Komad bez čišćenja prekida niz.'],
+        ['4', 'Ostavi mjesta', 'Komadi se ne okreću, pa čuvaj prostor za velike. Kad nijedan komad iz ladice ne staje, partija je gotova.'],
+      ],
+      scoringTitle: 'Bodovanje',
+      scoring: [
+        ['Svaka postavljena kocka', '1'],
+        ['Jedna linija', '10'],
+        ['Dvije linije odjednom', '40'],
+        ['Tri linije odjednom', '90'],
+        ['Četiri linije odjednom', '160'],
+        ['Prazna tabla', '+300'],
+      ],
+      scoringNotes: [
+        'Više linija odjednom vrijedi mnogo više od istih linija jedna po jedna.',
+        'Niz: od drugog čišćenja zaredom dobiješ još 10 × niz.',
+        'Kraj: nijedan komad iz ladice ne staje. U brzoj igri sata nema.',
+      ],
+      obstaclesTitle: 'Prepreke u kampanji',
+      obstaclesNote: 'Na nivoima kampanje tabla ne počinje prazna, a broj komada je ograničen. Cilj nivoa je skupiti bodove, očistiti zadani broj linija ili ukloniti sve prepreke.',
+      obstacles: [
+        ['🪨', 'Kamen', 'Zauzima polje i puni liniju kao obična kocka. Nestaje samo kad očistiš njegov red ili kolonu.'],
+        ['❄️', 'Led', 'Prvo čišćenje ga samo napukne, drugo ga ukloni.'],
+        ['⭐', 'Zlatna kocka', 'Očisti njenu liniju i dobiješ 50 bonus bodova.'],
+        ['🔑', 'Ključ i lokot', 'Lokot ostaje na mjestu dok na tabli ima ključeva. Skupi sve ključeve i lokoti postanu kamen.'],
+        ['💣', 'Bomba', 'Svaki postavljen komad je odbroji za jedan. Očisti njenu liniju prije nule, inače eksplodira.'],
+        ['👑', 'Boss nivoi', 'Zadnji nivo poglavlja: svaka četiri komada na tablu padnu dva kamena.'],
+      ],
+      boostersTitle: 'Boosteri',
+      boosters: [
+        ['↶', 'Vrati', 'Vrati zadnji komad u ladicu.'],
+        ['🔨', 'Čekić', 'Razbij jednu kocku na tabli (led samo napukne).'],
+        ['🔄', 'Nova tri', 'Zamijeni komade u ladici novom trojkom.'],
+      ],
+      boostersNote: 'U brzoj igri i kampanji, najviše tri od svakog po partiji. U utrci, dvoboju, izazovu dana i turniru ih nema.',
+      waysList: [
+        ['⚡', 'Brza igra', 'Igra traje dok ima mjesta. Rezultat ide na rang listu Slagalice i u sezonu.'],
+        ['🧘', 'Zen', 'Bez kraja i rang liste: kad ništa ne staje, stignu nova tri komada.'],
+        ['🏁', 'Utrka', '2–6 igrača, isti komadi za sve, 3 minute. Online, na istom Wi-Fi-ju ili preko hotspota.'],
+        ['⚔️', 'Dvoboj', 'Dvije i više linija odjednom šalju protivnicima kamene kocke na prazna polja. Ko ostane bez mjesta, čeka kraj sa svojim bodovima.'],
+        ['☀️', 'Izazov dana', 'Isti komadi za sve igrače, jedan pokušaj dnevno.'],
       ],
     },
     kockice: {
@@ -504,6 +554,56 @@ export const games = {
         ['🧘', 'Zen', 'No clock, no leaderboard: play until the board fills up.'],
         ['🏁', 'Race', '2–6 players, the same pieces for everyone, at the same time. Online, on the same Wi-Fi or over a hotspot.'],
         ['⚔️', 'Versus', 'Cleared lines send your opponents grey rows with one gap, and your own clears first cancel the rows waiting for you. Can be played to the last one standing.'],
+      ],
+    },
+    blockfit: {
+      title: 'Block Fit',
+      tagline: 'Drag a piece, fill a row or a column, clear the board.',
+      intro:
+        'A board of 8 × 8 cells and three pieces in the tray. Drag a piece onto the board with your finger: a full row or a full column disappears and scores. Once all three are placed, three new ones arrive. Pieces do not rotate, and the game lasts while at least one piece fits. A guided "How to play" lesson walks you through your first moves.',
+      steps: [
+        ['1', 'Drag', 'Pick up a piece from the tray and drag it onto the board. The shadow shows where it lands, and a gold frame shows which lines will clear.'],
+        ['2', 'Fill a line', 'A full row or a full column disappears. A row and a column at once are worth much more.'],
+        ['3', 'Build a streak', 'When the next piece clears a line too, the streak grows and adds points. A piece without a clear ends the streak.'],
+        ['4', 'Leave room', 'Pieces do not rotate, so keep space for the big ones. When no piece in the tray fits, the game is over.'],
+      ],
+      scoringTitle: 'Scoring',
+      scoring: [
+        ['Every block placed', '1'],
+        ['One line', '10'],
+        ['Two lines at once', '40'],
+        ['Three lines at once', '90'],
+        ['Four lines at once', '160'],
+        ['Empty board', '+300'],
+      ],
+      scoringNotes: [
+        'Several lines at once are worth much more than the same lines one by one.',
+        'Streak: from the second clear in a row you get another 10 × streak.',
+        'The end: no piece in the tray fits. Quick play has no clock.',
+      ],
+      obstaclesTitle: 'Obstacles in the campaign',
+      obstaclesNote: 'On campaign levels the board does not start empty, and the number of pieces is limited. The level goal is a score, a number of lines, or removing every obstacle.',
+      obstacles: [
+        ['🪨', 'Stone', 'Takes a cell and fills a line like a normal block. It only goes away when you clear its row or column.'],
+        ['❄️', 'Ice', 'The first clear only cracks it, the second removes it.'],
+        ['⭐', 'Gold block', 'Clear its line for 50 bonus points.'],
+        ['🔑', 'Key and lock', 'A lock stays in place while there are keys on the board. Collect every key and the locks turn to stone.'],
+        ['💣', 'Bomb', 'Every piece you place counts it down by one. Clear its line before zero, or it explodes.'],
+        ['👑', 'Boss levels', 'The last level of a chapter: every four pieces, two stones drop onto the board.'],
+      ],
+      boostersTitle: 'Boosters',
+      boosters: [
+        ['↶', 'Undo', 'Put the last piece back in the tray.'],
+        ['🔨', 'Hammer', 'Break one block on the board (ice only cracks).'],
+        ['🔄', 'New three', 'Swap the pieces in the tray for a new three.'],
+      ],
+      boostersNote: 'In quick play and the campaign, up to three of each per game. Races, versus, the daily challenge and tournaments have none.',
+      waysList: [
+        ['⚡', 'Quick play', 'Play while pieces fit. Your score goes to the Block Fit leaderboard and the season.'],
+        ['🧘', 'Zen', 'No end, no leaderboard: when nothing fits, three new pieces arrive.'],
+        ['🏁', 'Race', '2–6 players, the same pieces for everyone, 3 minutes. Online, on the same Wi-Fi or over a hotspot.'],
+        ['⚔️', 'Versus', 'Two or more lines at once send stone blocks to your opponents’ empty cells. Whoever runs out of room waits for the end with their points.'],
+        ['☀️', 'Daily challenge', 'The same pieces for every player, one try a day.'],
       ],
     },
     kockice: {

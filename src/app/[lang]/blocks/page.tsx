@@ -122,8 +122,8 @@ export default async function BlocksPage({ params }: PageProps<'/[lang]/blocks'>
           ))}
         </div>
         <div className="reveal mt-10 flex flex-wrap justify-center gap-3">
-          <Link href={`/${lang}/spider/`} className="inline-flex items-center gap-2 rounded-xl border border-spider/40 px-5 py-3 font-bold text-spider transition hover:gap-3 hover:bg-spider/10">
-            {all.spider.title} →
+          <Link href={`/${lang}/blockfit/`} className="inline-flex items-center gap-2 rounded-xl border border-blockfit/40 px-5 py-3 font-bold text-blockfit transition hover:gap-3 hover:bg-blockfit/10">
+            {all.blockfit.title} →
           </Link>
           <Link href={`/${lang}/peaks/`} className="inline-flex items-center gap-2 rounded-xl border border-peaks/40 px-5 py-3 font-bold text-peaks transition hover:gap-3 hover:bg-peaks/10">
             {all.peaks.title} →

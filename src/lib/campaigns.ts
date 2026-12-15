@@ -4,7 +4,7 @@ import type { Lang } from './site';
  * Kampanje na stranicama igara (PLAN A8): vodič, priča i poglavlja. Brojevi su trenutni sadržaj
  * (`pnpm gen:campaign` u backendu); admin dodaje nivoe u dashboardu, pa piše "i stalno ih je više".
  */
-export type CampaignGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'kockice' | 'spinyamb';
+export type CampaignGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'blockfit' | 'kockice' | 'spinyamb';
 
 interface CampaignText {
   guide: string;
@@ -72,6 +72,14 @@ export const campaigns: Record<Lang, Record<CampaignGame, CampaignText>> = {
       chapters: ['Gradilište', 'Kamenolom', 'Ledena pećina', 'Rudnik zlata', 'Stara kapija', 'Skladište baruta', 'Vrh tornja'],
       levels: 68,
     },
+    blockfit: {
+      guide: 'Drvoslav',
+      guideId: 'stolar',
+      quote: 'Svaki komad ima svoje mjesto.',
+      story: 'Drvoslav, majstor stolar, uči te zanatu u svojoj radionici. Put do majstorskog ispita vodi kroz kamenolom, ledaru, zlatnu žilu, ključarevu radionicu i barutanu, a svako poglavlje donosi novu prepreku na tabli.',
+      chapters: ['Radionica', 'Kamenolom', 'Ledara', 'Zlatna žila', 'Ključareva radionica', 'Barutana', 'Majstorski ispit'],
+      levels: 70,
+    },
     kockice: {
       guide: 'Kocko',
       guideId: 'kocko',
@@ -129,6 +137,14 @@ export const campaigns: Record<Lang, Record<CampaignGame, CampaignText>> = {
       story: 'Bricky the Builder is building a tower to the clouds, and that takes lots of tidy rows. The road leads through the quarry, an ice cave, a gold mine, an old locked gate and a powder store, all the way to the top of the tower.',
       chapters: ['Building Site', 'The Quarry', 'Ice Cave', 'Gold Mine', 'The Old Gate', 'Powder Store', 'Top of the Tower'],
       levels: 68,
+    },
+    blockfit: {
+      guide: 'Timber',
+      guideId: 'stolar',
+      quote: 'Every piece has its place.',
+      story: 'Timber, the master carpenter, teaches you the craft in the workshop. The road to the master’s exam leads through the quarry, the icehouse, the golden vein, the locksmith’s shop and the powder room, and every chapter brings a new obstacle to the board.',
+      chapters: ['The Workshop', 'The Quarry', 'The Icehouse', 'The Golden Vein', 'The Locksmith’s Shop', 'The Powder Room', 'The Master’s Exam'],
+      levels: 70,
     },
     kockice: {
       guide: 'Dicey',

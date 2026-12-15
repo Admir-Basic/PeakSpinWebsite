@@ -115,6 +115,25 @@ const ART: Record<string, React.ReactNode> = {
       <Face x={49} y={53} gap={13} eye={5.5} mouthY={11} cheeks="#f59a7a" />
     </g>
   ),
+  // Drvoslav (en Timber), vodič Slagalice: drvena kocka sa zelenim šiltom i olovkom
+  stolar: (
+    <g transform="rotate(-2 50 60)">
+      <rect x={16} y={34} width={70} height={60} rx={11} fill="#7a4a22" />
+      <rect x={14} y={31} width={70} height={60} rx={11} fill="#cf9152" />
+      <rect x={14} y={31} width={70} height={13} rx={11} fill="#fff" opacity={0.16} />
+      <path d="M20 56 C34 52 44 60 60 55 C70 52 76 56 82 54 M20 70 C30 66 42 74 56 69 C66 66 74 71 82 68 M24 83 C36 80 48 86 62 82" stroke="#a8693a" strokeWidth={1.6} fill="none" opacity={0.75} />
+      <g transform="translate(58 22) rotate(-17)">
+        <rect x={0} y={-4} width={30} height={8} rx={2} fill="#f2c53d" />
+        <rect x={0} y={-4} width={6} height={8} rx={2} fill="#e0706a" />
+        <path d="M30 -4 L30 4 L38 0 Z" fill="#f3d7a8" />
+        <path d="M35 -1.4 L35 1.4 L38 0 Z" fill="#1b1530" />
+      </g>
+      <path d="M16 36 C18 18 36 12 52 13 C68 14 82 20 84 34 L84 38 L16 38 Z" fill="#3f7350" />
+      <rect x={10} y={33} width={52} height={7} rx={3.5} fill="#2f5a3d" />
+      <circle cx={50} cy={14} r={3.5} fill="#2f5a3d" />
+      <Face x={49} y={56} gap={13} eye={5.5} mouthY={11} cheeks="#e8826a" />
+    </g>
+  ),
 };
 
 /** Nacrtan vodič (SVG). */

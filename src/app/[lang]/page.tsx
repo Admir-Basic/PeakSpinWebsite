@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import { FloatingDeco } from '@/components/deco';
 import { DiceFan, FreeCellFan, MahjongFan, PeaksFan, SpiderFan } from '@/components/autoplay';
 import { BlocksBoard } from '@/components/blocks';
+import { BlockFitBoard } from '@/components/blockfit';
 import { BrandMark } from '@/components/brand-mark';
 import { Mascot } from '@/components/mascot';
 import { Reels } from '@/components/reels';
@@ -158,6 +159,25 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
                 ))}
               </ul>
               <span className="mt-5 inline-flex items-center gap-1 font-bold text-blocks transition group-hover:gap-2">{g.more} →</span>
+            </article>
+          </Link>
+
+          <Link href={`/${lang}/blockfit/`} className="reveal group relative block hover:z-10" style={delay(205)}>
+            <article className="lift shine h-full rounded-3xl bg-gradient-to-br from-[#c0582e] to-[#3a1508] p-6 shadow-xl shadow-black/40">
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="text-2xl font-extrabold">{d.blockfitTitle}</h3>
+                <BlockFitBoard compact className="h-16 w-auto shrink-0" />
+              </div>
+              <p className="mt-3 text-white/85">{d.blockfitText}</p>
+              <ul className="mt-4 space-y-1.5">
+                {d.blockfitPoints.map((p) => (
+                  <li key={p} className="flex gap-2 text-white/85">
+                    <span className="text-blockfit">✓</span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <span className="mt-5 inline-flex items-center gap-1 font-bold text-blockfit transition group-hover:gap-2">{g.more} →</span>
             </article>
           </Link>
 
