@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { FloatingDeco } from '@/components/deco';
-import { BlocksBoard } from '@/components/blocks';
+import { BlocksPlay } from '@/components/blocks-play';
 import { StoreButtons } from '@/components/store-buttons';
 import { CampaignSection } from '@/components/campaign-section';
 import { dict } from '@/lib/dict';
@@ -28,7 +28,7 @@ export default async function BlocksPage({ params }: PageProps<'/[lang]/blocks'>
   return (
     <>
       <section className="relative isolate">
-        <FloatingDeco />
+        <FloatingDeco game="blocks" />
         <div className="mx-auto max-w-5xl px-4 pt-8 pb-10 sm:px-6">
           <Link href={`/${lang}/`} className="text-sm text-white/60 transition hover:text-white">
             ← {all.back}
@@ -43,7 +43,7 @@ export default async function BlocksPage({ params }: PageProps<'/[lang]/blocks'>
               <StoreButtons getOn={d.getOn} soon={d.soon} />
             </div>
             <div className="reveal rounded-3xl bg-gradient-to-br from-[#3d5fb8] to-[#0c1a3d] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
-              <BlocksBoard labels={g.board} className="mx-auto h-80 w-auto max-w-full sm:h-96" />
+              <BlocksPlay labels={g.board} play={g.play} />
             </div>
           </div>
         </div>

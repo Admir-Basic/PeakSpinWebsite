@@ -26,7 +26,7 @@ function shade(hex: string, f: number): string {
 }
 
 /** Jedna kocka: tamnije tijelo, svjetlije lice, odsjaj gore i znak boje. */
-function Cell({ x, y, k, s = S }: { x: number; y: number; k: string; s?: number }) {
+export function Cell({ x, y, k, s = S }: { x: number; y: number; k: string; s?: number }) {
   const c = COLORS[k]!;
   const r = s * 0.24;
   const p = s * 0.04;

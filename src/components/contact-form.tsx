@@ -14,9 +14,25 @@ type State = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind:
  * Forma šalje na backend `POST /contact` (statična stranica nema svoj server).
  * Skriveno polje `website` je zamka za botove. Kad server nije dostupan, nudi se email.
  */
-export function ContactForm({ t, lang, apiUrl, email }: { t: ContactTexts; lang: string; apiUrl: string; email: string }) {
-  const [topic, setTopic] = useState<Topic>('support');
-  const [values, setValues] = useState({ name: '', email: '', message: '', website: '' });
+export function ContactForm({
+  t,
+  lang,
+  apiUrl,
+  email,
+  topic: fixedTopic,
+  message: startMessage = '',
+}: {
+  t: ContactTexts;
+  lang: string;
+  apiUrl: string;
+  email: string;
+  /** stalna tema (forma bez izbora teme, npr. zahtjev za brisanje naloga) */
+  topic?: Topic;
+  /** početni tekst poruke */
+  message?: string;
+}) {
+  const [topic, setTopic] = useState<Topic>(fixedTopic ?? 'support');
+  const [values, setValues] = useState({ name: '', email: '', message: startMessage, website: '' });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [state, setState] = useState<State>({ kind: 'idle' });
 
@@ -48,7 +64,7 @@ export function ContactForm({ t, lang, apiUrl, email }: { t: ContactTexts; lang:
       });
       if (res.ok) {
         setState({ kind: 'sent' });
-        setValues({ name: '', email: '', message: '', website: '' });
+        setValues({ name: '', email: '', message: startMessage, website: '' });
       } else if (res.status === 429) setState({ kind: 'error', text: t.errors.tooMany, mail: false });
       else setState({ kind: 'error', text: t.errors.server, mail: true });
     } catch {
@@ -97,6 +113,7 @@ export function ContactForm({ t, lang, apiUrl, email }: { t: ContactTexts; lang:
         </label>
       </div>
 
+      {!fixedTopic && (
       <fieldset>
         <legend className="mb-1.5 text-sm font-semibold text-white/85">{t.topic}</legend>
         <div className="flex flex-wrap gap-2">
@@ -121,6 +138,7 @@ export function ContactForm({ t, lang, apiUrl, email }: { t: ContactTexts; lang:
           })}
         </div>
       </fieldset>
+      )}
 
       <label className="grid gap-1.5">
         <span className="flex items-baseline justify-between text-sm font-semibold text-white/85">

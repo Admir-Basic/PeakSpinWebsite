@@ -1,21 +1,23 @@
 /**
- * Podaci o stranici. Prije objave zamijeni oznake u uglastim zagradama pravim podacima
- * (pravno lice ili ime, kontakt email, država). Uslovi i privatnost su predložak: neka ih pregleda pravnik.
+ * Podaci o stranici (2026-12-15: produkcija na peakspin.spillthegames.com, usluga fizičkog lica iz BiH).
+ * Uslovi i privatnost nisu pregledani kod pravnika.
  */
 export const site = {
   name: 'PeakSpin',
-  /** javna adresa stranice (za slike pri dijeljenju linka); zamijeni pravom domenom */
-  url: 'https://peakspin.example',
+  /** javna adresa stranice (za slike pri dijeljenju linka) */
+  url: 'https://peakspin.spillthegames.com',
   /** kontakt za podršku i zahtjeve za brisanje podataka */
-  contactEmail: 'kontakt@peakspin.example',
-  /** REST adresa backenda (kontakt forma šalje na `${apiUrl}/contact`); zamijeni pravom https adresom servera */
+  contactEmail: 'admir.basic.dev@gmail.com',
+  /** REST adresa backenda (kontakt forma šalje na `${apiUrl}/contact`); u produkciji je daje build (Dockerfile, NEXT_PUBLIC_API_URL) */
   apiUrl: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:2568',
   /** ko pruža uslugu (firma ili fizičko lice) */
-  operator: '[naziv firme ili ime i prezime]',
-  /** država čije pravo važi */
-  country: '[država]',
+  operator: 'Admir Bašić',
+  /** država čije pravo važi (bs u genitivu: "pravo države …") */
+  country: { bs: 'Bosne i Hercegovine', en: 'Bosnia and Herzegovina' },
+  /** pružalac hostinga servera (politika privatnosti) */
+  hosting: { bs: 'Contabo GmbH, Njemačka (server u EU)', en: 'Contabo GmbH, Germany (server in the EU)' },
   /** datum zadnje izmjene uslova i privatnosti */
-  updated: '2026-12-10',
+  updated: '2026-12-15',
   /** linkovi na store kad aplikacija bude objavljena (null = "uskoro") */
   playStoreUrl: null as string | null,
   appStoreUrl: null as string | null,

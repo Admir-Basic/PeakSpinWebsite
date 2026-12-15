@@ -9,7 +9,7 @@ const COLS = 9;
 const ROWS = 18;
 
 /** Naše boje kocki, kao `BLOCK_COLORS` u aplikaciji. */
-const COLORS: Record<string, string> = { I: '#4f8fd6', O: '#e3b23c', T: '#9b5dd0', S: '#5f9a6e', Z: '#d65a6e', J: '#5c6f94', L: '#e8874a' };
+export const COLORS: Record<string, string> = { I: '#4f8fd6', O: '#e3b23c', T: '#9b5dd0', S: '#5f9a6e', Z: '#d65a6e', J: '#5c6f94', L: '#e8874a' };
 
 function shade(hex: string, f: number): string {
   const n = parseInt(hex.slice(1), 16);
@@ -18,7 +18,7 @@ function shade(hex: string, f: number): string {
 }
 
 /** Jedna kocka: svjetlo gore, sjena dole. */
-function Cell({ x, y, k, s = S }: { x: number; y: number; k: string; s?: number }) {
+export function Cell({ x, y, k, s = S }: { x: number; y: number; k: string; s?: number }) {
   const c = COLORS[k]!;
   const r = s * 0.2;
   return (

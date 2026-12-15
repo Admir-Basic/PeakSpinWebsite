@@ -38,7 +38,7 @@ function Bs() {
 
       <h2>Kupovine i reklame</h2>
       <p>
-        U aplikaciji se mogu kupiti coinsi, energija, pomoć, neograničena energija (na određeno vrijeme ili zauvijek) i „Bez reklama“. To je digitalni sadržaj koji se isporučuje odmah;
+        U aplikaciji se mogu kupiti coinsi, energija, pomoć, boosteri, teme (izgled karata i stola), neograničena energija (na određeno vrijeme ili zauvijek) i „Bez reklama“. To je digitalni sadržaj koji se isporučuje odmah;
         plaćanje i povrat novca idu preko Google Play-a ili App Store-a, po njihovim pravilima. Ako je novac vraćen, uklanjamo ono što je kupovina dala (već potrošeni coinsi se ne
         vraćaju). Kupljeni coinsi se ne mogu zamijeniti nazad za novac. Kupljeno ne daje prednost u rangiranim mečevima ni turnirima. „Bez reklama“ ukida reklame između partija; reklame za nagradu ostaju dobrovoljne, uz
         dnevni limit.
@@ -52,7 +52,10 @@ function Bs() {
       </ul>
 
       <h2>Ponašanje</h2>
-      <p>Poštuj druge igrače. Zabranjeni su uznemiravanje, prevare i pokušaji ometanja rada servera.</p>
+      <p>
+        Poštuj druge igrače, i u glasovnom razgovoru. Zabranjeni su uznemiravanje, prevare i pokušaji ometanja rada servera. Glas je moguć samo sa igračima iz tvoje
+        grupe (online) ili iz iste sobe na lokalnoj mreži, uključuješ ga sam i možeš ga isključiti kad god želiš.
+      </p>
 
       <h2>Sadržaj i prava</h2>
       <p>
@@ -75,7 +78,7 @@ function Bs() {
 
       <h2>Izmjene i pravo</h2>
       <p>
-        O bitnim izmjenama uslova obavijestićemo u aplikaciji ili na ovoj stranici. Na uslove se primjenjuje pravo države {site.country}. Pitanja: <Mail />.
+        O bitnim izmjenama uslova obavijestićemo u aplikaciji ili na ovoj stranici. Na uslove se primjenjuje pravo države {site.country.bs}. Pitanja: <Mail />.
       </p>
     </>
   );
@@ -103,7 +106,7 @@ function En() {
 
       <h2>Purchases and ads</h2>
       <p>
-        You can buy coins, energy, hints, unlimited energy (for a limited time or forever) and “No ads” in the app. This is digital content delivered immediately; payment and refunds go
+        You can buy coins, energy, hints, boosters, themes (card and table looks), unlimited energy (for a limited time or forever) and “No ads” in the app. This is digital content delivered immediately; payment and refunds go
         through Google Play or the App Store, under their rules. If a purchase is refunded, we remove what it gave (coins already spent are not returned). Bought coins cannot be exchanged back for money. Purchases give no advantage in
         ranked matches or tournaments. “No ads” removes ads between games; reward ads stay optional, with a daily limit.
       </p>
@@ -116,7 +119,10 @@ function En() {
       </ul>
 
       <h2>Conduct</h2>
-      <p>Respect other players. Harassment, scams and attempts to disrupt the server are prohibited.</p>
+      <p>
+        Respect other players, in voice chat too. Harassment, scams and attempts to disrupt the server are prohibited. Voice is possible only with players from your
+        group (online) or from the same local-network room; you turn it on yourself and can turn it off at any time.
+      </p>
 
       <h2>Content and rights</h2>
       <p>The app, graphics, levels and other content belong to us or our licensors. You get a personal, non-transferable right to use the app for entertainment.</p>
@@ -137,7 +143,7 @@ function En() {
 
       <h2>Changes and law</h2>
       <p>
-        We will announce significant changes in the app or on this page. These terms are governed by the law of {site.country}. Questions: <Mail />.
+        We will announce significant changes in the app or on this page. These terms are governed by the law of {site.country.en}. Questions: <Mail />.
       </p>
     </>
   );

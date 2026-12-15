@@ -28,7 +28,7 @@ export default async function MahjongPage({ params }: PageProps<'/[lang]/mahjong
   return (
     <>
       <section className="relative isolate">
-        <FloatingDeco />
+        <FloatingDeco game="mahjong" />
         <div className="mx-auto max-w-5xl px-4 pt-8 pb-10 sm:px-6">
           <Link href={`/${lang}/`} className="text-sm text-white/60 transition hover:text-white">
             ← {all.back}

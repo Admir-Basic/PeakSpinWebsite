@@ -265,3 +265,7 @@ body {
   *, ::before, ::after { animation: none !important; transition: none !important; }
   .reveal, .reveal .deal-card { opacity: 1; transform: none; }
 }
+
+/* mala igra Blokova: bljesak kad nestane red */
+@keyframes bp-flash { from { opacity: 0.35; } to { opacity: 0; } }
+.bp-flash { animation: bp-flash 0.35s ease-out forwards; pointer-events: none; }

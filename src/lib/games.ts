@@ -200,6 +200,19 @@ export const games = {
       intro:
         'Komadi od po četiri kocke padaju na tablu od 9 × 18 polja. Pomjeraj ih i okreći tako da popuniš cijeli red: pun red nestane i donese bodove. Partija traje 3 minute, a svakih 10 obrisanih redova komadi padaju brže. Vođena lekcija "Kako se igra" te provede kroz prve poteze.',
       board: { hold: 'Čuvaj', next: 'Dalje' },
+      play: {
+        start: 'Probaj ovdje',
+        again: 'Igraj ponovo',
+        score: 'Bodovi',
+        lines: 'Redovi',
+        over: 'Kraj igre',
+        keys: 'Tastatura: ← → pomjeri, ↑ okreni, ↓ spusti, razmak baci.',
+        left: 'Lijevo',
+        right: 'Desno',
+        rotate: 'Okreni',
+        down: 'Spusti',
+        drop: 'Baci',
+      },
       steps: [
         ['1', 'Pomjeri i okreni', 'Komad pada sam. Pomjeri ga lijevo ili desno i okreni, a senka pokazuje gdje će pasti.'],
         ['2', 'Spusti', 'Spusti ga brže ili ga baci pravo do dna. Oba donose bodove za svako polje.'],
@@ -519,6 +532,19 @@ export const games = {
       intro:
         'Pieces of four blocks fall onto a board of 9 × 18 cells. Move and rotate them to fill a whole row: a full row disappears and scores. A game lasts 3 minutes, and every 10 lines cleared the pieces fall faster. A guided "How to play" lesson walks you through your first moves.',
       board: { hold: 'Hold', next: 'Next' },
+      play: {
+        start: 'Try it here',
+        again: 'Play again',
+        score: 'Score',
+        lines: 'Lines',
+        over: 'Game over',
+        keys: 'Keyboard: ← → move, ↑ rotate, ↓ soft drop, space hard drop.',
+        left: 'Left',
+        right: 'Right',
+        rotate: 'Rotate',
+        down: 'Down',
+        drop: 'Drop',
+      },
       steps: [
         ['1', 'Move and rotate', 'The piece falls on its own. Move it left or right and rotate it; the shadow shows where it will land.'],
         ['2', 'Drop', 'Drop it faster or send it straight to the bottom. Both score for every cell.'],

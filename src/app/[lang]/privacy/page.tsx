@@ -38,7 +38,8 @@ function Bs() {
           <b>Društveno.</b> Lista prijatelja i zahtjeva, članstva u grupama, pozivi u sobe.
         </li>
         <li>
-          <b>Tehnički podaci.</b> Vrijeme zadnje aktivnosti, sesije za prijavu (token za obnovu čuvamo samo kao kriptografski otisak) i IP adresa u logovima servera.
+          <b>Tehnički podaci.</b> Vrijeme zadnje aktivnosti i sesije za prijavu (token za obnovu čuvamo samo kao kriptografski otisak). Server ne upisuje IP adrese u
+          logove; logovi imaju samo servisne poruke i greške.
         </li>
         <li>
           <b>Statistika korištenja.</b> Da znamo kako se aplikacija koristi i šta da poboljšamo: platforma (Android / iOS) i verzija aplikacije, dani i broj ulazaka u
@@ -75,12 +76,17 @@ function Bs() {
         <b>Kamera</b> se koristi samo za skeniranje QR koda grupe ili sobe; slika se ne čuva i ne šalje. <b>Lokalna mreža</b> služi samo za igru sa telefonima na istom
         Wi-Fi-ju ili hotspotu.
       </p>
+      <p>
+        <b>Mikrofon</b> se koristi samo kad u sobi uključiš glas, za razgovor sa igračima iz svoje grupe (online) ili iz iste sobe na lokalnoj mreži. Glas ide direktno
+        između telefona (WebRTC); naš server prenosi samo poruke za uspostavu veze, a razgovor se nigdje ne snima ni čuva. Za uspostavu veze telefon pita javni STUN
+        server (Google) za svoju javnu IP adresu, a tu adresu vidi i telefon sa kojim razgovaraš.
+      </p>
 
       <h2>Šta ne radimo</h2>
       <ul>
         <li>Ne dajemo oglašivačima tvoj email, nadimak ni rezultate. Personalizovane reklame su samo uz tvoju saglasnost (u EU), a izbor možeš promijeniti u aplikaciji: Nalog → Postavke privatnosti reklama.</li>
         <li>Ne prodajemo podatke i ne dijelimo ih radi marketinga.</li>
-        <li>Ne prikupljamo lokaciju, kontakte, fotografije ni mikrofon.</li>
+        <li>Ne prikupljamo tačnu lokaciju, kontakte ni fotografije i ne snimamo glas.</li>
       </ul>
 
       <h2>Zašto koristimo podatke</h2>
@@ -93,8 +99,8 @@ function Bs() {
 
       <h2>Ko obrađuje podatke</h2>
       <p>
-        Podaci su na našem serveru kod pružaoca hostinga [naziv hostinga, država]. Email za kod za prijavu šalje [pružalac email usluge]. Oni podatke obrađuju samo po
-        našem nalogu.
+        Podaci su na našem serveru kod pružaoca hostinga {site.hosting.bs}. Email sa kodom za prijavu šaljemo preko pružaoca email usluge (SMTP). Oni podatke
+        obrađuju samo po našem nalogu.
       </p>
       <p>
         Reklame prikazuje Google (AdMob), kupovine obrađuju Google Play i Apple App Store, a potvrde kupovina nam prosljeđuje RevenueCat. Za podatke koje oni prikupe
@@ -105,7 +111,8 @@ function Bs() {
       <ul>
         <li>Podatke naloga i igre dok nalog postoji.</li>
         <li>Kod za prijavu važi 10 minuta; sesije za prijavu najviše 90 dana od zadnje upotrebe.</li>
-        <li>Logove servera najviše [30] dana.</li>
+        <li>Logovi servera imaju ograničenu veličinu, pa se stariji zapisi sami brišu kad se popune novima.</li>
+        <li>Kopije baze (za slučaj kvara) 14 dana; obrisan nalog nestaje i iz njih za najviše 14 dana.</li>
       </ul>
 
       <h2>Brisanje naloga</h2>
@@ -154,7 +161,8 @@ function En() {
           <b>Social.</b> Friend list and requests, group memberships, room invites.
         </li>
         <li>
-          <b>Technical data.</b> Last activity time, sign-in sessions (we only store a cryptographic hash of the refresh token) and the IP address in server logs.
+          <b>Technical data.</b> Last activity time and sign-in sessions (we only store a cryptographic hash of the refresh token). The server does not write IP
+          addresses to its logs; logs contain only service messages and errors.
         </li>
         <li>
           <b>Usage statistics.</b> To learn how the app is used and what to improve: platform (Android / iOS) and app version, the days and number of times you open the
@@ -190,12 +198,17 @@ function En() {
         The <b>camera</b> is used only to scan a group or room QR code; the image is not stored or sent. The <b>local network</b> is used only to play with phones on the
         same Wi-Fi or hotspot.
       </p>
+      <p>
+        The <b>microphone</b> is used only when you turn on voice in a room, to talk with players from your group (online) or from the same local-network room. Voice goes
+        directly between phones (WebRTC); our server only relays the messages that set up the connection, and the conversation is never recorded or stored. To set up
+        the connection, the phone asks a public STUN server (Google) for its public IP address, and the phone you talk to also sees that address.
+      </p>
 
       <h2>What we do not do</h2>
       <ul>
         <li>We do not give advertisers your email, nickname or scores. Personalized ads are shown only with your consent (in the EU), and you can change your choice in the app: Account → Ad privacy settings.</li>
         <li>We do not sell data or share it for marketing.</li>
-        <li>We do not collect location, contacts, photos or microphone data.</li>
+        <li>We do not collect precise location, contacts or photos, and we do not record voice.</li>
       </ul>
 
       <h2>Why we use data</h2>
@@ -208,8 +221,8 @@ function En() {
 
       <h2>Who processes data</h2>
       <p>
-        Data is stored on our server at the hosting provider [hosting name, country]. Sign-in code emails are sent by [email provider]. They process data only on our
-        instructions.
+        Data is stored on our server at the hosting provider {site.hosting.en}. Sign-in code emails are sent through an email service provider (SMTP). They process
+        data only on our instructions.
       </p>
       <p>
         Ads are served by Google (AdMob), purchases are processed by Google Play and the Apple App Store, and purchase confirmations reach us through RevenueCat. Their
@@ -220,7 +233,8 @@ function En() {
       <ul>
         <li>Account and game data for as long as the account exists.</li>
         <li>A sign-in code is valid for 10 minutes; sign-in sessions for at most 90 days after last use.</li>
-        <li>Server logs for at most [30] days.</li>
+        <li>Server logs have a limited size, so older entries are removed automatically as new ones come in.</li>
+        <li>Database backups (in case of failure) for 14 days; a deleted account disappears from them within 14 days at most.</li>
       </ul>
 
       <h2>Deleting your account</h2>

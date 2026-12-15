@@ -1,35 +1,115 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { Cell as BfCell } from './blockfit';
+import { Cell as BlCell } from './blocks';
 import { PlayingCard } from './cards';
+import { Die } from './dice';
+import { MahjongTile } from './mahjong';
 
-type Item = { kind: 'card'; rank: number; suit: number } | { kind: 'symbol'; s: string };
+/** Igra čija stranica je otvorena; ukrasi u pozadini su iz te igre (bez igre: mješavina). */
+export type DecoGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb' | 'blocks' | 'blockfit';
 
-/** Karte i simboli koji polako lebde iza naslova (samo ukras, bez teksta za čitače ekrana). */
-const ITEMS: (Item & { left: string; top: string; size: number; r: number; t: number; delay: number; opacity: number })[] = [
-  { kind: 'card', rank: 1, suit: 0, left: '4%', top: '12%', size: 3.2, r: -14, t: 8, delay: 0, opacity: 0.25 },
-  { kind: 'card', rank: 13, suit: 1, left: '44%', top: '6%', size: 2.6, r: 12, t: 9, delay: 1.2, opacity: 0.2 },
-  { kind: 'symbol', s: 's5', left: '88%', top: '8%', size: 2.4, r: 0, t: 7, delay: 0.6, opacity: 0.3 },
-  { kind: 'card', rank: 7, suit: 2, left: '92%', top: '62%', size: 2.8, r: 18, t: 10, delay: 2, opacity: 0.2 },
-  { kind: 'symbol', s: 's3', left: '36%', top: '78%', size: 2.2, r: 0, t: 8, delay: 0.3, opacity: 0.25 },
-  { kind: 'card', rank: 12, suit: 3, left: '1%', top: '70%', size: 2.4, r: -8, t: 9, delay: 1.6, opacity: 0.18 },
-  { kind: 'symbol', s: 's1', left: '62%', top: '88%', size: 2, r: 0, t: 6.5, delay: 2.4, opacity: 0.22 },
+type Item =
+  | { kind: 'card'; rank: number; suit: number }
+  | { kind: 'symbol'; s: string }
+  | { kind: 'tile'; face: number }
+  | { kind: 'die'; value: number }
+  | { kind: 'blocks'; k: string; cells: [number, number][] }
+  | { kind: 'blockfit'; k: string; cells: [number, number][] };
+
+/** Mjesta, veličine i kretanje su ista za sve igre; mijenja se samo šta lebdi. */
+const SPOTS = [
+  { left: '4%', top: '12%', size: 3.2, r: -14, t: 8, delay: 0, opacity: 0.25 },
+  { left: '44%', top: '6%', size: 2.6, r: 12, t: 9, delay: 1.2, opacity: 0.2 },
+  { left: '88%', top: '8%', size: 2.4, r: 0, t: 7, delay: 0.6, opacity: 0.3 },
+  { left: '92%', top: '62%', size: 2.8, r: 18, t: 10, delay: 2, opacity: 0.2 },
+  { left: '36%', top: '78%', size: 2.2, r: 0, t: 8, delay: 0.3, opacity: 0.25 },
+  { left: '1%', top: '70%', size: 2.4, r: -8, t: 9, delay: 1.6, opacity: 0.18 },
+  { left: '62%', top: '88%', size: 2, r: 0, t: 6.5, delay: 2.4, opacity: 0.22 },
 ];
 
-export function FloatingDeco() {
+const card = (rank: number, suit: number): Item => ({ kind: 'card', rank, suit });
+const sym = (s: string): Item => ({ kind: 'symbol', s });
+const T: [number, number][] = [[1, 0], [0, 1], [1, 1], [2, 1]];
+const L: [number, number][] = [[2, 0], [0, 1], [1, 1], [2, 1]];
+const O: [number, number][] = [[0, 0], [1, 0], [0, 1], [1, 1]];
+const I: [number, number][] = [[0, 0], [1, 0], [2, 0], [3, 0]];
+const S: [number, number][] = [[1, 0], [2, 0], [0, 1], [1, 1]];
+const CORNER: [number, number][] = [[0, 0], [1, 0], [1, 1]];
+const LINE3: [number, number][] = [[0, 0], [1, 0], [2, 0]];
+const SQ: [number, number][] = [[0, 0], [1, 0], [0, 1], [1, 1]];
+const ONE: [number, number][] = [[0, 0]];
+
+const SETS: Record<DecoGame | 'mix', Item[]> = {
+  mix: [card(1, 0), card(13, 1), sym('s5'), card(7, 2), sym('s3'), card(12, 3), sym('s1')],
+  peaks: [card(1, 0), card(13, 1), card(5, 2), card(7, 3), card(12, 1), card(9, 0), card(3, 2)],
+  freecell: [card(13, 0), card(1, 1), card(10, 3), card(11, 2), card(2, 0), card(12, 1), card(6, 3)],
+  spider: [card(1, 0), card(13, 0), card(8, 0), card(12, 0), card(5, 0), card(11, 0), card(2, 0)],
+  mahjong: [5, 28, 13, 32, 22, 31, 0].map((face): Item => ({ kind: 'tile', face })),
+  kockice: [1, 5, 3, 6, 2, 4, 5].map((value): Item => ({ kind: 'die', value })),
+  spinyamb: [sym('s1'), sym('s2'), sym('wild'), sym('s4'), sym('s3'), sym('s5'), sym('s6')],
+  blocks: [
+    { kind: 'blocks', k: 'T', cells: T },
+    { kind: 'blocks', k: 'I', cells: I },
+    { kind: 'blocks', k: 'O', cells: O },
+    { kind: 'blocks', k: 'L', cells: L },
+    { kind: 'blocks', k: 'S', cells: S },
+    { kind: 'blocks', k: 'Z', cells: [[0, 0], [1, 0], [1, 1], [2, 1]] },
+    { kind: 'blocks', k: 'J', cells: [[0, 0], [0, 1], [1, 1], [2, 1]] },
+  ],
+  blockfit: [
+    { kind: 'blockfit', k: '1', cells: CORNER },
+    { kind: 'blockfit', k: '4', cells: LINE3 },
+    { kind: 'blockfit', k: '6', cells: SQ },
+    { kind: 'blockfit', k: '3', cells: T },
+    { kind: 'blockfit', k: '2', cells: ONE },
+    { kind: 'blockfit', k: '5', cells: L },
+    { kind: 'blockfit', k: '7', cells: CORNER },
+  ],
+};
+
+/** Komad od kocki (SVG), visina reda = `size` rem. */
+function Piece({ it, size }: { it: Extract<Item, { kind: 'blocks' | 'blockfit' }>; size: number }) {
+  const w = Math.max(...it.cells.map(([x]) => x)) + 1;
+  const h = Math.max(...it.cells.map(([, y]) => y)) + 1;
+  const Cell = it.kind === 'blocks' ? BlCell : BfCell;
+  const cell = size * 0.42;
+  return (
+    <svg viewBox={`0 0 ${w * 10} ${h * 10}`} style={{ width: `${w * cell}rem`, height: `${h * cell}rem` }}>
+      {it.cells.map(([x, y]) => (
+        <Cell key={`${x},${y}`} x={x * 10} y={y * 10} k={it.k} />
+      ))}
+    </svg>
+  );
+}
+
+function render(it: Item, size: number): ReactNode {
+  switch (it.kind) {
+    case 'card':
+      return <PlayingCard card={{ rank: it.rank, suit: it.suit }} style={{ width: `${size}rem`, height: `${size / 0.67}rem`, fontSize: `${size * 0.42}rem` }} className="relative" />;
+    case 'symbol':
+      // eslint-disable-next-line @next/next/no-img-element -- ukras, statični SVG
+      return <img src={`/symbols/${it.s}.svg`} alt="" style={{ width: `${size * 1.2}rem`, height: `${size * 1.2}rem` }} />;
+    case 'tile':
+      return <MahjongTile face={it.face} style={{ fontSize: `${size * 0.95}rem` }} />;
+    case 'die':
+      return <Die value={it.value} size={`${size * 0.9}rem`} />;
+    default:
+      return <Piece it={it} size={size} />;
+  }
+}
+
+/** Ukrasi koji polako lebde iza naslova, po igri stranice (samo ukras, bez teksta za čitače ekrana). */
+export function FloatingDeco({ game }: { game?: DecoGame }) {
+  const items = SETS[game ?? 'mix'];
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
-      {ITEMS.map((it, i) => {
-        const style = { left: it.left, top: it.top, '--o': it.opacity, '--r': `${it.r}deg`, '--t': `${it.t}s`, '--delay': `${it.delay}s` } as CSSProperties;
+      {SPOTS.map((sp, i) => {
+        const it = items[i % items.length]!;
+        const style = { left: sp.left, top: sp.top, '--o': sp.opacity, '--r': `${sp.r}deg`, '--t': `${sp.t}s`, '--delay': `${sp.delay}s` } as CSSProperties;
         // vanjski: polako se nagne pri učitavanju; unutrašnji: lebdi
         return (
           <div key={i} className="tilt-in absolute" style={style}>
-            <div className="float">
-            {it.kind === 'card' ? (
-              <PlayingCard card={{ rank: it.rank, suit: it.suit }} style={{ width: `${it.size}rem`, height: `${it.size / 0.67}rem`, fontSize: `${it.size * 0.42}rem` }} className="relative" />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element -- ukras, statični SVG
-              <img src={`/symbols/${it.s}.svg`} alt="" style={{ width: `${it.size * 1.2}rem`, height: `${it.size * 1.2}rem` }} />
-            )}
-            </div>
+            <div className="float">{render(it, sp.size)}</div>
           </div>
         );
       })}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { NavLink } from '@/components/nav-link';
 import { notFound } from 'next/navigation';
 import { LangSwitch } from '@/components/lang-switch';
 import { RevealObserver } from '@/components/reveal';
@@ -47,36 +48,36 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
               </span>
             </Link>
             <nav className="ml-auto flex items-center gap-0.5 text-sm text-white/75 sm:gap-1">
-              <Link className="rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-peaks hover:bg-white/10 sm:px-2.5" href={`/${lang}/peaks/`}>
+              <NavLink className="rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-peaks hover:bg-white/10 sm:px-2.5" href={`/${lang}/peaks/`}>
                 Solitaire
-              </Link>
-              <Link className="rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-mahjong hover:bg-white/10 sm:px-2.5" href={`/${lang}/mahjong/`}>
+              </NavLink>
+              <NavLink className="rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-mahjong hover:bg-white/10 sm:px-2.5" href={`/${lang}/mahjong/`}>
                 Mahjong
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-freecell hover:bg-white/10 min-[420px]:block sm:px-2.5"
                 href={`/${lang}/freecell/`}
               >
                 FreeCell
-              </Link>
-              <Link className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-spider hover:bg-white/10 md:block sm:px-2.5" href={`/${lang}/spider/`}>
+              </NavLink>
+              <NavLink className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-spider hover:bg-white/10 md:block sm:px-2.5" href={`/${lang}/spider/`}>
                 Spider
-              </Link>
-              <Link className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-blocks hover:bg-white/10 lg:block sm:px-2.5" href={`/${lang}/blocks/`}>
+              </NavLink>
+              <NavLink className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-blocks hover:bg-white/10 lg:block sm:px-2.5" href={`/${lang}/blocks/`}>
                 {lang === 'bs' ? 'Blokovi' : 'Blocks'}
-              </Link>
-              <Link className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-blockfit hover:bg-white/10 xl:block sm:px-2.5" href={`/${lang}/blockfit/`}>
+              </NavLink>
+              <NavLink className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-blockfit hover:bg-white/10 xl:block sm:px-2.5" href={`/${lang}/blockfit/`}>
                 {lang === 'bs' ? 'Slagalica' : 'Block Fit'}
-              </Link>
-              <Link className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-kockice hover:bg-white/10 sm:block sm:px-2.5" href={`/${lang}/kockice/`}>
+              </NavLink>
+              <NavLink className="hidden rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-kockice hover:bg-white/10 sm:block sm:px-2.5" href={`/${lang}/kockice/`}>
                 {lang === 'bs' ? 'Kockice' : 'Dice'}
-              </Link>
-              <Link className="rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-spin hover:bg-white/10 sm:px-2.5" href={`/${lang}/spin-yamb/`}>
+              </NavLink>
+              <NavLink className="rounded-md px-2 py-1.5 font-semibold whitespace-nowrap text-spin hover:bg-white/10 sm:px-2.5" href={`/${lang}/spin-yamb/`}>
                 Pickup
-              </Link>
-              <Link className="hidden rounded-md px-2.5 py-1.5 hover:bg-white/10 hover:text-white sm:block" href={`/${lang}/contact/`}>
+              </NavLink>
+              <NavLink className="hidden rounded-md px-2.5 py-1.5 hover:bg-white/10 hover:text-white sm:block" activeClass="text-white" href={`/${lang}/contact/`}>
                 {d.contact}
-              </Link>
+              </NavLink>
               <LangSwitch lang={lang} other={other} />
             </nav>
           </header>
