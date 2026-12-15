@@ -7,7 +7,7 @@ export const site = {
   /** javna adresa stranice (za slike pri dijeljenju linka) */
   url: 'https://peakspin.spillthegames.com',
   /** kontakt za podršku i zahtjeve za brisanje podataka */
-  contactEmail: 'admir.basic.dev@gmail.com',
+  contactEmail: 'support@spillthegames.com',
   /** REST adresa backenda (kontakt forma šalje na `${apiUrl}/contact`); u produkciji je daje build (Dockerfile, NEXT_PUBLIC_API_URL) */
   apiUrl: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:2568',
   /** ko pruža uslugu (firma ili fizičko lice) */
