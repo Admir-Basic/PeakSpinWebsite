@@ -49,6 +49,9 @@ export const dict = {
     featureList: [
       ['🧑‍🤝‍🧑', 'Igra sa društvom bez interneta', 'Napravi sobu na telefonu, ostali uđu preko Wi-Fi-ja, hotspota ili QR koda.'],
       ['🌍', 'Online utrke', 'Brzi meč ili privatna soba sa kodom za prijatelje.'],
+      ['🎉', 'Zabavni mod', 'U sobi sa prijateljima: ko završi prvi, smeta ostalima kišom smajlija, trubom, patkom i drmanjem ekrana.'],
+      ['🔁', 'Serija partija', 'Više partija zaredom u istoj sobi, sa tabelom poslije svake partije i konačnim pobjednikom.'],
+      ['🎙️', 'Glas u sobi', 'Pričaj sa društvom dok igrate: na LAN-u sa svima u sobi, online sa članovima svoje grupe.'],
       ['🏆', 'Rang liste, lige i sezone', 'Dnevne i sedmične liste, sedmične lige i mjesečne sezone sa nagradama.'],
       ['🎯', 'Misije i turniri', 'Dnevne i sedmične misije, dostignuća i turniri u kojima svi igraju iste rasporede.'],
       ['👥', 'Prijatelji i grupe', 'Dodaj prijatelje po nadimku, napravi grupu i takmičite se na grupnoj listi.'],
@@ -106,6 +109,9 @@ export const dict = {
     featureList: [
       ['🧑‍🤝‍🧑', 'Play with friends offline', 'Host a room on your phone; others join over Wi-Fi, hotspot or a QR code.'],
       ['🌍', 'Online races', 'Quick match or a private room with a code for friends.'],
+      ['🎉', 'Fun mode', 'In a room with friends: whoever finishes first can tease the others with emoji rain, a horn, a duck and a screen shake.'],
+      ['🔁', 'Game series', 'Several games in a row in the same room, with standings after every game and an overall winner.'],
+      ['🎙️', 'Voice in the room', 'Talk with friends while you play: everyone in a LAN room, and members of your group online.'],
       ['🏆', 'Leaderboards, leagues and seasons', 'Daily and weekly boards, weekly leagues and monthly seasons with prizes.'],
       ['🎯', 'Missions and tournaments', 'Daily and weekly missions, achievements and tournaments where everyone plays the same deals.'],
       ['👥', 'Friends and groups', 'Add friends by nickname, create a group and compete on the group board.'],
