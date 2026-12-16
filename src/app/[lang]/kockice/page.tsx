@@ -29,7 +29,7 @@ export default async function KockicePage({ params }: PageProps<'/[lang]/kockice
     <>
       <section className="relative isolate">
         <FloatingDeco game="kockice" />
-        <div className="mx-auto max-w-5xl px-4 pt-8 pb-10 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 pt-8 pb-10 sm:px-6">
           <Link href={`/${lang}/`} className="text-sm text-white/60 transition hover:text-white">
             ← {all.back}
           </Link>
@@ -49,7 +49,7 @@ export default async function KockicePage({ params }: PageProps<'/[lang]/kockice
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="reveal mb-6 text-3xl font-bold">{all.howTo}</h2>
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {g.steps.map(([n, title, text], i) => (
@@ -62,7 +62,7 @@ export default async function KockicePage({ params }: PageProps<'/[lang]/kockice
         </ol>
       </section>
 
-      <section className="mx-auto mt-16 max-w-5xl px-4 sm:px-6">
+      <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
         <div className="reveal grid gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:grid-cols-[1fr_1.2fr]">
           <div>
             <h2 className="text-2xl font-bold">{g.scoringTitle}</h2>
@@ -92,7 +92,7 @@ export default async function KockicePage({ params }: PageProps<'/[lang]/kockice
 
       <CampaignSection game="kockice" lang={lang} accent="#f0a85a" />
 
-      <section className="mx-auto mt-16 max-w-5xl px-4 sm:px-6">
+      <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
         <h2 className="reveal mb-5 text-2xl font-bold">{all.ways}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {g.waysList.map(([icon, title, text], i) => (

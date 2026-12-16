@@ -78,7 +78,7 @@ export function GamesMenu({ label, all, allHref, items }: { label: string; all: 
       {/* panel ispod cijelog zaglavlja (zaglavlje je sticky, pa je ono okvir za absolute) */}
       <div className={`absolute inset-x-0 top-full transition duration-150 ${open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'}`}>
         <div className="menu-panel border-b border-white/10 shadow-2xl shadow-black/70">
-          <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6 sm:py-5">
+          <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-5">
             <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2">
               {items.map((g) => {
                 const on = g === current;

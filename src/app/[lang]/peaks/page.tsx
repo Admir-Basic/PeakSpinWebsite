@@ -29,7 +29,7 @@ export default async function PeaksPage({ params }: PageProps<'/[lang]/peaks'>) 
     <>
       <section className="relative isolate">
         <FloatingDeco game="peaks" />
-        <div className="mx-auto max-w-5xl px-4 pt-8 pb-10 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 pt-8 pb-10 sm:px-6">
           <Link href={`/${lang}/`} className="text-sm text-white/60 transition hover:text-white">
             ← {all.back}
           </Link>
@@ -49,7 +49,7 @@ export default async function PeaksPage({ params }: PageProps<'/[lang]/peaks'>) 
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="reveal mb-6 text-3xl font-bold">{all.howTo}</h2>
         <div className="grid gap-8">
           {g.modes.map((m, i) => (
@@ -75,7 +75,7 @@ export default async function PeaksPage({ params }: PageProps<'/[lang]/peaks'>) 
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-5xl px-4 sm:px-6">
+      <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
         <div className="reveal grid gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:grid-cols-[1fr_1.2fr]">
           <div>
             <h2 className="text-2xl font-bold">{g.scoringTitle}</h2>
@@ -103,7 +103,7 @@ export default async function PeaksPage({ params }: PageProps<'/[lang]/peaks'>) 
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-5xl px-4 sm:px-6">
+      <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
         <h2 className="reveal text-2xl font-bold">{g.obstaclesTitle}</h2>
         <p className="reveal mt-2 max-w-2xl text-white/65">{g.obstaclesNote}</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -121,7 +121,7 @@ export default async function PeaksPage({ params }: PageProps<'/[lang]/peaks'>) 
 
       <CampaignSection game="peaks" lang={lang} accent="#7fe0a8" />
 
-      <section className="mx-auto mt-16 max-w-5xl px-4 sm:px-6">
+      <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
         <h2 className="reveal mb-5 text-2xl font-bold">{all.ways}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {g.waysList.map(([icon, title, text], i) => (

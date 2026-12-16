@@ -47,6 +47,8 @@ pnpm lint
 - Ne ljuti se (PLAN A16.8, 2026-12-16): stranica `/[lang]/ludo/` (tabla, kako se igra, pravila, Zabava sa "?" poljima i pojačanjima, rang lista sa bodovima po protivniku, medalje, načini; kampanje još nema), plus tablu 11 × 11 crta `src/components/ludo.tsx` (`LudoBoard`, iste boje i polja kao `LudoArt.tsx` / `geometry.ts` u aplikaciji; kocka se zavrti na 4, zelena figura skoči četiri polja i pojede ljubičastu koja odleti u kolibu; `compact` = bez "?" polja, za karticu na početnoj), animacije `ld-*` u `globals.css`, boja teksta `--color-ludo` (`#f27aa3`, svjetlija od `#b23f68` iz aplikacije), ukras `PawnIcon` u `deco.tsx`. Početna kaže "Devet igara".
 - `pnpm build` i `npx next typegen` pišu u `.next` dok `pnpm dev` radi: poslije toga dev server zna služiti stari CSS (nove boje iz `@theme` se ne pojave). Zaustavi dev, obriši `.next`, `npx next typegen`, pa ponovo `pnpm dev`.
 
+- Širina (2026-12-16): sve sekcije, zaglavlje, podnožje i meni igara su `mx-auto max-w-6xl px-4 sm:px-6`, pa su lijevi i desni rub svuda u istoj liniji. Nova sekcija: ista klasa.
+
 ## Pravila
 - Bez riječi "slot" i "casino". Coinsi se mogu kupiti (paketi u storu, od 2026-11-29), ali se nikad ne mijenjaju nazad za novac (tako piše na stranici i u uslovima).
 - Ne koristiti zvanične Google Play / App Store bedževe bez njihovih smjernica (sada su obična dugmad sa tekstom).

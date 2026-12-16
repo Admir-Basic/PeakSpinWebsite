@@ -46,7 +46,7 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
         <RevealObserver />
         {/* zaglavlje ostaje gore pri skrolanju (sticky), preko sadržaja sa zamućenom pozadinom */}
         <div className="sticky top-0 z-50 site-header border-b border-white/10 backdrop-blur-md">
-          <header className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-3 sm:px-6">
+          <header className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
             <Link href={`/${lang}/`} className="flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo.svg" alt="" width={36} height={36} className="size-9 rounded-lg" />
@@ -69,7 +69,7 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
         <VisitBeacon apiUrl={site.apiUrl} />
         <UpdateBanner lang={lang} />
         <footer className="mt-16 border-t border-white/10">
-          <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-8 text-sm text-white/60 sm:flex-row sm:items-center sm:px-6">
+          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-white/60 sm:flex-row sm:items-center sm:px-6">
             <span>
               © {new Date().getFullYear()} {site.name}. {d.footer}
             </span>

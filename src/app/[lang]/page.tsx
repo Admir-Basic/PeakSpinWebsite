@@ -57,7 +57,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
     <>
       <section className="relative isolate">
         <FloatingDeco />
-        <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 pt-10 pb-16 sm:px-6 md:grid-cols-[1.2fr_1fr] md:pt-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-16 sm:px-6 md:grid-cols-[1.2fr_1fr] md:pt-16">
           <div className="reveal in">
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
               {first} {rest.length > 0 && <span className="shimmer">{rest.join(' ')}</span>}
@@ -88,7 +88,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-14 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {d.stats.map(([n, label, icon], i) => (
             <StatCard key={label} value={Number(n)} label={label} icon={icon} style={delay(i * 90)} />
@@ -108,7 +108,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         </div>
       </section>
 
-      <section className="mx-auto mt-14 max-w-5xl px-4 sm:px-6">
+      <section className="mx-auto mt-14 max-w-6xl px-4 sm:px-6">
         <div className="reveal grid items-center gap-6 rounded-3xl border border-gold/25 keep-dark bg-gradient-to-br from-[#22396a] to-[#0f1830] p-6 md:grid-cols-[1fr_1.3fr]">
           <div className="flex items-end justify-center gap-1">
             {(['wave', 'talk', 'celebrate'] as const).map((p, i) => (
@@ -127,7 +127,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         </div>
       </section>
 
-      <section className="mx-auto mt-14 max-w-5xl px-4 sm:px-6">
+      <section className="mx-auto mt-14 max-w-6xl px-4 sm:px-6">
         <h2 className="reveal mb-5 text-2xl font-bold">{d.features}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {d.featureList.map(([icon, title, text], i) => (

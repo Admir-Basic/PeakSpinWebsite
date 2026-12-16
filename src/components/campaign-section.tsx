@@ -10,7 +10,7 @@ export function CampaignSection({ game, lang, accent }: { game: CampaignGame; la
   const c = campaigns[lang][game];
   const t = campaignLabels[lang];
   return (
-    <section className="mx-auto mt-16 max-w-5xl px-4 sm:px-6">
+    <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
       <div className="reveal grid gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:grid-cols-[auto_1fr]">
         <div className="flex flex-col items-center gap-2 md:w-44">
           <div className="grid size-32 place-items-center rounded-full border-4 bg-black/30" style={{ borderColor: accent }}>
