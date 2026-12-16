@@ -116,7 +116,7 @@ html.light .keep-dark .accent-text { color: var(--accent); }
 /* ukras u pozadini: pri učitavanju se polako nagne (tilt-in), a lebdenje ide na unutrašnjem elementu */
 @keyframes tilt-in {
   from { opacity: 0; transform: rotate(0deg) translateY(10px); }
-  to { opacity: var(--o, 1); transform: rotate(var(--r, 0deg)); }
+  to { opacity: calc(var(--o, 1) * var(--o-k, 1)); transform: rotate(var(--r, 0deg)); }
 }
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(0deg); }
@@ -148,7 +148,7 @@ html.light .keep-dark .accent-text { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .die-roll { animation: none; } }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-.tilt-in { opacity: var(--o, 1); transform: rotate(var(--r, 0deg)); animation: tilt-in 2.2s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--delay, 0s) * 0.4) both; }
+.tilt-in { opacity: calc(var(--o, 1) * var(--o-k, 1)); transform: rotate(var(--r, 0deg)); animation: tilt-in 2.2s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--delay, 0s) * 0.4) both; }
 .float { animation: float var(--t, 7s) ease-in-out var(--delay, 0s) infinite; }
 .halo { animation: spin-slow 14s linear infinite; }
 .bob { animation: bob 3s ease-in-out infinite; }
@@ -207,6 +207,13 @@ html.light .keep-dark .accent-text { color: var(--accent); }
   color: transparent;
   animation: shimmer 5s linear infinite;
 }
+/* znak na svijetloj: obrub boje pozadine (izrez kao na tamnoj), srednji vrh tamnoplav umjesto bijelog */
+html.light .mark-cut { stroke: #f4f6fb; }
+html.light .mark-peak { fill: #1d2b52; stroke: #1d2b52; }
+/* ukrasi u pozadini na svijetloj: jasniji (bijela karta sa 25 % izgleda sivo), sa mekom sjenom */
+html.light .deco { --o-k: 2.1; }
+html.light .deco .float { filter: drop-shadow(0 8px 14px #13203d26); }
+html.light .deco .shadow-md { box-shadow: none; }
 html.light .mark-shadow { filter: drop-shadow(0 16px 26px #13203d33); }
 html.light .shimmer { background-image: linear-gradient(100deg, #d99a00 0%, #f5c84a 25%, #b06e00 50%, #f5c84a 75%, #d99a00 100%); }
 .glow-pulse { animation: glow 1.6s ease-in-out infinite; }

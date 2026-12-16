@@ -14,16 +14,33 @@ import { LANGS, isLang, site, type Lang } from '@/lib/site';
 import '../globals.css';
 
 export const dynamicParams = false;
+
+/** Kratak naslov i tekst za pregled linka (dugi `metaDescription` ostaje za pretraživače). */
+const SHARE = {
+  bs: { title: 'PeakSpin: dvanaest igara, jedan izazov', text: 'Solitaire, Mahjong, FreeCell, Spider, Ne ljuti se, Iks-oks i još šest igara u jednoj aplikaciji. Igraj sam, sa društvom na istom Wi-Fi-ju ili online.' },
+  en: { title: 'PeakSpin: twelve games, one challenge', text: "Solitaire, Mahjong, FreeCell, Spider, Don't Get Mad, Tic-Tac-Toe and six more games in one app. Play solo, with friends on the same Wi-Fi or online." },
+} as const;
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
 
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
-  const d = dict[isLang(lang) ? lang : 'bs'];
+  const l: Lang = isLang(lang) ? lang : 'bs';
+  const d = dict[l];
   return {
     metadataBase: new URL(site.url),
     title: { default: d.metaTitle, template: `%s · ${site.name}` },
     description: d.metaDescription,
-    openGraph: { title: d.metaTitle, description: d.metaDescription, siteName: site.name, type: 'website' },
+    // slika za dijeljenje linka (Slack, WhatsApp, Viber, Facebook…): public/og-<jezik>.png iz `pnpm gen:icons` u ../app
+    openGraph: {
+      title: SHARE[l].title,
+      description: SHARE[l].text,
+      siteName: site.name,
+      type: 'website',
+      url: `/${l}/`,
+      locale: l === 'bs' ? 'bs_BA' : 'en_US',
+      images: [{ url: `/og-${l}.png`, width: 1200, height: 630, alt: SHARE[l].title }],
+    },
+    twitter: { card: 'summary_large_image', title: SHARE[l].title, description: SHARE[l].text, images: [`/og-${l}.png`] },
     alternates: { languages: { bs: '/bs/', en: '/en/' } },
   };
 }

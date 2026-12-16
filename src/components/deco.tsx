@@ -204,7 +204,7 @@ function render(it: Item, size: number): ReactNode {
 export function FloatingDeco({ game }: { game?: DecoGame }) {
   const items = SETS[game ?? 'mix'];
   return (
-    <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
+    <div className="deco pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
       {SPOTS.map((sp, i) => {
         const it = items[i % items.length]!;
         const style = { left: sp.left, top: sp.top, '--o': sp.opacity, '--r': `${sp.r}deg`, '--t': `${sp.t}s`, '--delay': `${sp.delay}s` } as CSSProperties;
