@@ -42,7 +42,7 @@ export default async function TictacPage({ params }: PageProps<'/[lang]/tictac'>
               <p className="mt-4 max-w-xl text-white/75">{g.intro}</p>
               <StoreButtons getOn={d.getOn} soon={d.soon} />
             </div>
-            <div className="reveal rounded-3xl bg-gradient-to-br from-[#ff9d3b] via-[#2b5a42] to-[#0c1d16] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
+            <div className="reveal rounded-3xl keep-dark bg-gradient-to-br from-[#ff9d3b] via-[#2b5a42] to-[#0c1d16] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
               <TictacBoard className="mx-auto h-80 w-auto max-w-full sm:h-96" />
             </div>
           </div>

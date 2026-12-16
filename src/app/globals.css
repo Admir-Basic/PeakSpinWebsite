@@ -38,6 +38,60 @@ body {
     var(--color-night);
 }
 
+/* ─────────────────────────── svijetla tema (2026-12-16) ───────────────────────────
+ * `html.light` postavlja skripta u <head> ([lang]/layout.tsx) prije prvog crtanja: izbor iz localStorage
+ * (`theme`), inače tema sistema. Stranica je pisana za tamnu pozadinu (text-white/70, bg-white/5, border-white/10),
+ * pa svijetla tema zamijeni "bijelu" tamnom tintom, a "crnu" bijelom: sve providne nijanse se same okrenu.
+ * Crteži igara (karte, table) imaju svoje boje; `.keep-dark` vrati tamne vrijednosti unutar okvira koji ostaje taman.
+ */
+.site-header { background: color-mix(in srgb, var(--color-night) 75%, transparent); }
+html.light {
+  color-scheme: light;
+  background: #f4f6fb;
+  color: #131c33;
+  --color-white: #131c33;
+  --color-black: #ffffff;
+}
+html.light body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #ffd84d33, transparent 70%),
+    radial-gradient(900px 500px at 100% 40%, #c3a2ee26, transparent 70%),
+    radial-gradient(900px 500px at 0% 70%, #7fe0a826, transparent 70%),
+    #f4f6fb;
+}
+html.light .site-header { background: #ffffffbf; }
+/* tekst u bojama igara je svjetao za tamnu pozadinu; na svijetloj ide tamnija nijansa iste boje */
+html.light .text-gold { color: #a87200; }
+html.light .text-peaks { color: #1f8a52; }
+html.light .text-spin { color: #7a4fc0; }
+html.light .text-mahjong { color: #c4521f; }
+html.light .text-freecell { color: #2a6bc4; }
+html.light .text-kockice { color: #b8670f; }
+html.light .text-spider { color: #1d8a5c; }
+html.light .text-blocks { color: #3d5fb8; }
+html.light .text-blockfit { color: #c0582e; }
+html.light .text-hexa { color: #a87a00; }
+html.light .text-ludo { color: #b23f68; }
+html.light .text-five { color: #137a71; }
+html.light .text-tictac { color: #c2650a; }
+/* boja igre kao tekst (kartice, kampanja): na svijetloj tamnija */
+.accent-text { color: var(--accent); }
+html.light .accent-text { color: color-mix(in oklab, var(--accent) 62%, #000); }
+/* kartice igara i meni igara: tamna podloga, na svijetloj bijela */
+.game-card-bg { background: #111a2f; }
+html.light .game-card-bg { background: #ffffff; box-shadow: 0 10px 30px -18px #13203d55; }
+.menu-panel { background: #0d1428; }
+html.light .menu-panel { background: #ffffff; }
+/* sjene su crne i na svijetloj temi (inače bi "crna" bila bijela) */
+html.light [class*="shadow-black"] { --tw-shadow-color: color-mix(in srgb, #13203d 22%, transparent); }
+.keep-dark, html.light .keep-dark {
+  --color-white: #fff;
+  --color-black: #000;
+  color: #fff;
+}
+html.light .keep-dark .text-gold { color: var(--color-gold); }
+html.light .keep-dark .accent-text { color: var(--accent); }
+
 .legal h2 {
   @apply mt-8 mb-2 text-xl font-bold text-white;
 }
@@ -150,6 +204,7 @@ body {
   color: transparent;
   animation: shimmer 5s linear infinite;
 }
+html.light .shimmer { background-image: linear-gradient(100deg, #d99a00 0%, #f5c84a 25%, #b06e00 50%, #f5c84a 75%, #d99a00 100%); }
 .glow-pulse { animation: glow 1.6s ease-in-out infinite; }
 .pop { animation: pop 1.6s ease-out both; }
 

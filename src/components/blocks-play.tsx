@@ -342,7 +342,7 @@ export function BlocksPlay({ labels, play }: { labels: { hold: string; next: str
         <button
           type="button"
           onClick={start}
-          className="rounded-xl bg-gold px-5 py-2.5 font-extrabold text-black shadow-lg shadow-gold/20 transition hover:scale-105 active:scale-95"
+          className="rounded-xl bg-gold px-5 py-2.5 font-extrabold text-[#1a1300] shadow-lg shadow-gold/20 transition hover:scale-105 active:scale-95"
         >
           ▶ {started ? play.again : play.start}
         </button>

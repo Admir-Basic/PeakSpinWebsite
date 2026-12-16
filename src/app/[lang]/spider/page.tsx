@@ -42,7 +42,7 @@ export default async function SpiderPage({ params }: PageProps<'/[lang]/spider'>
               <p className="mt-4 max-w-xl text-white/75">{g.intro}</p>
               <StoreButtons getOn={d.getOn} soon={d.soon} />
             </div>
-            <div className="reveal rounded-3xl bg-gradient-to-br from-[#1f5a40] to-[#081a12] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
+            <div className="reveal rounded-3xl keep-dark bg-gradient-to-br from-[#1f5a40] to-[#081a12] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
               <SpiderTable />
             </div>
           </div>

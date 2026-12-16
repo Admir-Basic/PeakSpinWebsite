@@ -42,7 +42,7 @@ export default async function SpinYambPage({ params }: PageProps<'/[lang]/spin-y
               <p className="mt-4 max-w-xl text-white/75">{g.intro}</p>
               <StoreButtons getOn={d.getOn} soon={d.soon} />
             </div>
-            <div className="reveal rounded-3xl bg-gradient-to-br from-[#7a3ea8] to-[#2e1747] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
+            <div className="reveal rounded-3xl keep-dark bg-gradient-to-br from-[#7a3ea8] to-[#2e1747] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
               <h2 className="text-lg font-extrabold">✨ {g.tryIt}</h2>
               <p className="mt-1 mb-4 text-sm text-white/75">{g.tryText}</p>
               <Reels labels={all.reels} />

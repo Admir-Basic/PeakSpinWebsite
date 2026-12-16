@@ -5,6 +5,7 @@ import { NavLink } from '@/components/nav-link';
 import { notFound } from 'next/navigation';
 import { LangSwitch } from '@/components/lang-switch';
 import { RevealObserver } from '@/components/reveal';
+import { THEME_SCRIPT, ThemeSwitch } from '@/components/theme-switch';
 import { UpdateBanner } from '@/components/update-banner';
 import { VisitBeacon } from '@/components/visit';
 import { dict } from '@/lib/dict';
@@ -33,7 +34,10 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
   const d = dict[lang];
   const other: Lang = lang === 'bs' ? 'en' : 'bs';
   return (
-    <html lang={lang}>
+    <html lang={lang} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         {/* bez JavaScripta: sve sekcije odmah vidljive (animacije otkrivanja trebaju RevealObserver) */}
         <noscript>
@@ -41,7 +45,7 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
         </noscript>
         <RevealObserver />
         {/* zaglavlje ostaje gore pri skrolanju (sticky), preko sadržaja sa zamućenom pozadinom */}
-        <div className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0f1e]/75 backdrop-blur-md">
+        <div className="sticky top-0 z-50 site-header border-b border-white/10 backdrop-blur-md">
           <header className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-3 sm:px-6">
             <Link href={`/${lang}/`} className="flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -57,6 +61,7 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
                 {d.contact}
               </NavLink>
               <LangSwitch lang={lang} other={other} />
+              <ThemeSwitch lang={lang} />
             </nav>
           </header>
         </div>

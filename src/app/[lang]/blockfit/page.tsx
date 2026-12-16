@@ -42,7 +42,7 @@ export default async function BlockFitPage({ params }: PageProps<'/[lang]/blockf
               <p className="mt-4 max-w-xl text-white/75">{g.intro}</p>
               <StoreButtons getOn={d.getOn} soon={d.soon} />
             </div>
-            <div className="reveal rounded-3xl bg-gradient-to-br from-[#c0582e] to-[#3a1508] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
+            <div className="reveal rounded-3xl keep-dark bg-gradient-to-br from-[#c0582e] to-[#3a1508] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
               <BlockFitBoard className="mx-auto h-80 w-auto max-w-full sm:h-96" />
             </div>
           </div>

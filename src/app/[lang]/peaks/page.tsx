@@ -42,7 +42,7 @@ export default async function PeaksPage({ params }: PageProps<'/[lang]/peaks'>) 
               <p className="mt-4 max-w-xl text-white/75">{g.intro}</p>
               <StoreButtons getOn={d.getOn} soon={d.soon} />
             </div>
-            <div className="reveal rounded-3xl bg-gradient-to-br from-[#2e7d5b] to-[#0f3d2c] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
+            <div className="reveal rounded-3xl keep-dark bg-gradient-to-br from-[#2e7d5b] to-[#0f3d2c] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
               <MiniTable variant="pyramid" />
             </div>
           </div>
@@ -54,7 +54,7 @@ export default async function PeaksPage({ params }: PageProps<'/[lang]/peaks'>) 
         <div className="grid gap-8">
           {g.modes.map((m, i) => (
             <article key={m.id} className={`reveal grid items-center gap-6 md:grid-cols-2 ${i % 2 ? 'md:[&>*:first-child]:order-2' : ''}`}>
-              <div className="rounded-3xl bg-gradient-to-br from-[#1f6b4c] to-[#0c2f22] p-5 shadow-xl shadow-black/40">
+              <div className="rounded-3xl keep-dark bg-gradient-to-br from-[#1f6b4c] to-[#0c2f22] p-5 shadow-xl shadow-black/40">
                 <MiniTable variant={m.id as Variant} />
               </div>
               <div>

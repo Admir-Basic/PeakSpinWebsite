@@ -109,7 +109,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       </section>
 
       <section className="mx-auto mt-14 max-w-5xl px-4 sm:px-6">
-        <div className="reveal grid items-center gap-6 rounded-3xl border border-gold/25 bg-gradient-to-br from-[#22396a] to-[#0f1830] p-6 md:grid-cols-[1fr_1.3fr]">
+        <div className="reveal grid items-center gap-6 rounded-3xl border border-gold/25 keep-dark bg-gradient-to-br from-[#22396a] to-[#0f1830] p-6 md:grid-cols-[1fr_1.3fr]">
           <div className="flex items-end justify-center gap-1">
             {(['wave', 'talk', 'celebrate'] as const).map((p, i) => (
               <figure key={p} className="flex flex-col items-center">

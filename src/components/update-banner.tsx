@@ -15,7 +15,7 @@ export function UpdateBanner({ lang }: { lang: Lang }) {
   const t = TEXT[lang];
   return (
     <div role="status" aria-live="polite" className="update-pop fixed inset-x-0 bottom-4 z-[60] flex justify-center px-4">
-      <div className="flex w-full max-w-md items-center gap-3 rounded-2xl border border-gold/40 bg-[#141a33]/95 px-4 py-3 text-sm shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-md">
+      <div className="flex w-full max-w-md items-center gap-3 rounded-2xl border border-gold/40 keep-dark bg-[#141a33]/95 px-4 py-3 text-sm shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-md">
         <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-gold/15 text-lg">
           ✨
         </span>

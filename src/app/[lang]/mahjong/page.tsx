@@ -42,7 +42,7 @@ export default async function MahjongPage({ params }: PageProps<'/[lang]/mahjong
               <p className="mt-4 max-w-xl text-white/75">{g.intro}</p>
               <StoreButtons getOn={d.getOn} soon={d.soon} />
             </div>
-            <div className="reveal rounded-3xl bg-gradient-to-br from-[#7a2e1c] to-[#2a0f08] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
+            <div className="reveal rounded-3xl keep-dark bg-gradient-to-br from-[#7a2e1c] to-[#2a0f08] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
               <MahjongTable />
             </div>
           </div>

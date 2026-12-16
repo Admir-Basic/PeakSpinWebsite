@@ -17,14 +17,14 @@ export function CampaignSection({ game, lang, accent }: { game: CampaignGame; la
             <Guide id={c.guideId} size={104} />
           </div>
           <div className="text-xs tracking-widest text-white/50 uppercase">{t.guide}</div>
-          <div className="text-lg font-bold" style={{ color: accent }}>
+          <div className="accent-text text-lg font-bold" style={{ '--accent': accent } as CSSProperties}>
             {c.guide}
           </div>
           <p className="text-center text-sm text-white/70 italic">„{c.quote}“</p>
         </div>
         <div>
           <h2 className="text-2xl font-bold">{t.title}</h2>
-          <p className="mt-1 font-semibold" style={{ color: accent }}>
+          <p className="accent-text mt-1 font-semibold" style={{ '--accent': accent } as CSSProperties}>
             {t.levels(c.levels, c.chapters.length)}
           </p>
           <p className="mt-3 text-white/80">{c.story}</p>

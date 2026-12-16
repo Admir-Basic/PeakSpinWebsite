@@ -42,7 +42,7 @@ export default async function HexaPage({ params }: PageProps<'/[lang]/hexa'>) {
               <p className="mt-4 max-w-xl text-white/75">{g.intro}</p>
               <StoreButtons getOn={d.getOn} soon={d.soon} />
             </div>
-            <div className="reveal rounded-3xl bg-gradient-to-br from-[#d98a0b] via-[#7a3f06] to-[#2a1404] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
+            <div className="reveal rounded-3xl keep-dark bg-gradient-to-br from-[#d98a0b] via-[#7a3f06] to-[#2a1404] p-5 shadow-2xl shadow-black/50" style={delay(150)}>
               <HexaBoard className="mx-auto h-80 w-auto max-w-full sm:h-96" />
             </div>
           </div>

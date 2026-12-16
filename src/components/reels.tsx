@@ -116,11 +116,11 @@ export function Reels({ labels, compact = false, autoPlay = false }: { labels: R
                 </div>
               ))}
             </div>
-            {held[i] && <span className="absolute inset-x-0 bottom-0 bg-gold py-0.5 text-[10px] font-bold text-black uppercase">{labels.hold}</span>}
+            {held[i] && <span className="absolute inset-x-0 bottom-0 bg-gold py-0.5 text-[10px] font-bold text-[#1a1300] uppercase">{labels.hold}</span>}
           </Cell>
         ))}
         {result && result.points > 0 && (
-          <span key={result.key} className="pop pointer-events-none absolute -top-3 rounded-full bg-gold px-3 py-1 text-sm font-extrabold text-black shadow-lg">
+          <span key={result.key} className="pop pointer-events-none absolute -top-3 rounded-full bg-gold px-3 py-1 text-sm font-extrabold text-[#1a1300] shadow-lg">
             {result.name} +{result.points.toLocaleString('de-DE')}
           </span>
         )}
@@ -131,7 +131,7 @@ export function Reels({ labels, compact = false, autoPlay = false }: { labels: R
             type="button"
             onClick={spin}
             disabled={spinning}
-            className="rounded-xl bg-gold px-5 py-2.5 font-extrabold text-black shadow-lg shadow-gold/20 transition hover:scale-105 active:scale-95 disabled:opacity-60"
+            className="rounded-xl bg-gold px-5 py-2.5 font-extrabold text-[#1a1300] shadow-lg shadow-gold/20 transition hover:scale-105 active:scale-95 disabled:opacity-60"
           >
             {roll >= 3 ? labels.again : labels.spin}
           </button>
