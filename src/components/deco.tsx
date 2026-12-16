@@ -3,12 +3,13 @@ import { Cell as BfCell } from './blockfit';
 import { Cell as BlCell } from './blocks';
 import { PlayingCard } from './cards';
 import { Die } from './dice';
+import { Stone } from './five';
 import { HexCell, hexXY } from './hexa';
 import { PawnIcon } from './ludo';
 import { MahjongTile } from './mahjong';
 
 /** Igra čija stranica je otvorena; ukrasi u pozadini su iz te igre (bez igre: mješavina). */
-export type DecoGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb' | 'blocks' | 'blockfit' | 'hexa' | 'ludo';
+export type DecoGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb' | 'blocks' | 'blockfit' | 'hexa' | 'ludo' | 'five';
 
 type Item =
   | { kind: 'card'; rank: number; suit: number }
@@ -18,7 +19,8 @@ type Item =
   | { kind: 'pawn'; color: number }
   | { kind: 'blocks'; k: string; cells: [number, number][] }
   | { kind: 'blockfit'; k: string; cells: [number, number][] }
-  | { kind: 'hexa'; k: string; cells: [number, number][] };
+  | { kind: 'hexa'; k: string; cells: [number, number][] }
+  | { kind: 'stone'; color: number; n: number };
 
 /** Mjesta, veličine i kretanje su ista za sve igre; mijenja se samo šta lebdi. */
 const SPOTS = [
@@ -89,6 +91,16 @@ const SETS: Record<DecoGame | 'mix', Item[]> = {
     { kind: 'pawn', color: 3 },
     { kind: 'pawn', color: 0 },
   ],
+  // Pet u nizu: sjajni kamenčići u četiri boje i kratak kosi niz sa zlatnom niti
+  five: [
+    { kind: 'stone', color: 0, n: 1 },
+    { kind: 'stone', color: 1, n: 1 },
+    { kind: 'stone', color: 0, n: 3 },
+    { kind: 'stone', color: 2, n: 1 },
+    { kind: 'stone', color: 3, n: 1 },
+    { kind: 'stone', color: 1, n: 3 },
+    { kind: 'stone', color: 0, n: 1 },
+  ],
 };
 
 /** Komad od šestouglova (SVG, šiljak gore), veličina ćelije kao kod komada od kocki. */
@@ -105,6 +117,22 @@ function HexPiece({ it, size }: { it: Extract<Item, { kind: 'hexa' }>; size: num
       {pts.map(([x, y], i) => (
         <HexCell key={i} cx={x} cy={y} k={it.k} />
       ))}
+    </svg>
+  );
+}
+
+/** Kamenčić iz Pet u nizu (SVG); `n` > 1 = kratak kosi niz istih kamenčića sa zlatnom niti. */
+function StoneRow({ it, size }: { it: Extract<Item, { kind: 'stone' }>; size: number }) {
+  const step = 10;
+  const box = 12 + (it.n - 1) * step;
+  const p = (i: number) => 6 + i * step;
+  const w = size * (it.n > 1 ? 0.5 * (box / 12) : 0.85);
+  return (
+    <svg viewBox={`0 0 ${box} ${box}`} style={{ width: `${w}rem`, height: `${w}rem` }}>
+      {Array.from({ length: it.n }, (_, i) => (
+        <Stone key={i} cx={p(i)} cy={p(it.n - 1 - i)} r={4.8} k={it.color} />
+      ))}
+      {it.n > 1 && <path d={`M${p(0)} ${p(it.n - 1)} L${p(it.n - 1)} ${p(0)}`} stroke="#ffd24a" strokeWidth={1.2} strokeLinecap="round" />}
     </svg>
   );
 }
@@ -139,6 +167,8 @@ function render(it: Item, size: number): ReactNode {
       return <PawnIcon color={it.color} size={size * 1.1} />;
     case 'hexa':
       return <HexPiece it={it} size={size} />;
+    case 'stone':
+      return <StoneRow it={it} size={size} />;
     default:
       return <Piece it={it} size={size} />;
   }

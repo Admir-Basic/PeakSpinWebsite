@@ -1,7 +1,7 @@
 import type { Lang } from './site';
 
 /**
- * Tekstovi stranica igara (/peaks/, /mahjong/, /freecell/, /spider/, /blocks/, /blockfit/, /hexa/, /ludo/, /kockice/, /spin-yamb/). Brojevi su trenutna default pravila igre
+ * Tekstovi stranica igara (/peaks/, /mahjong/, /freecell/, /spider/, /blocks/, /blockfit/, /hexa/, /ludo/, /five/, /kockice/, /spin-yamb/). Brojevi su trenutna default pravila igre
  * (admin ih može promijeniti u dashboardu), zato piše "trenutno".
  */
 export const games = {
@@ -409,6 +409,64 @@ export const games = {
       waysList: [
         ['🤖', 'Solo protiv botova', '1–3 bota, težina Lako, Srednje ili Teško. Biraš Klasik ili Zabavu.'],
         ['🌍', 'Online soba', 'Pozovi prijatelje kodom sobe. Prazna mjesta mogu popuniti botovi.'],
+        ['📶', 'LAN i hotspot', 'Napravi sobu na telefonu, ostali uđu preko istog Wi-Fi-ja, hotspota ili QR koda. I ovdje botovi popune prazna mjesta.'],
+        ['🎓', 'Kako se igra', 'Kratka vođena lekcija sa Vrhkom te provede kroz prve poteze.'],
+      ],
+    },
+    five: {
+      title: 'Pet u nizu',
+      tagline: 'Kamenčić po kamenčić: ko prvi složi pet u nizu, pobjeđuje.',
+      intro:
+        'Igrači naizmjenično stavljaju kamenčiće na tablu, a pobjeđuje ko prvi složi pet u nizu: vodoravno, okomito ili ukoso. Kad je za stolom troje ili četvoro, dovoljno je četiri u nizu. Tabla nema ivica: počinje 9 × 9 i raste do 19 × 19 tako da oko kamenčića uvijek budu dva slobodna polja. Vođena lekcija "Kako se igra" sa Vrhkom te provede kroz prve poteze.',
+      steps: [
+        ['1', 'Stavi kamenčić', 'Dodirni prazno polje i tvoj kamenčić je tu. Onda igraju protivnici, jedan po jedan.'],
+        ['2', 'Gradi niz', 'Slaži svoje kamenčiće u liniju: vodoravno, okomito ili ukoso. Niz sa dva otvorena kraja je najopasniji.'],
+        ['3', 'Zatvori protivnika', 'Pazi na tuđe nizove. Kamenčić na kraju njihovog niza ih zaustavi, a ponekad je to važnije od tvog poteza.'],
+        ['4', 'Pet u nizu', 'Prvi sa pet u nizu pobjeđuje i zlatna nit se provuče preko niza. Za troje i četvoro je dovoljno četiri.'],
+      ],
+      rulesTitle: 'Pravila',
+      rules: [
+        ['👥', '2–4 igrača, svaki sa kamenčićima svoje boje: tirkizna, koralna, limun i ljubičasta.'],
+        ['5️⃣', 'Dva igrača slažu pet u nizu, a troje ili četvoro četiri. Duži niz se isto računa.'],
+        ['📐', 'Tabla počinje 9 × 9 i raste do 19 × 19, tako da oko svakog kamenčića uvijek budu dva slobodna polja.'],
+        ['🤝', 'Neriješeno: 200 kamenčića na tabli bez niza ili puna tabla.'],
+        ['🏅', 'Sa troje ili četvoro prvi koji složi niz pobjeđuje, a ostali se redaju po najdužem nizu.'],
+        ['⏱️', 'U sobi sa drugim igračima svaki potez ima sat od 10 sekundi. Kad istekne, potez se preskače.'],
+      ],
+      scoringTitle: 'Rang lista',
+      scoringIntro: 'Bodovi za svakog protivnika koji završi iza tebe:',
+      scoring: [
+        ['Lak bot', '5'],
+        ['Srednji bot', '10'],
+        ['Težak bot ili igrač', '15'],
+        ['Neriješeno', 'pola'],
+      ],
+      scoringNotes: [
+        ['📈', 'Lista je zbir bodova u periodu: dan, sedmica, sve vrijeme i sezona. Svaka partija dodaje, pa vrijedi i drugo mjesto.'],
+        ['⚖️', 'Broje se solo partije protiv botova (server provjeri svaki potez bota) i online sobe.'],
+        ['📶', 'Partije na LAN-u se ne broje.'],
+      ],
+      obstaclesTitle: 'Prepreke u kampanji',
+      obstaclesNote: 'Na nivoima kampanje igraš protiv botova, a tabla ne mora biti prazna. Tri zvjezdice donose pobjeda, pobjeda sa malo kamenčića i zvijezde na tabli.',
+      obstacles: [
+        ['🪨', 'Kamen', 'Blokirano polje: tu niko ne može staviti kamenčić, a niz kroz kamen ne ide.'],
+        ['🏖️', 'Pijesak', 'Mokar pijesak: polje se otvara tek poslije zadanog broja kamenčića na tabli.'],
+        ['⭐', 'Zvijezda', 'Zlatna zvijezda na polju. Stavi kamenčić na nju i uzmi je za zvjezdice kampanje.'],
+        ['👥', 'Troje za stolom', 'Dva bota odjednom, pa je dovoljno četiri u nizu. Dvije prijetnje traže dva oka.'],
+        ['♟️', 'Zatečena partija', 'Tabla počinje sa već postavljenim kamenčićima. Ti nastavljaš tamo gdje su drugi stali.'],
+        ['👑', 'Boss', 'Zadnji nivo poglavlja od drugog poglavlja: protivnik svaki četvrti potez igra dvaput.'],
+      ],
+      medalsTitle: 'Medalje',
+      medalsNote: 'Pobjede se broje u solo igri protiv botova i online. Najdražu medalju možeš prikazati pored imena.',
+      medals: [
+        ['🔵', 'Prvi niz', 'Pobijedi prvi put.'],
+        ['🪨', 'Majstor kamenčića', '25 pobjeda.'],
+        ['🧠', 'Pametniji od bota', 'Pobijedi teškog bota.'],
+        ['🏆', 'Velemajstor', '100 pobjeda.'],
+      ],
+      waysList: [
+        ['🤖', 'Solo protiv botova', '1–3 bota, težina Lako, Srednje ili Teško. Solo nema sat poteza.'],
+        ['🌍', 'Online soba', '2–4 mjesta, pozovi prijatelje kodom sobe. Prazna mjesta mogu popuniti botovi.'],
         ['📶', 'LAN i hotspot', 'Napravi sobu na telefonu, ostali uđu preko istog Wi-Fi-ja, hotspota ili QR koda. I ovdje botovi popune prazna mjesta.'],
         ['🎓', 'Kako se igra', 'Kratka vođena lekcija sa Vrhkom te provede kroz prve poteze.'],
       ],
@@ -854,6 +912,64 @@ export const games = {
       waysList: [
         ['🤖', 'Solo against bots', '1–3 bots, Easy, Medium or Hard. Choose Classic or Fun.'],
         ['🌍', 'Online room', 'Invite friends with the room code. Bots can fill the empty seats.'],
+        ['📶', 'LAN and hotspot', 'Host a room on your phone; others join over the same Wi-Fi, a hotspot or a QR code. Bots fill the empty seats here too.'],
+        ['🎓', 'How to play', 'A short guided lesson with Peaky walks you through your first moves.'],
+      ],
+    },
+    five: {
+      title: 'Five in a Row',
+      tagline: 'Stone by stone: the first to line up five wins.',
+      intro:
+        'Players take turns placing stones on the board, and the first to line up five wins: across, down or diagonally. With three or four at the table, four in a row is enough. The board has no edge: it starts at 9 × 9 and grows up to 19 × 19 so there are always two free fields around the stones. A guided "How to play" lesson with Peaky walks you through your first moves.',
+      steps: [
+        ['1', 'Place a stone', 'Tap an empty field and your stone is there. Then the opponents play, one by one.'],
+        ['2', 'Build a line', 'Line up your stones across, down or diagonally. A line open at both ends is the most dangerous.'],
+        ['3', 'Block the rival', 'Watch the other lines. A stone at the end of a rival line stops it, and sometimes that matters more than your own move.'],
+        ['4', 'Five in a row', 'The first with five in a row wins, and a golden thread runs across the line. For three or four players, four is enough.'],
+      ],
+      rulesTitle: 'Rules',
+      rules: [
+        ['👥', '2–4 players, each with stones of their own color: turquoise, coral, lemon and purple.'],
+        ['5️⃣', 'Two players line up five, three or four players line up four. A longer line counts too.'],
+        ['📐', 'The board starts at 9 × 9 and grows up to 19 × 19, so there are always two free fields around every stone.'],
+        ['🤝', 'A draw: 200 stones on the board without a line, or a full board.'],
+        ['🏅', 'With three or four players the first to make a line wins, and the others are ranked by their longest line.'],
+        ['⏱️', 'In a room with other players every move has a 10-second clock. When it runs out, the move is skipped.'],
+      ],
+      scoringTitle: 'Leaderboard',
+      scoringIntro: 'Points for every opponent who finishes behind you:',
+      scoring: [
+        ['Easy bot', '5'],
+        ['Medium bot', '10'],
+        ['Hard bot or player', '15'],
+        ['Draw', 'half'],
+      ],
+      scoringNotes: [
+        ['📈', 'The board is the sum of your points in the period: day, week, all time and season. Every game adds up, so second place counts too.'],
+        ['⚖️', 'Solo games against bots (the server checks every bot move) and online rooms count.'],
+        ['📶', 'LAN games do not count.'],
+      ],
+      obstaclesTitle: 'Obstacles in the campaign',
+      obstaclesNote: 'On campaign levels you play against bots, and the board does not have to start empty. The three stars come from a win, a win with few stones, and the stars on the board.',
+      obstacles: [
+        ['🪨', 'Rock', 'A blocked field: nobody can place a stone there, and no line runs through it.'],
+        ['🏖️', 'Sand', 'Wet sand: the field opens only after a set number of stones are on the board.'],
+        ['⭐', 'Star', 'A golden star on a field. Place a stone on it and take it for campaign stars.'],
+        ['👥', 'Three at the table', 'Two bots at once, so four in a row is enough. Two threats need two eyes.'],
+        ['♟️', 'A game already going', 'The board starts with stones already placed. You carry on where others left off.'],
+        ['👑', 'Boss', 'The last level of each chapter from the second on: the opponent plays twice every fourth move.'],
+      ],
+      medalsTitle: 'Medals',
+      medalsNote: 'Wins count in solo play against bots and online. Show your favorite medal next to your name.',
+      medals: [
+        ['🔵', 'First line', 'Win your first game.'],
+        ['🪨', 'Pebble master', '25 wins.'],
+        ['🧠', 'Smarter than the bot', 'Beat the hard bot.'],
+        ['🏆', 'Grandmaster', '100 wins.'],
+      ],
+      waysList: [
+        ['🤖', 'Solo against bots', '1–3 bots, Easy, Medium or Hard. Solo play has no move clock.'],
+        ['🌍', 'Online room', '2–4 seats, invite friends with the room code. Bots can fill the empty seats.'],
         ['📶', 'LAN and hotspot', 'Host a room on your phone; others join over the same Wi-Fi, a hotspot or a QR code. Bots fill the empty seats here too.'],
         ['🎓', 'How to play', 'A short guided lesson with Peaky walks you through your first moves.'],
       ],

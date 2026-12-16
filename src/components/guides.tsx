@@ -171,6 +171,36 @@ const ART: Record<string, React.ReactNode> = {
       <Face x={50} y={52} gap={13} eye={5.5} mouthY={11} cheeks="#f2836b" />
     </g>
   ),
+  // Kamenko (en Pebble), vodič Turnira kamenčića (Pet u nizu): okrugao sivi kamenčić sa pjegama, mentol šalom i tirkiznim kamenčićem u ruci
+  kamenko: (
+    <g>
+      <ellipse cx={50} cy={92.5} rx={30} ry={4.5} fill="#00000033" />
+      <ellipse cx={51} cy={58} rx={36} ry={34} fill="#55606d" />
+      <ellipse cx={49} cy={54} rx={36} ry={33} fill="#8d9aa8" />
+      <ellipse cx={42} cy={36} rx={20} ry={10} fill="#fff" opacity={0.22} />
+      {[
+        [30, 70, 2.2],
+        [64, 74, 1.8],
+        [70, 40, 1.6],
+        [24, 50, 1.4],
+        [52, 82, 1.5],
+      ].map(([x, y, r]) => (
+        <circle key={`${x},${y}`} cx={x} cy={y} r={r} fill="#5f6b78" />
+      ))}
+      <path d="M18 66 C34 76 66 76 82 66 L84 74 C66 84 34 84 16 74 Z" fill="#1fc7b4" />
+      <path d="M26 70 L30 79 M42 74 L44 82 M58 74 L56 82 M72 70 L69 79" stroke="#ff6550" strokeWidth={3.2} fill="none" />
+      <path d="M24 72 C20 80 18 88 20 96 L28 95 C27 88 29 80 32 74 Z" fill="#18a898" />
+      <path d="M21 88 L28 87 M20 92 L28 91" stroke="#ff6550" strokeWidth={2.4} fill="none" />
+      <g transform="translate(80 66) rotate(-14)">
+        <circle cx={0} cy={0} r={8} fill="#087065" />
+        <circle cx={-0.6} cy={-0.6} r={7.2} fill="#1fc7b4" />
+        <path d="M-4 -2 C-2 -5 3 -5 4 -1 C5 2 1 4 -1 2" stroke="#b5fff2" strokeWidth={1.4} fill="none" />
+        <circle cx={-2.5} cy={-3} r={1.6} fill="#fff" opacity={0.8} />
+      </g>
+      <circle cx={80} cy={70} r={4.5} fill="#8d9aa8" />
+      <Face x={49} y={48} gap={14} eye={6.5} mouthY={11} cheeks="#e99a8f" />
+    </g>
+  ),
 };
 
 /** Nacrtan vodič (SVG). */

@@ -17,6 +17,7 @@
   --color-blockfit: #f39a6b;
   --color-hexa: #f2b632;
   --color-ludo: #f27aa3;
+  --color-five: #1fa59a;
   --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -306,6 +307,32 @@ body {
 .ld-fly { animation: ld-fly 6s ease-in-out infinite; }
 .ld-burst { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ld-burst 6s ease-out infinite; }
 .ld-glow { opacity: 0.35; animation: ld-glow 2.4s ease-in-out infinite; }
+
+/* Pet u nizu (src/components/five.tsx): zadnji koralni potez pulsira dok tirkiznom ističe sat, tirkizni kamenčić
+   padne u rupu kose linije, zlatna nit se provuče preko pet kamenčića i iskoči +15, pa se sve vrati (6 s).
+   Bez animacije kamenčić stoji na tabli, a nit je preko niza. */
+@keyframes fv-last { 0%, 100% { opacity: 0; } 4%, 12% { opacity: 1; } 8%, 16% { opacity: 0.25; } 20% { opacity: 0; } }
+@keyframes fv-clock { 0% { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 1; } 20% { stroke-dasharray: 1 1; stroke-dashoffset: 0.7; opacity: 1; } 22%, 100% { stroke-dasharray: 1 1; stroke-dashoffset: 0.7; opacity: 0; } }
+@keyframes fv-drop {
+  0%, 18% { opacity: 0; transform: translateY(-14px) scale(1.5); }
+  26% { opacity: 1; transform: translateY(0) scale(0.92); }
+  30%, 86% { opacity: 1; transform: none; }
+  92%, 100% { opacity: 0; transform: none; }
+}
+@keyframes fv-thread {
+  0%, 31% { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
+  32% { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 1; }
+  42%, 86% { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 1; }
+  92%, 100% { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes fv-win { 0%, 40% { opacity: 0; } 46% { opacity: 1; } 54% { opacity: 0.4; } 62%, 84% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes fv-pop { 0%, 42% { opacity: 0; transform: translateY(6px) scale(0.8); } 48%, 70% { opacity: 1; transform: none; } 80%, 100% { opacity: 0; transform: translateY(-10px); } }
+.fv-last { opacity: 0; animation: fv-last 6s linear infinite; }
+.fv-clock { animation: fv-clock 6s linear infinite; }
+.fv-drop { transform-box: fill-box; transform-origin: center; animation: fv-drop 6s cubic-bezier(0.3, 0.7, 0.3, 1) infinite; }
+.fv-thread path { animation: fv-thread 6s ease-out infinite; }
+.fv-win { opacity: 0; animation: fv-win 6s ease-in-out infinite; }
+.fv-pop { opacity: 0; transform-box: fill-box; transform-origin: center; animation: fv-pop 6s ease-out infinite; }
 
 /* kontakt forma: odabrana tema, greška, poslana poruka */
 @keyframes chip-pop { 0% { transform: scale(1); } 40% { transform: scale(1.45) rotate(-12deg); } 100% { transform: scale(1); } }

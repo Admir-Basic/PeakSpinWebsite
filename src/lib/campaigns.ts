@@ -4,7 +4,7 @@ import type { Lang } from './site';
  * Kampanje na stranicama igara (PLAN A8): vodič, priča i poglavlja. Brojevi su trenutni sadržaj
  * (`pnpm gen:campaign` u backendu); admin dodaje nivoe u dashboardu, pa piše "i stalno ih je više".
  */
-export type CampaignGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'blockfit' | 'hexa' | 'ludo' | 'kockice' | 'spinyamb';
+export type CampaignGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'blockfit' | 'hexa' | 'ludo' | 'five' | 'kockice' | 'spinyamb';
 
 interface CampaignText {
   guide: string;
@@ -96,6 +96,14 @@ export const campaigns: Record<Lang, Record<CampaignGame, CampaignText>> = {
       chapters: ['Brdo iznad sela', 'Šumski greben', 'Ledena padina', 'Kameni most', 'Žičara', 'Vjetrovita sedla', 'Vrh nad oblacima'],
       levels: 70,
     },
+    five: {
+      guide: 'Kamenko',
+      guideId: 'kamenko',
+      quote: 'Pet u nizu, i pehar je tvoj!',
+      story: 'Kamenko, najokrugliji kamenčić u parku, vodi Turnir kamenčića. Od klupe u parku preko kamenjara i plaže do stolova za troje i četvoro igraš protiv botova sve većeg znanja, a od drugog poglavlja zadnju partiju vodi boss koji svaki četvrti potez igra dvaput. Na kraju te čeka finale i pehar.',
+      chapters: ['Klupa u parku', 'Kamenjar', 'Plaža', 'Troje za stolom', 'Zatečena partija', 'Velika tabla', 'Finale'],
+      levels: 70,
+    },
     kockice: {
       guide: 'Kocko',
       guideId: 'kocko',
@@ -176,6 +184,14 @@ export const campaigns: Record<Lang, Record<CampaignGame, CampaignText>> = {
       quote: 'Slow and steady, the summit is waiting!',
       story: 'Flint, an old mountain guide, leads you up a trail from the camp to the summit above the clouds. On the way there are rockfalls, icy slopes, a stone bridge that holds only a few crossings, a cable car, windy saddles and fog, and an avalanche at the end of each chapter. You reach the summit with an exact roll.',
       chapters: ['Hill Above the Village', 'Forest Ridge', 'Icy Slope', 'Stone Bridge', 'Cable Car', 'Windy Saddles', 'Summit Above the Clouds'],
+      levels: 70,
+    },
+    five: {
+      guide: 'Pebble',
+      guideId: 'kamenko',
+      quote: 'Five in a row, and the trophy is yours!',
+      story: 'Pebble, the roundest stone in the park, runs the Pebble Tournament. From the park bench across the rocky yard and the beach to the tables for three and four, you play against ever smarter bots, and from the second chapter on the last game of each chapter is a boss who plays twice every fourth move. The final and the trophy wait at the end.',
+      chapters: ['The Park Bench', 'The Rocky Yard', 'The Beach', 'Three at the Table', 'A Game Already Going', 'The Big Board', 'The Final'],
       levels: 70,
     },
     kockice: {
