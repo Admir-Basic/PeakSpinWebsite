@@ -4,12 +4,13 @@ import { Cell as BlCell } from './blocks';
 import { PlayingCard } from './cards';
 import { Die } from './dice';
 import { Stone } from './five';
+import { ChalkO, ChalkX, Doll } from './tictac';
 import { HexCell, hexXY } from './hexa';
 import { PawnIcon } from './ludo';
 import { MahjongTile } from './mahjong';
 
 /** Igra čija stranica je otvorena; ukrasi u pozadini su iz te igre (bez igre: mješavina). */
-export type DecoGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb' | 'blocks' | 'blockfit' | 'hexa' | 'ludo' | 'five';
+export type DecoGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb' | 'blocks' | 'blockfit' | 'hexa' | 'ludo' | 'five' | 'tictac';
 
 type Item =
   | { kind: 'card'; rank: number; suit: number }
@@ -20,7 +21,8 @@ type Item =
   | { kind: 'blocks'; k: string; cells: [number, number][] }
   | { kind: 'blockfit'; k: string; cells: [number, number][] }
   | { kind: 'hexa'; k: string; cells: [number, number][] }
-  | { kind: 'stone'; color: number; n: number };
+  | { kind: 'stone'; color: number; n: number }
+  | { kind: 'chalk'; mark: 'x' | 'o' | 'doll'; k?: number };
 
 /** Mjesta, veličine i kretanje su ista za sve igre; mijenja se samo šta lebdi. */
 const SPOTS = [
@@ -101,6 +103,16 @@ const SETS: Record<DecoGame | 'mix', Item[]> = {
     { kind: 'stone', color: 1, n: 3 },
     { kind: 'stone', color: 0, n: 1 },
   ],
+  // Iks-oks: znakovi kredom i babuške
+  tictac: [
+    { kind: 'chalk', mark: 'x' },
+    { kind: 'chalk', mark: 'o' },
+    { kind: 'chalk', mark: 'doll', k: 0 },
+    { kind: 'chalk', mark: 'x' },
+    { kind: 'chalk', mark: 'doll', k: 1 },
+    { kind: 'chalk', mark: 'o' },
+    { kind: 'chalk', mark: 'x' },
+  ],
 };
 
 /** Komad od šestouglova (SVG, šiljak gore), veličina ćelije kao kod komada od kocki. */
@@ -137,6 +149,18 @@ function StoneRow({ it, size }: { it: Extract<Item, { kind: 'stone' }>; size: nu
   );
 }
 
+/** Iks-oks: ✕ / ◯ kredom ili babuška (SVG). */
+function ChalkItem({ it, size }: { it: Extract<Item, { kind: 'chalk' }>; size: number }) {
+  const w = size * 0.9;
+  return (
+    <svg viewBox="0 0 20 20" style={{ width: `${w}rem`, height: `${w}rem` }}>
+      {it.mark === 'x' && <ChalkX cx={10} cy={10} r={7} />}
+      {it.mark === 'o' && <ChalkO cx={10} cy={10} r={7} />}
+      {it.mark === 'doll' && <Doll cx={10} cy={10} h={18} k={it.k ?? 0} />}
+    </svg>
+  );
+}
+
 /** Komad od kocki (SVG), visina reda = `size` rem. */
 function Piece({ it, size }: { it: Extract<Item, { kind: 'blocks' | 'blockfit' }>; size: number }) {
   const w = Math.max(...it.cells.map(([x]) => x)) + 1;
@@ -169,6 +193,8 @@ function render(it: Item, size: number): ReactNode {
       return <HexPiece it={it} size={size} />;
     case 'stone':
       return <StoneRow it={it} size={size} />;
+    case 'chalk':
+      return <ChalkItem it={it} size={size} />;
     default:
       return <Piece it={it} size={size} />;
   }

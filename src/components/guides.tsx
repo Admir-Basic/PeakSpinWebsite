@@ -201,6 +201,38 @@ const ART: Record<string, React.ReactNode> = {
       <Face x={49} y={48} gap={14} eye={6.5} mouthY={11} cheeks="#e99a8f" />
     </g>
   ),
+  // Kreda (en Chalky), vodič Škole iksa i oksa (Iks-oks): komad bijele krede sa okruglim naočalama, crvenom leptir-mašnom i spužvom
+  kreda: (
+    <g>
+      <ellipse cx={50} cy={92} rx={24} ry={4} fill="#00000033" />
+      {[
+        [16, 30, 2],
+        [22, 18, 1.5],
+        [84, 22, 1.8],
+        [12, 60, 1.3],
+      ].map(([x, y, r]) => (
+        <circle key={`${x},${y}`} cx={x} cy={y} r={r} fill="#fff" opacity={0.6} />
+      ))}
+      <g transform="rotate(3.4 50 50)">
+        <rect x={28} y={12} width={44} height={80} rx={14} fill="#c9c5b8" />
+        <rect x={26} y={10} width={44} height={80} rx={14} fill="#f6f3ea" />
+        <rect x={30} y={14} width={10} height={60} rx={5} fill="#fff" opacity={0.7} />
+        <path d="M30 80 L66 80 M32 86 L64 86" stroke="#d9d4c6" strokeWidth={1.4} />
+        <Face x={50} y={40} gap={20} eye={5.5} mouthY={16} cheeks="#f3a7a0" />
+        <circle cx={40} cy={40} r={9} fill="none" stroke="#3b2a1e" strokeWidth={2.4} />
+        <circle cx={60} cy={40} r={9} fill="none" stroke="#3b2a1e" strokeWidth={2.4} />
+        <path d="M49 40 L51 40" stroke="#3b2a1e" strokeWidth={2.4} />
+        <path d="M50 66 L38 60 L38 72 Z M50 66 L62 60 L62 72 Z" fill="#e2453a" />
+        <circle cx={50} cy={66} r={3.2} fill="#b3261e" />
+      </g>
+      <g transform="translate(80 62) rotate(-14)">
+        <rect x={-11} y={-8} width={22} height={16} rx={4} fill="#f0b52a" />
+        <rect x={-11} y={2} width={22} height={6} rx={2} fill="#3f8a4a" />
+        <circle cx={-4} cy={-3} r={1.6} fill="#c98a18" />
+        <circle cx={4} cy={-1} r={1.4} fill="#c98a18" />
+      </g>
+    </g>
+  ),
 };
 
 /** Nacrtan vodič (SVG). */

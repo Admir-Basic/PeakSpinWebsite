@@ -1,7 +1,7 @@
 import type { Lang } from './site';
 
 /**
- * Tekstovi stranica igara (/peaks/, /mahjong/, /freecell/, /spider/, /blocks/, /blockfit/, /hexa/, /ludo/, /five/, /kockice/, /spin-yamb/). Brojevi su trenutna default pravila igre
+ * Tekstovi stranica igara (/peaks/, /mahjong/, /freecell/, /spider/, /blocks/, /blockfit/, /hexa/, /ludo/, /five/, /tictac/, /kockice/, /spin-yamb/). Brojevi su trenutna default pravila igre
  * (admin ih može promijeniti u dashboardu), zato piše "trenutno".
  */
 export const games = {
@@ -469,6 +469,71 @@ export const games = {
         ['🌍', 'Online soba', '2–4 mjesta, pozovi prijatelje kodom sobe. Prazna mjesta mogu popuniti botovi.'],
         ['📶', 'LAN i hotspot', 'Napravi sobu na telefonu, ostali uđu preko istog Wi-Fi-ja, hotspota ili QR koda. I ovdje botovi popune prazna mjesta.'],
         ['🎓', 'Kako se igra', 'Kratka vođena lekcija sa Vrhkom te provede kroz prve poteze.'],
+      ],
+    },
+    tictac: {
+      title: 'Iks-oks',
+      tagline: 'Tri u nizu kredom, u tri načina.',
+      intro:
+        'Školska ploča, kreda i dva igrača: ✕ narandžasti, ◯ tirkizni. Klasik je stari dobri iks-oks, Babuške dodaju figure koje pokrivaju jedna drugu, a Tabla u tabli pretvara jednu partiju u devet. Igraš protiv bota tri težine, u dvoboju online ili na LAN-u, i kroz kampanju Škola iksa i oksa.',
+      steps: [
+        ['1', 'Izaberi način', 'Klasik, Babuške ili Tabla u tabli, i težinu bota: Lako, Srednje ili Teško.'],
+        ['2', 'Nacrtaj znak', 'Dodirni polje i kreda nacrta ✕. U Babuškama prvo izabereš veličinu figure dole, pa polje.'],
+        ['3', 'Zatvori protivnika', 'Kad protivnik ima dva u nizu, treće polje je tvoje. Najbolji potez često pravi dvije prijetnje odjednom.'],
+        ['4', 'Tri u nizu', 'Vodoravno, uspravno ili ukoso: žuta kreda prevuče niz i partija je tvoja.'],
+      ],
+      modesTitle: 'Tri načina',
+      modes: [
+        { id: 'classic', name: 'Klasik', text: 'Tabla 3 × 3, ✕ igra prvi. Prvi sa tri u nizu pobjeđuje, puna tabla bez niza je neriješeno.', tips: ['Sredina je najjače polje', 'Ugao je bolji od ivice', 'Težak bot igra savršeno: protiv njega je neriješeno uspjeh'] },
+        { id: 'nesting', name: 'Babuške', text: 'Svako ima po dvije figure tri veličine. Veća smije prekriti manju (i tuđu), a svoju gornju figuru smiješ premjestiti na drugo polje.', tips: ['Velika figura se ne može prekriti', 'Podignuta figura otkrije ono ispod', 'Ako otkriješ protivnikov niz, on pobjeđuje'] },
+        { id: 'ultimate', name: 'Tabla u tabli', text: 'Devet malih tabli u velikoj. Polje koje izabereš u maloj tabli šalje protivnika na malu tablu na istom mjestu.', tips: ['Tri u nizu osvajaju malu tablu', 'Tri osvojene male table u nizu pobjeđuju', 'Poslan na završenu tablu, igraš bilo gdje'] },
+      ],
+      rulesTitle: 'Pravila',
+      rules: [
+        ['👥', 'Dva igrača: ✕ (narandžasti, igra prvi) i ◯ (tirkizni). U solo partiji ti si ✕.'],
+        ['🎯', 'Tri svoja znaka (ili gornje figure) u nizu, vodoravno, uspravno ili ukoso, pobjeđuju.'],
+        ['🪆', 'Babuške: figura ide na prazno polje ili preko manje. Neriješeno je kad igrač na potezu nema poteza ili poslije 60 poteza.'],
+        ['🧩', 'Tabla u tabli: puna mala tabla bez niza je neriješena. Kad su sve table završene bez niza od tri, pobjeđuje ko ima više osvojenih.'],
+        ['⏱️', 'U sobi svaki potez ima sat od 15 sekundi. Kad istekne, potez se preskače. Solo nema sat.'],
+        ['🤖', 'Prazno mjesto u sobi i igrača koji izađe zamijeni bot.'],
+      ],
+      scoringTitle: 'Rang lista',
+      scoringIntro: 'Bodovi za pobjedu, po protivniku:',
+      scoring: [
+        ['Lak bot', '5'],
+        ['Srednji bot', '10'],
+        ['Težak bot ili igrač', '15'],
+        ['Tabla u tabli', '× 2'],
+        ['Neriješeno', 'pola (Klasik 0)'],
+      ],
+      scoringNotes: [
+        ['📈', 'Lista je zbir bodova u periodu: dan, sedmica, sve vrijeme i sezona.'],
+        ['⚖️', 'Broje se solo partije protiv bota (server ponovo izračuna svaki potez bota) i online dvoboji.'],
+        ['🤝', 'Neriješen Klasik ne donosi bodove, jer savršena igra uvijek završi neriješeno.'],
+      ],
+      obstaclesTitle: 'Zadaci i pravila u kampanji',
+      obstaclesNote: 'Kampanja Škola iksa i oksa ima 70 nivoa u sedam poglavlja. Zvjezdice donose pobjeda i pobjeda u malo poteza (u Babuškama i prekrivanja, u Tabli u tabli osvojene table).',
+      obstacles: [
+        ['🧩', 'Zadatak sa ploče', 'Ploča počinje sa postavljenim znakovima: pobijedi u zadanom broju poteza protiv najboljeg odgovora.'],
+        ['🧽', 'Spužva', 'Svako drži najviše tri znaka. Kad nacrtaš četvrti, tvoj najstariji (treperi) se obriše.'],
+        ['🪆', 'Velike babuške', 'Tri figure svake veličine umjesto dvije: duža partija i više premještanja.'],
+        ['🛡️', 'Ne izgubi', 'Protiv teškog bota u Klasiku pobjede nema: cilj je izdržati bez poraza.'],
+        ['🎓', 'Direktor igra prvi', 'Boss: pametan protivnik počinje partiju, pa ti braniš od prvog poteza.'],
+        ['👑', 'Boss Spužva', 'Zadnji nivo poglavlja: Spužva briše i u odlučujućoj partiji.'],
+      ],
+      medalsTitle: 'Medalje',
+      medalsNote: 'Pobjede se broje u solo igri protiv bota i online. Najdražu medalju možeš prikazati pored imena.',
+      medals: [
+        ['❌', 'Prvi iks', 'Pobijedi prvi put.'],
+        ['⭕', 'Đak generacije', '25 pobjeda.'],
+        ['🧩', 'Tabla u tabli', 'Pobijedi teškog bota ili igrača u Tabli u tabli.'],
+        ['🎓', 'Profesor', '100 pobjeda.'],
+      ],
+      waysList: [
+        ['🤖', 'Solo protiv bota', 'Tri načina i tri težine. Solo nema sat poteza.'],
+        ['🌍', 'Online dvoboj', 'Pozovi prijatelja kodom sobe i izaberi način. Prazno mjesto može popuniti bot.'],
+        ['📶', 'LAN i hotspot', 'Soba na telefonu, drugi igrač uđe preko istog Wi-Fi-ja, hotspota ili QR koda.'],
+        ['🎓', 'Kako se igra', 'Prva partija protiv lakog bota sa uputstvom za izabrani način.'],
       ],
     },
     kockice: {
@@ -972,6 +1037,71 @@ export const games = {
         ['🌍', 'Online room', '2–4 seats, invite friends with the room code. Bots can fill the empty seats.'],
         ['📶', 'LAN and hotspot', 'Host a room on your phone; others join over the same Wi-Fi, a hotspot or a QR code. Bots fill the empty seats here too.'],
         ['🎓', 'How to play', 'A short guided lesson with Peaky walks you through your first moves.'],
+      ],
+    },
+    tictac: {
+      title: 'Tic-Tac-Toe',
+      tagline: 'Three in a row in chalk, in three modes.',
+      intro:
+        'A school blackboard, chalk and two players: the orange ✕ and the turquoise ◯. Classic is the good old game, Nesting dolls add pieces that cover each other, and Board in a board turns one game into nine. Play a bot at three levels, a duel online or on LAN, and the Chalk School campaign.',
+      steps: [
+        ['1', 'Pick a mode', 'Classic, Nesting dolls or Board in a board, and the bot level: Easy, Medium or Hard.'],
+        ['2', 'Draw a mark', 'Tap a cell and the chalk draws an ✕. In Nesting dolls pick a piece size below first, then a cell.'],
+        ['3', 'Block your opponent', 'When your opponent has two in a row, the third cell is yours. The best move often makes two threats at once.'],
+        ['4', 'Three in a row', 'Across, down or diagonally: yellow chalk crosses the line and the game is yours.'],
+      ],
+      modesTitle: 'Three modes',
+      modes: [
+        { id: 'classic', name: 'Classic', text: 'A 3 × 3 board, ✕ goes first. The first with three in a row wins, a full board without a line is a draw.', tips: ['The center is the strongest cell', 'A corner beats an edge', 'The hard bot plays perfectly: a draw against it is a success'] },
+        { id: 'nesting', name: 'Nesting dolls', text: 'Each player has two pieces in each of three sizes. A bigger one may cover a smaller one (even the opponent’s), and you may move your own top piece to another cell.', tips: ['A big piece cannot be covered', 'Lifting a piece shows what is underneath', 'Uncover your opponent’s line and they win'] },
+        { id: 'ultimate', name: 'Board in a board', text: 'Nine small boards inside a big one. The cell you pick in a small board sends your opponent to the small board in the same spot.', tips: ['Three in a row wins a small board', 'Three won small boards in a row win the game', 'Sent to a finished board, play anywhere'] },
+      ],
+      rulesTitle: 'Rules',
+      rules: [
+        ['👥', 'Two players: ✕ (orange, goes first) and ◯ (turquoise). In a solo game you are ✕.'],
+        ['🎯', 'Three of your marks (or top pieces) in a row, across, down or diagonally, win.'],
+        ['🪆', 'Nesting dolls: a piece goes on an empty cell or over a smaller one. It is a draw when the player to move has no move, or after 60 moves.'],
+        ['🧩', 'Board in a board: a full small board without a line is drawn. When all boards are finished without three in a row, the player with more won boards wins.'],
+        ['⏱️', 'In a room every move has a 15-second clock. When it runs out, the turn is skipped. Solo has no clock.'],
+        ['🤖', 'A bot fills an empty seat and takes over for a player who leaves.'],
+      ],
+      scoringTitle: 'Leaderboard',
+      scoringIntro: 'Points for a win, by opponent:',
+      scoring: [
+        ['Easy bot', '5'],
+        ['Medium bot', '10'],
+        ['Hard bot or player', '15'],
+        ['Board in a board', '× 2'],
+        ['Draw', 'half (Classic 0)'],
+      ],
+      scoringNotes: [
+        ['📈', 'The list is a sum of points in a period: day, week, all time and season.'],
+        ['⚖️', 'Solo games against the bot (the server recomputes every bot move) and online duels count.'],
+        ['🤝', 'A Classic draw gives no points, because perfect play always ends in a draw.'],
+      ],
+      obstaclesTitle: 'Puzzles and rules in the campaign',
+      obstaclesNote: 'The Chalk School campaign has 70 levels in seven chapters. Stars come from winning and winning in few moves (in Nesting dolls also covers, in Board in a board won boards).',
+      obstacles: [
+        ['🧩', 'Blackboard puzzle', 'The board starts with marks already on it: win within the given number of moves against the best reply.'],
+        ['🧽', 'The Sponge', 'Each player keeps at most three marks. When you draw a fourth, your oldest one (blinking) is wiped.'],
+        ['🪆', 'Big nesting dolls', 'Three pieces of each size instead of two: a longer game with more moving around.'],
+        ['🛡️', 'Don’t lose', 'Nobody beats the hard bot in Classic: the goal is to hold out without a loss.'],
+        ['🎓', 'The Principal goes first', 'Boss: a smart opponent starts the game, so you defend from the first move.'],
+        ['👑', 'Sponge boss', 'The last level of a chapter: the Sponge wipes in the deciding game too.'],
+      ],
+      medalsTitle: 'Medals',
+      medalsNote: 'Wins count in solo games against the bot and online. Show your favorite medal next to your name.',
+      medals: [
+        ['❌', 'First ✕', 'Win for the first time.'],
+        ['⭕', 'Top of the Class', '25 wins.'],
+        ['🧩', 'Board in a board', 'Beat the hard bot or a player in Board in a board.'],
+        ['🎓', 'Professor', '100 wins.'],
+      ],
+      waysList: [
+        ['🤖', 'Solo against a bot', 'Three modes and three levels. Solo has no move clock.'],
+        ['🌍', 'Online duel', 'Invite a friend with the room code and pick a mode. A bot can fill the empty seat.'],
+        ['📶', 'LAN and hotspot', 'A room on your phone, the other player joins over the same Wi-Fi, a hotspot or a QR code.'],
+        ['🎓', 'How to play', 'A first game against the easy bot with tips for the chosen mode.'],
       ],
     },
     kockice: {

@@ -18,6 +18,7 @@
   --color-hexa: #f2b632;
   --color-ludo: #f27aa3;
   --color-five: #1fa59a;
+  --color-tictac: #ff9d3b;
   --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -333,6 +334,27 @@ body {
 .fv-thread path { animation: fv-thread 6s ease-out infinite; }
 .fv-win { opacity: 0; animation: fv-win 6s ease-in-out infinite; }
 .fv-pop { opacity: 0; transform-box: fill-box; transform-origin: center; animation: fv-pop 6s ease-out infinite; }
+
+/* Iks-oks (src/components/tictac.tsx): zadnji ✕ se iscrta kredom, žuta kreda prevuče niz ukoso, iskoči +10,
+   spužva obriše ploču i sve kreće ispočetka (6 s). Bez animacije je slika gotove partije. */
+@keyframes tt-draw {
+  0%, 14% { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
+  15% { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 1; }
+  30%, 84% { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 1; }
+  92%, 100% { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes tt-line {
+  0%, 33% { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
+  34% { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 1; }
+  46%, 84% { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 1; }
+  92%, 100% { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes tt-pop { 0%, 44% { opacity: 0; transform: translateY(6px) scale(0.8); } 50%, 72% { opacity: 1; transform: none; } 82%, 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes tt-sponge { 0%, 82% { transform: none; } 86% { transform: translate(-14px, -6px) rotate(-8deg); } 90% { transform: translate(-4px, -8px) rotate(6deg); } 94% { transform: translate(-12px, -4px); } 100% { transform: none; } }
+.tt-draw path { animation: tt-draw 6s ease-out infinite; }
+.tt-line path { animation: tt-line 6s ease-out infinite; }
+.tt-pop { opacity: 0; transform-box: fill-box; transform-origin: center; animation: tt-pop 6s ease-out infinite; }
+.tt-sponge { transform-box: fill-box; transform-origin: center; animation: tt-sponge 6s ease-in-out infinite; }
 
 /* kontakt forma: odabrana tema, greška, poslana poruka */
 @keyframes chip-pop { 0% { transform: scale(1); } 40% { transform: scale(1.45) rotate(-12deg); } 100% { transform: scale(1); } }

@@ -161,8 +161,8 @@ export default async function FivePage({ params }: PageProps<'/[lang]/five'>) {
           <Link href={`/${lang}/hexa/`} className="inline-flex items-center gap-2 rounded-xl border border-hexa/40 px-5 py-3 font-bold text-hexa transition hover:gap-3 hover:bg-hexa/10">
             {all.hexa.title} →
           </Link>
-          <Link href={`/${lang}/blockfit/`} className="inline-flex items-center gap-2 rounded-xl border border-blockfit/40 px-5 py-3 font-bold text-blockfit transition hover:gap-3 hover:bg-blockfit/10">
-            {all.blockfit.title} →
+          <Link href={`/${lang}/tictac/`} className="inline-flex items-center gap-2 rounded-xl border border-tictac/40 px-5 py-3 font-bold text-tictac transition hover:gap-3 hover:bg-tictac/10">
+            {all.tictac.title} →
           </Link>
         </div>
       </section>

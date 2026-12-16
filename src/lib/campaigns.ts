@@ -4,7 +4,7 @@ import type { Lang } from './site';
  * Kampanje na stranicama igara (PLAN A8): vodič, priča i poglavlja. Brojevi su trenutni sadržaj
  * (`pnpm gen:campaign` u backendu); admin dodaje nivoe u dashboardu, pa piše "i stalno ih je više".
  */
-export type CampaignGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'blockfit' | 'hexa' | 'ludo' | 'five' | 'kockice' | 'spinyamb';
+export type CampaignGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'blockfit' | 'hexa' | 'ludo' | 'five' | 'tictac' | 'kockice' | 'spinyamb';
 
 interface CampaignText {
   guide: string;
@@ -104,6 +104,14 @@ export const campaigns: Record<Lang, Record<CampaignGame, CampaignText>> = {
       chapters: ['Klupa u parku', 'Kamenjar', 'Plaža', 'Troje za stolom', 'Zatečena partija', 'Velika tabla', 'Finale'],
       levels: 70,
     },
+    tictac: {
+      guide: 'Kreda',
+      guideId: 'kreda',
+      quote: 'Tri u nizu, i petica je tvoja!',
+      story: 'Kreda, najstariji komad krede u školi, vodi te od đačke klupe do školskog takmičenja. Na putu su zadaci sa ploče (pobijedi u tri poteza), Spužva koja briše najstariji znak, Babuške koje pokrivaju jedna drugu i Tabla u tabli gdje svaki potez šalje protivnika na drugu malu tablu. Na kraju poglavlja te čeka boss: Spužva ili Direktor koji igra prvi.',
+      chapters: ['Klupa', 'Za pločom', 'Babuške', 'Velike babuške', 'Tabla u tabli', 'Školsko takmičenje', 'Finale'],
+      levels: 70,
+    },
     kockice: {
       guide: 'Kocko',
       guideId: 'kocko',
@@ -192,6 +200,14 @@ export const campaigns: Record<Lang, Record<CampaignGame, CampaignText>> = {
       quote: 'Five in a row, and the trophy is yours!',
       story: 'Pebble, the roundest stone in the park, runs the Pebble Tournament. From the park bench across the rocky yard and the beach to the tables for three and four, you play against ever smarter bots, and from the second chapter on the last game of each chapter is a boss who plays twice every fourth move. The final and the trophy wait at the end.',
       chapters: ['The Park Bench', 'The Rocky Yard', 'The Beach', 'Three at the Table', 'A Game Already Going', 'The Big Board', 'The Final'],
+      levels: 70,
+    },
+    tictac: {
+      guide: 'Chalky',
+      guideId: 'kreda',
+      quote: 'Three in a row, and the top grade is yours!',
+      story: 'Chalky, the oldest piece of chalk in the school, takes you from your desk to the school contest. On the way there are blackboard puzzles (win in three moves), the Sponge that wipes the oldest mark, Nesting dolls that cover each other, and Board in a board, where every move sends your opponent to another small board. A boss waits at the end of each chapter: the Sponge or the Principal, who plays first.',
+      chapters: ['The Desk', 'At the Blackboard', 'Nesting Dolls', 'Big Nesting Dolls', 'Board in a Board', 'The School Contest', 'The Final'],
       levels: 70,
     },
     kockice: {

@@ -7,6 +7,7 @@ import { BlockFitBoard } from '@/components/blockfit';
 import { HexaBoard } from '@/components/hexa';
 import { LudoBoard } from '@/components/ludo';
 import { FiveBoard } from '@/components/five';
+import { TictacBoard } from '@/components/tictac';
 import { BrandMark } from '@/components/brand-mark';
 import { Mascot } from '@/components/mascot';
 import { Reels } from '@/components/reels';
@@ -49,6 +50,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
     },
     ludo: { title: d.ludoTitle, text: d.ludoText, points: d.ludoPoints, art: <LudoBoard compact className="h-32 w-auto" /> },
     five: { title: d.fiveTitle, text: d.fiveText, points: d.fivePoints, art: <FiveBoard compact className="h-32 w-auto" /> },
+    tictac: { title: d.tictacTitle, text: d.tictacText, points: d.tictacPoints, art: <TictacBoard compact className="h-32 w-auto" /> },
   };
 
   return (
@@ -95,7 +97,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 
       </section>
 
-      {/* igre: tri u redu, šira sekcija (jedanaest igara: 3 × 3 i dvije u zadnjem redu) */}
+      {/* igre: tri u redu, šira sekcija (dvanaest igara: 4 reda po 3) */}
       <section id="igre" className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6">
         <h2 className="reveal mb-5 text-2xl font-bold">{d.games}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
