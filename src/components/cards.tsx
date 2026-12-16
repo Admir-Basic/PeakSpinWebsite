@@ -19,19 +19,19 @@ export interface CardSpec {
 export function PlayingCard({ card, faceDown, dim, glow, className = '', style }: { card?: CardSpec; faceDown?: boolean; dim?: boolean; glow?: boolean; className?: string; style?: CSSProperties }) {
   if (faceDown || !card)
     return (
-      <div className={`rounded-[0.18em] border border-white/30 bg-[repeating-linear-gradient(45deg,#2b4a8c_0_0.18em,#22396a_0.18em_0.36em)] shadow-md ${className}`} style={style} aria-hidden />
+      <div className={`rounded-[0.18em] border border-paper/30 bg-[repeating-linear-gradient(45deg,#2b4a8c_0_0.18em,#22396a_0.18em_0.36em)] shadow-md ${className}`} style={style} aria-hidden />
     );
   const red = card.suit === 1 || card.suit === 2;
   return (
     <div
-      className={`flex flex-col rounded-[0.18em] border border-black/15 bg-white px-[0.12em] py-[0.06em] font-bold leading-none shadow-md ${red ? 'text-[#d12b2b]' : 'text-[#1b1f2a]'} ${glow ? 'glow-pulse' : ''} ${className}`}
+      className={`flex flex-col rounded-[0.18em] border border-ink/15 bg-paper px-[0.12em] py-[0.06em] font-bold leading-none shadow-md ${red ? 'text-[#d12b2b]' : 'text-[#1b1f2a]'} ${glow ? 'glow-pulse' : ''} ${className}`}
       style={style}
       aria-hidden
     >
       <span className="text-[0.9em]">{RANKS[card.rank - 1]}</span>
       <span className="text-[0.75em]">{SUITS[card.suit]}</span>
       <span className="mt-auto self-end text-[1.35em]">{SUITS[card.suit]}</span>
-      {dim && <span className="absolute inset-0 rounded-[0.18em] bg-black/35" />}
+      {dim && <span className="absolute inset-0 rounded-[0.18em] bg-ink/35" />}
     </div>
   );
 }

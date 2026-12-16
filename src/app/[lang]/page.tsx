@@ -69,15 +69,15 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             {/* znak bez kvadrata ikonice stoji mirno (dijelovi mu se miču sami), a zlatni sjaj se vrti iza njega */}
             <div className="relative">
               <div className="halo absolute inset-4 rounded-full bg-[conic-gradient(from_0deg,#ffcc3300,#ffcc3355,#7fe0a833,#c3a2ee44,#ffcc3300)] blur-2xl" aria-hidden />
-              <BrandMark className="relative w-56 drop-shadow-[0_18px_30px_#000a] sm:w-72" />
+              <BrandMark className="mark-shadow relative w-56 drop-shadow-[0_18px_30px_#000a] sm:w-72" />
             </div>
             {/* Vrhko šeta ispred znaka (odvojeno od njega): ode lijevo, skakuće, vrati se, pa skoči od radosti */}
             <div className="vrhko-stroll absolute right-2 bottom-0 sm:-right-4">
               {/* oblačić ide sa Vrhkom (ne skakuće i ne vrti se sa njim), a dok šeta ispod znaka sakrije se */}
               <div className="vrhko-say absolute -top-14 right-0 z-10">
-                <div className="pop-in relative w-max max-w-40 rounded-2xl bg-white px-3 py-2 text-sm font-bold text-[#1d2340] shadow-lg" style={{ animationDelay: '0.8s' }}>
+                <div className="pop-in relative w-max max-w-40 rounded-2xl bg-paper px-3 py-2 text-sm font-bold text-[#1d2340] shadow-lg shadow-ink/25 ring-1 ring-[#1d2340]/10" style={{ animationDelay: '0.8s' }}>
                   {d.mascotHello}
-                  <span className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-white" aria-hidden />
+                  <span className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-paper" aria-hidden />
                 </div>
               </div>
               <div className="vrhko-hop">

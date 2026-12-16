@@ -57,7 +57,7 @@ export function MahjongTile({ face, glow, dim, className = '', style }: { face: 
       <div className="absolute top-0 left-0 grid place-items-center rounded-[0.1em] border border-[#e2d6b8] bg-[#fbf5e6]" style={{ width: '0.9em', height: `${1 / RATIO - 0.1}em` }}>
         <Symbol face={face} />
       </div>
-      {dim && <span className="absolute inset-0 rounded-[0.12em] bg-black/30" />}
+      {dim && <span className="absolute inset-0 rounded-[0.12em] bg-ink/30" />}
     </div>
   );
 }

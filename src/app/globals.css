@@ -2,6 +2,9 @@
 
 /* Boje kao u aplikaciji (tamnoplava pozadina, zlatna, zelena za Peaks, ljubičasta za Spin Yamb). */
 @theme {
+  /* prava bijela i crna: ne okreću se u svijetloj temi (karte, oblačić, sjene na crtežima) */
+  --color-paper: #ffffff;
+  --color-ink: #000000;
   --color-night: #0a0f1e;
   --color-navy: #14213d;
   --color-navy-2: #22396a;
@@ -204,6 +207,7 @@ html.light .keep-dark .accent-text { color: var(--accent); }
   color: transparent;
   animation: shimmer 5s linear infinite;
 }
+html.light .mark-shadow { filter: drop-shadow(0 16px 26px #13203d33); }
 html.light .shimmer { background-image: linear-gradient(100deg, #d99a00 0%, #f5c84a 25%, #b06e00 50%, #f5c84a 75%, #d99a00 100%); }
 .glow-pulse { animation: glow 1.6s ease-in-out infinite; }
 .pop { animation: pop 1.6s ease-out both; }
