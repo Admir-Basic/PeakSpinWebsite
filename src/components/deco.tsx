@@ -3,11 +3,12 @@ import { Cell as BfCell } from './blockfit';
 import { Cell as BlCell } from './blocks';
 import { PlayingCard } from './cards';
 import { Die } from './dice';
+import { HexCell, hexXY } from './hexa';
 import { PawnIcon } from './ludo';
 import { MahjongTile } from './mahjong';
 
 /** Igra čija stranica je otvorena; ukrasi u pozadini su iz te igre (bez igre: mješavina). */
-export type DecoGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb' | 'blocks' | 'blockfit' | 'ludo';
+export type DecoGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'kockice' | 'spinyamb' | 'blocks' | 'blockfit' | 'hexa' | 'ludo';
 
 type Item =
   | { kind: 'card'; rank: number; suit: number }
@@ -16,7 +17,8 @@ type Item =
   | { kind: 'die'; value: number }
   | { kind: 'pawn'; color: number }
   | { kind: 'blocks'; k: string; cells: [number, number][] }
-  | { kind: 'blockfit'; k: string; cells: [number, number][] };
+  | { kind: 'blockfit'; k: string; cells: [number, number][] }
+  | { kind: 'hexa'; k: string; cells: [number, number][] };
 
 /** Mjesta, veličine i kretanje su ista za sve igre; mijenja se samo šta lebdi. */
 const SPOTS = [
@@ -67,6 +69,16 @@ const SETS: Record<DecoGame | 'mix', Item[]> = {
     { kind: 'blockfit', k: '5', cells: L },
     { kind: 'blockfit', k: '7', cells: CORNER },
   ],
+  // Saće: mali komadi od šestouglova u bojama meda (aksijalne koordinate q, r)
+  hexa: [
+    { kind: 'hexa', k: 'h', cells: [[0, 0]] },
+    { kind: 'hexa', k: '6', cells: [[0, 0], [1, 0], [0, 1]] },
+    { kind: 'hexa', k: '2', cells: [[0, 0], [1, 0]] },
+    { kind: 'hexa', k: 'h', cells: [[0, 0], [1, 0], [-1, 1], [0, 1]] },
+    { kind: 'hexa', k: '6', cells: [[0, 0]] },
+    { kind: 'hexa', k: '2', cells: [[0, 0], [0, 1], [0, 2]] },
+    { kind: 'hexa', k: 'h', cells: [[0, 0], [1, -1], [1, 0]] },
+  ],
   // Ne ljuti se: figure u četiri boje i kocke
   ludo: [
     { kind: 'pawn', color: 0 },
@@ -78,6 +90,24 @@ const SETS: Record<DecoGame | 'mix', Item[]> = {
     { kind: 'pawn', color: 0 },
   ],
 };
+
+/** Komad od šestouglova (SVG, šiljak gore), veličina ćelije kao kod komada od kocki. */
+function HexPiece({ it, size }: { it: Extract<Item, { kind: 'hexa' }>; size: number }) {
+  const pts = it.cells.map(([q, r]) => hexXY(q, r));
+  const hw = 5 * Math.sqrt(3) + 1;
+  const x0 = Math.min(...pts.map(([x]) => x)) - hw;
+  const y0 = Math.min(...pts.map(([, y]) => y)) - 11;
+  const w = Math.max(...pts.map(([x]) => x)) + hw - x0;
+  const h = Math.max(...pts.map(([, y]) => y)) + 11 - y0;
+  const cell = size * 0.42;
+  return (
+    <svg viewBox={`${x0} ${y0} ${w} ${h}`} style={{ width: `${(w / 10) * cell}rem`, height: `${(h / 10) * cell}rem` }}>
+      {pts.map(([x, y], i) => (
+        <HexCell key={i} cx={x} cy={y} k={it.k} />
+      ))}
+    </svg>
+  );
+}
 
 /** Komad od kocki (SVG), visina reda = `size` rem. */
 function Piece({ it, size }: { it: Extract<Item, { kind: 'blocks' | 'blockfit' }>; size: number }) {
@@ -107,6 +137,8 @@ function render(it: Item, size: number): ReactNode {
       return <Die value={it.value} size={`${size * 0.9}rem`} />;
     case 'pawn':
       return <PawnIcon color={it.color} size={size * 1.1} />;
+    case 'hexa':
+      return <HexPiece it={it} size={size} />;
     default:
       return <Piece it={it} size={size} />;
   }

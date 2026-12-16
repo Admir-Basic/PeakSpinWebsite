@@ -154,6 +154,23 @@ const ART: Record<string, React.ReactNode> = {
       <Face x={50} y={62} gap={13} eye={5.5} mouthY={12} cheeks="#e8826a" />
     </g>
   ),
+  // Zuja (en Buzzy), vodič kampanje Med za košnicu (Saće): okrugla žuta pčela sa prugama, krilcima i pipcima
+  zuja: (
+    <g>
+      <ellipse cx={27} cy={34} rx={17} ry={12} fill="#e6f6ff" stroke="#9cc9e6" strokeWidth={2} opacity={0.92} transform="rotate(-28 27 34)" />
+      <ellipse cx={73} cy={34} rx={17} ry={12} fill="#e6f6ff" stroke="#9cc9e6" strokeWidth={2} opacity={0.92} transform="rotate(28 73 34)" />
+      <path d="M41 30 Q36 16 28 10 M59 30 Q64 16 72 10" stroke={INK} strokeWidth={2.6} strokeLinecap="round" fill="none" />
+      <circle cx={28} cy={10} r={4} fill={INK} />
+      <circle cx={72} cy={10} r={4} fill={INK} />
+      <path d="M45 89 L50 98 L55 89 Z" fill={INK} />
+      <circle cx={51} cy={61} r={32} fill="#c98a0c" />
+      <circle cx={50} cy={58} r={32} fill="#f7c51e" />
+      <path d="M25 72 Q50 81 75 72" stroke={INK} strokeWidth={6} strokeLinecap="round" fill="none" />
+      <path d="M35 84 Q50 89 65 84" stroke={INK} strokeWidth={5.5} strokeLinecap="round" fill="none" />
+      <ellipse cx={36} cy={38} rx={10} ry={5} fill="#fff" opacity={0.4} transform="rotate(-32 36 38)" />
+      <Face x={50} y={52} gap={13} eye={5.5} mouthY={11} cheeks="#f2836b" />
+    </g>
+  ),
 };
 
 /** Nacrtan vodič (SVG). */

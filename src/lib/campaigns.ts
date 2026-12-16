@@ -4,7 +4,7 @@ import type { Lang } from './site';
  * Kampanje na stranicama igara (PLAN A8): vodič, priča i poglavlja. Brojevi su trenutni sadržaj
  * (`pnpm gen:campaign` u backendu); admin dodaje nivoe u dashboardu, pa piše "i stalno ih je više".
  */
-export type CampaignGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'kockice' | 'spinyamb';
+export type CampaignGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'blockfit' | 'hexa' | 'ludo' | 'kockice' | 'spinyamb';
 
 interface CampaignText {
   guide: string;
@@ -80,6 +80,14 @@ export const campaigns: Record<Lang, Record<CampaignGame, CampaignText>> = {
       chapters: ['Radionica', 'Kamenolom', 'Ledara', 'Zlatna žila', 'Ključareva radionica', 'Barutana', 'Majstorski ispit'],
       levels: 70,
     },
+    hexa: {
+      guide: 'Zuja',
+      guideId: 'zuja',
+      quote: 'Bzzz! Svaki red je kap meda.',
+      story: 'Zuja, pčela iz košnice na kraju livade, mora složiti saće i skupiti med za košnicu prije zime. Put vodi preko livade, košnice, cvjetnog vrta, mraza, kamenjara i osinjaka do matice, a svako poglavlje donosi novu prepreku u saću.',
+      chapters: ['Livada', 'Košnica', 'Cvjetni vrt', 'Mraz', 'Kamenjar', 'Osinjak', 'Matica'],
+      levels: 70,
+    },
     ludo: {
       guide: 'Kremen',
       guideId: 'kremen',
@@ -152,6 +160,14 @@ export const campaigns: Record<Lang, Record<CampaignGame, CampaignText>> = {
       quote: 'Every piece has its place.',
       story: 'Timber, the master carpenter, teaches you the craft in the workshop. The road to the master’s exam leads through the quarry, the icehouse, the golden vein, the locksmith’s shop and the powder room, and every chapter brings a new obstacle to the board.',
       chapters: ['The Workshop', 'The Quarry', 'The Icehouse', 'The Golden Vein', 'The Locksmith’s Shop', 'The Powder Room', 'The Master’s Exam'],
+      levels: 70,
+    },
+    hexa: {
+      guide: 'Buzzy',
+      guideId: 'zuja',
+      quote: 'Bzzz! Every line is a drop of honey.',
+      story: 'Buzzy, a bee from the hive at the edge of the meadow, has to build the honeycomb and gather honey for the hive before winter. The road leads across the meadow, the hive, the flower garden, the frost, the rocky field and the wasp nest all the way to the queen bee, and every chapter brings a new obstacle to the comb.',
+      chapters: ['The Meadow', 'The Hive', 'The Flower Garden', 'The Frost', 'The Rocky Field', 'The Wasp Nest', 'The Queen Bee'],
       levels: 70,
     },
     ludo: {

@@ -1,7 +1,7 @@
 import type { Lang } from './site';
 
 /**
- * Tekstovi stranica igara (/peaks/, /mahjong/, /freecell/, /spider/, /blocks/, /blockfit/, /ludo/, /kockice/, /spin-yamb/). Brojevi su trenutna default pravila igre
+ * Tekstovi stranica igara (/peaks/, /mahjong/, /freecell/, /spider/, /blocks/, /blockfit/, /hexa/, /ludo/, /kockice/, /spin-yamb/). Brojevi su trenutna default pravila igre
  * (admin ih može promijeniti u dashboardu), zato piše "trenutno".
  */
 export const games = {
@@ -300,6 +300,57 @@ export const games = {
         ['🏁', 'Utrka', '2–6 igrača, isti komadi za sve, 3 minute. Online, na istom Wi-Fi-ju ili preko hotspota.'],
         ['⚔️', 'Dvoboj', 'Dvije i više linija odjednom šalju protivnicima kamene kocke na prazna polja. Ko ostane bez mjesta, čeka kraj sa svojim bodovima.'],
         ['☀️', 'Izazov dana', 'Isti komadi za sve igrače, jedan pokušaj dnevno.'],
+      ],
+    },
+    hexa: {
+      title: 'Saće',
+      tagline: 'Slaži šestouglove u saće, puni redove u tri smjera.',
+      intro:
+        'Tabla je saće od 61 šestougla, a dole u ladici čekaju tri komada od 1 do 4 šestougla. Prevuci komad prstom u saće: pun red nestane i donese bodove, a redovi idu u tri smjera, vodoravno i ukoso na obje strane. Komadi se ne okreću. Kad postaviš sva tri, stižu nova tri, a bar jedan uvijek staje ako ikako može. Vođena lekcija "Kako se igra" sa Vrhkom te provede kroz prve poteze.',
+      steps: [
+        ['1', 'Prevuci', 'Uhvati komad iz ladice i prevuci ga u saće. Komadi imaju od 1 do 4 šestougla i ne okreću se.'],
+        ['2', 'Popuni red', 'Pun red nestane. Redovi idu u tri smjera: vodoravno i ukoso na obje strane (\\ i /).'],
+        ['3', 'Više odjednom', 'Dva ili tri reda jednim komadom donose veliki bonus, a čišćenje u više poteza zaredom gradi niz.'],
+        ['4', 'Nova tri', 'Kad postaviš sva tri komada, stižu nova tri. Kad nijedan komad iz ladice ne staje, partija je gotova.'],
+      ],
+      scoringTitle: 'Bodovanje',
+      scoring: [
+        ['Svaki postavljen šestougao', '1'],
+        ['Svako polje očišćenog reda', '2'],
+        ['Pun red od 9 polja', '18'],
+        ['Dva reda odjednom', '+40'],
+        ['Tri reda odjednom', '+120'],
+        ['Prazno saće', '+300'],
+      ],
+      scoringNotes: [
+        'Više redova odjednom: bonus 20 × (redovi − 1) × redovi. Polje gdje se redovi sijeku broji se jednom.',
+        'Niz: od drugog čišćenja zaredom dobiješ još 10 × niz. Komad bez čišćenja prekida niz.',
+        'Prazno saće vrijedi samo kad potez očisti i nešto što je već bilo na tabli. Kraj: nijedan komad iz ladice ne staje.',
+      ],
+      obstaclesTitle: 'Prepreke u kampanji',
+      obstaclesNote: 'Na nivoima kampanje tabla ne počinje prazna, a broj komada je ograničen. Cilj nivoa je zadani broj redova, bodovi, sav med, pokriti cvijeće ili ukloniti prepreke.',
+      obstacles: [
+        ['🍯', 'Med', 'Zlatna kap u ćeliji. Očisti njen red i med je tvoj: +40.'],
+        ['🌸', 'Cvijet', 'Raste na praznom polju. Spusti komad preko njega: +30.'],
+        ['❄️', 'Led', 'Prvo čišćenje ga napukne, drugo ga ukloni.'],
+        ['🪨', 'Kamen', 'Puni red kao obično polje i nestaje zajedno sa redom.'],
+        ['⬛', 'Rupe', 'Rupe u saću: tu se komad ne spušta, a redovi idu preko njih.'],
+        ['🐝', 'Osa (boss)', 'Zadnji nivo poglavlja: svaka četiri komada osa spusti kamen na prazno polje.'],
+      ],
+      boostersTitle: 'Boosteri',
+      boosters: [
+        ['↶', 'Vrati', 'Vrati zadnji komad u ladicu.'],
+        ['🔨', 'Čekić', 'Razbij jedan šestougao u saću (led samo napukne).'],
+        ['🔄', 'Nova tri', 'Zamijeni komade u ladici novom trojkom.'],
+      ],
+      boostersNote: 'U brzoj igri i kampanji. U utrci, dvoboju, izazovu dana i turniru ih nema.',
+      waysList: [
+        ['⚡', 'Brza igra', 'Igra traje dok ima mjesta. Rezultat ide na rang listu Saća i u sezonu.'],
+        ['🧘', 'Zen', 'Bez kraja i rang liste: kad ništa ne staje, stignu nova tri komada.'],
+        ['🏁', 'Utrka', '2–6 igrača, isti komadi za sve, 3 minute. Online, na istom Wi-Fi-ju ili preko hotspota.'],
+        ['⚔️', 'Dvoboj', 'Dva i više redova odjednom šalju protivnicima kamenje u saće.'],
+        ['☀️', 'Izazov dana', 'Isti komadi za sve igrače, jedan pokušaj dnevno.'],
+        ['🏆', 'Turniri', 'Svi igraju iste komade, a server provjeri svaku partiju.'],
       ],
     },
     ludo: {
@@ -694,6 +745,57 @@ export const games = {
         ['🏁', 'Race', '2–6 players, the same pieces for everyone, 3 minutes. Online, on the same Wi-Fi or over a hotspot.'],
         ['⚔️', 'Versus', 'Two or more lines at once send stone blocks to your opponents’ empty cells. Whoever runs out of room waits for the end with their points.'],
         ['☀️', 'Daily challenge', 'The same pieces for every player, one try a day.'],
+      ],
+    },
+    hexa: {
+      title: 'Honeycomb',
+      tagline: 'Fit hexagons into the comb, fill lines in three directions.',
+      intro:
+        'The board is a honeycomb of 61 hexagons, and three pieces of 1 to 4 hexagons wait in the tray below. Drag a piece into the comb with your finger: a full line disappears and scores, and lines run in three directions, across and diagonally both ways. Pieces do not rotate. Once all three are placed, three new ones arrive, and at least one always fits if anything can. A guided "How to play" lesson with Peaky walks you through your first moves.',
+      steps: [
+        ['1', 'Drag', 'Pick up a piece from the tray and drag it into the comb. Pieces have 1 to 4 hexagons and do not rotate.'],
+        ['2', 'Fill a line', 'A full line disappears. Lines run in three directions: across and diagonally both ways (\\ and /).'],
+        ['3', 'Several at once', 'Two or three lines with one piece give a big bonus, and clears on several moves in a row build a streak.'],
+        ['4', 'New three', 'Once all three pieces are placed, three new ones arrive. When no piece in the tray fits, the game is over.'],
+      ],
+      scoringTitle: 'Scoring',
+      scoring: [
+        ['Every hexagon placed', '1'],
+        ['Every cell of a cleared line', '2'],
+        ['A full line of 9 cells', '18'],
+        ['Two lines at once', '+40'],
+        ['Three lines at once', '+120'],
+        ['Empty comb', '+300'],
+      ],
+      scoringNotes: [
+        'Several lines at once: a bonus of 20 × (lines − 1) × lines. A cell where lines cross counts once.',
+        'Streak: from the second clear in a row you get another 10 × streak. A piece without a clear ends the streak.',
+        'An empty comb counts only when the move also clears something that was already on the board. The end: no piece in the tray fits.',
+      ],
+      obstaclesTitle: 'Obstacles in the campaign',
+      obstaclesNote: 'On campaign levels the board does not start empty, and the number of pieces is limited. The level goal is a number of lines, a score, all the honey, covering the flowers or removing the obstacles.',
+      obstacles: [
+        ['🍯', 'Honey', 'A golden drop in a cell. Clear its line and the honey is yours: +40.'],
+        ['🌸', 'Flower', 'Grows on an empty cell. Drop a piece over it: +30.'],
+        ['❄️', 'Ice', 'The first clear cracks it, the second removes it.'],
+        ['🪨', 'Stone', 'Fills a line like a normal cell and goes away with the line.'],
+        ['⬛', 'Holes', 'Holes in the comb: no piece can go there, and lines run across them.'],
+        ['🐝', 'Wasp (boss)', 'The last level of a chapter: every four pieces, the wasp drops a stone on an empty cell.'],
+      ],
+      boostersTitle: 'Boosters',
+      boosters: [
+        ['↶', 'Undo', 'Put the last piece back in the tray.'],
+        ['🔨', 'Hammer', 'Break one hexagon in the comb (ice only cracks).'],
+        ['🔄', 'New three', 'Swap the pieces in the tray for a new three.'],
+      ],
+      boostersNote: 'In quick play and the campaign. Races, versus, the daily challenge and tournaments have none.',
+      waysList: [
+        ['⚡', 'Quick play', 'Play while pieces fit. Your score goes to the Honeycomb leaderboard and the season.'],
+        ['🧘', 'Zen', 'No end, no leaderboard: when nothing fits, three new pieces arrive.'],
+        ['🏁', 'Race', '2–6 players, the same pieces for everyone, 3 minutes. Online, on the same Wi-Fi or over a hotspot.'],
+        ['⚔️', 'Versus', 'Two or more lines at once send stones into your opponents’ combs.'],
+        ['☀️', 'Daily challenge', 'The same pieces for every player, one try a day.'],
+        ['🏆', 'Tournaments', 'Everyone plays the same pieces, and the server checks every game.'],
       ],
     },
     ludo: {

@@ -5,7 +5,7 @@ import type { Lang } from './site';
  * Sve igre jednim redom (meni "Igre" u zaglavlju i kartice na početnoj stranici).
  * `accent` = boja igre iz globals.css (svijetla, za tekst na tamnoj podlozi), `kind` = vrsta igre (mali natpis iznad imena).
  */
-export type GameKey = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'blockfit' | 'kockice' | 'spin' | 'ludo';
+export type GameKey = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'blockfit' | 'hexa' | 'kockice' | 'spin' | 'ludo';
 
 interface GameMeta {
   key: GameKey;
@@ -22,6 +22,7 @@ export const GAME_LIST: readonly GameMeta[] = [
   { key: 'spider', slug: 'spider', icon: '🕷️', accent: '#6fd3a4', kind: { bs: 'Karte', en: 'Cards' } },
   { key: 'blocks', slug: 'blocks', icon: '🧱', accent: '#8fa9f5', kind: { bs: 'Blokovi', en: 'Blocks' } },
   { key: 'blockfit', slug: 'blockfit', icon: '🧩', accent: '#f39a6b', kind: { bs: 'Blokovi', en: 'Blocks' } },
+  { key: 'hexa', slug: 'hexa', icon: '🍯', accent: '#f2b632', kind: { bs: 'Slagalica', en: 'Puzzle' } },
   { key: 'kockice', slug: 'kockice', icon: '🎲', accent: '#f0a85a', kind: { bs: 'Kocke', en: 'Dice' } },
   { key: 'spin', slug: 'spin-yamb', icon: '🪁', accent: '#c3a2ee', kind: { bs: 'Rolne', en: 'Reels' } },
   { key: 'ludo', slug: 'ludo', icon: '♟️', accent: '#f27aa3', kind: { bs: 'Društvena igra', en: 'Board game' } },

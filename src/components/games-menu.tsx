@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { MenuGame } from '@/lib/game-list';
 
 /**
- * Dugme "Igre" u zaglavlju sa padajućim izborom svih igara (mreža 3 × 3 ispod zaglavlja, preko cijele širine).
+ * Dugme "Igre" u zaglavlju sa padajućim izborom svih igara (mreža sa tri kolone ispod zaglavlja, preko cijele širine).
  * Otvara se klikom (na računaru i kad miš pređe preko dugmeta), zatvara klikom van, tipkom Esc i promjenom stranice.
  */
 export function GamesMenu({ label, all, allHref, items }: { label: string; all: string; allHref: string; items: MenuGame[] }) {

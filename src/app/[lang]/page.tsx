@@ -4,6 +4,7 @@ import { GameCard } from '@/components/game-card';
 import { DiceFan, FreeCellFan, MahjongFan, PeaksFan, SpiderFan } from '@/components/autoplay';
 import { BlocksBoard } from '@/components/blocks';
 import { BlockFitBoard } from '@/components/blockfit';
+import { HexaBoard } from '@/components/hexa';
 import { LudoBoard } from '@/components/ludo';
 import { BrandMark } from '@/components/brand-mark';
 import { Mascot } from '@/components/mascot';
@@ -33,6 +34,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
     spider: { title: d.spiderTitle, text: d.spiderText, points: d.spiderPoints, art: fan(<SpiderFan />) },
     blocks: { title: d.blocksTitle, text: d.blocksText, points: d.blocksPoints, art: <BlocksBoard compact className="h-28 w-auto" /> },
     blockfit: { title: d.blockfitTitle, text: d.blockfitText, points: d.blockfitPoints, art: <BlockFitBoard compact className="h-28 w-auto" /> },
+    hexa: { title: d.hexaTitle, text: d.hexaText, points: d.hexaPoints, art: <HexaBoard compact className="h-32 w-auto" /> },
     kockice: { title: d.kockiceTitle, text: d.kockiceText, points: d.kockicePoints, art: fan(<DiceFan />) },
     spin: {
       title: d.spinTitle,
@@ -91,7 +93,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 
       </section>
 
-      {/* igre: tri u redu, šira sekcija (devet igara = 3 × 3) */}
+      {/* igre: tri u redu, šira sekcija (deset igara: 3 × 3 i jedna u zadnjem redu) */}
       <section id="igre" className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6">
         <h2 className="reveal mb-5 text-2xl font-bold">{d.games}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
