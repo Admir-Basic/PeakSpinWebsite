@@ -485,7 +485,7 @@ export const games = {
       modesTitle: 'Tri načina',
       modes: [
         { id: 'classic', name: 'Klasik', text: 'Tabla 3 × 3, ✕ igra prvi. Prvi sa tri u nizu pobjeđuje, puna tabla bez niza je neriješeno.', tips: ['Sredina je najjače polje', 'Ugao je bolji od ivice', 'Težak bot igra savršeno: protiv njega je neriješeno uspjeh'] },
-        { id: 'nesting', name: 'Babuške', text: 'Svako ima po dvije figure tri veličine. Veća smije prekriti manju (i tuđu), a svoju gornju figuru smiješ premjestiti na drugo polje.', tips: ['Velika figura se ne može prekriti', 'Podignuta figura otkrije ono ispod', 'Ako otkriješ protivnikov niz, on pobjeđuje'] },
+        { id: 'nesting', name: 'Babuške', text: 'Svako ima po dvije figure tri veličine. Veća smije prekriti manju (i tuđu), a svoju gornju figuru smiješ premjestiti na drugo polje.', tips: ['Velika figura se ne može prekriti', 'Podignuta figura otkrije ono ispod', 'Ako otkriješ protivnikov niz, on pobjeđuje (osim ako i ti složiš niz)'] },
         { id: 'ultimate', name: 'Tabla u tabli', text: 'Devet malih tabli u velikoj. Polje koje izabereš u maloj tabli šalje protivnika na malu tablu na istom mjestu.', tips: ['Tri u nizu osvajaju malu tablu', 'Tri osvojene male table u nizu pobjeđuju', 'Poslan na završenu tablu, igraš bilo gdje'] },
       ],
       rulesTitle: 'Pravila',
@@ -1053,7 +1053,7 @@ export const games = {
       modesTitle: 'Three modes',
       modes: [
         { id: 'classic', name: 'Classic', text: 'A 3 × 3 board, ✕ goes first. The first with three in a row wins, a full board without a line is a draw.', tips: ['The center is the strongest cell', 'A corner beats an edge', 'The hard bot plays perfectly: a draw against it is a success'] },
-        { id: 'nesting', name: 'Nesting dolls', text: 'Each player has two pieces in each of three sizes. A bigger one may cover a smaller one (even the opponent’s), and you may move your own top piece to another cell.', tips: ['A big piece cannot be covered', 'Lifting a piece shows what is underneath', 'Uncover your opponent’s line and they win'] },
+        { id: 'nesting', name: 'Nesting dolls', text: 'Each player has two pieces in each of three sizes. A bigger one may cover a smaller one (even the opponent’s), and you may move your own top piece to another cell.', tips: ['A big piece cannot be covered', 'Lifting a piece shows what is underneath', 'Uncover your opponent’s line and they win (unless you make a line too)'] },
         { id: 'ultimate', name: 'Board in a board', text: 'Nine small boards inside a big one. The cell you pick in a small board sends your opponent to the small board in the same spot.', tips: ['Three in a row wins a small board', 'Three won small boards in a row win the game', 'Sent to a finished board, play anywhere'] },
       ],
       rulesTitle: 'Rules',
