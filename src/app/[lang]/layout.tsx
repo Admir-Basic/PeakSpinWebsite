@@ -5,6 +5,7 @@ import { NavLink } from '@/components/nav-link';
 import { notFound } from 'next/navigation';
 import { LangSwitch } from '@/components/lang-switch';
 import { RevealObserver } from '@/components/reveal';
+import { UpdateBanner } from '@/components/update-banner';
 import { VisitBeacon } from '@/components/visit';
 import { dict } from '@/lib/dict';
 import { menuGames } from '@/lib/game-list';
@@ -61,6 +62,7 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
         </div>
         <main className="flex-1">{children}</main>
         <VisitBeacon apiUrl={site.apiUrl} />
+        <UpdateBanner lang={lang} />
         <footer className="mt-16 border-t border-white/10">
           <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-8 text-sm text-white/60 sm:flex-row sm:items-center sm:px-6">
             <span>

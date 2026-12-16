@@ -368,9 +368,10 @@ export const games = {
       rules: [
         ['👥', '2–4 igrača, svaki sa četiri figure svoje boje: zelena, ljubičasta, žuta i plava.'],
         ['🎲', 'Dok nemaš nijednu figuru na stazi, imaš tri bacanja da dobiješ šesticu.'],
-        ['6️⃣', 'Šestica izvodi figuru na tvoj start i daje još jedno bacanje, najviše tri puta zaredom.'],
+        ['6️⃣', 'Šestica može izvesti figuru na tvoj start i daje još jedno bacanje, najviše tri puta zaredom. Kad možeš ići sa više figura, biraš sam.'],
         ['💥', 'Figura koja stane na tuđu vraća je u njenu kolibu. Jesti nije obavezno, a na svoju figuru ne možeš stati.'],
         ['🏠', 'U kućicu se ulazi tačnim brojem i figure u njoj se ne preskaču. Kad nemaš poteza, igra sljedeći.'],
+        ['💣', 'Zamke: na stazi su bomba i krevet (sa 3–4 igrača po dvije). Bomba vrati figuru u kolibu, a na krevetu figura prespava tvoj sljedeći potez. Zamka zatim nikne na drugom mjestu, a štit čuva od obje.'],
         ['⏱️', 'U sobi sa drugim igračima svaki potez ima sat od 15 sekundi, pa niko ne čeka predugo.'],
       ],
       funTitle: 'Zabava: "?" polja i pojačanja',
@@ -936,9 +937,10 @@ export const games = {
       rules: [
         ['👥', '2–4 players, each with four pawns of their own color: green, purple, yellow and blue.'],
         ['🎲', 'While you have no pawn on the track, you get three rolls to get a six.'],
-        ['6️⃣', 'A six brings a pawn onto your start and gives another roll, at most three in a row.'],
+        ['6️⃣', 'A six can bring a pawn onto your start and gives another roll, at most three in a row. When more than one pawn can move, you choose.'],
         ['💥', 'A pawn that lands on a rival sends it back to its hut. Capturing is optional, and you cannot land on your own pawn.'],
         ['🏠', 'You enter the home lane with an exact roll and cannot jump pawns inside it. With no move, the next player goes.'],
+        ['💣', 'Traps: the track has a bomb and a bed (two of each with 3–4 players). The bomb sends a pawn back to its hut, and on the bed a pawn sleeps through your next turn. The trap then pops up elsewhere, and a shield protects from both.'],
         ['⏱️', 'In a room with other players every turn has a 15-second clock, so nobody waits too long.'],
       ],
       funTitle: 'Fun: "?" fields and power-ups',

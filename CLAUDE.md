@@ -50,3 +50,9 @@ pnpm lint
 ## Pravila
 - Bez riječi "slot" i "casino". Coinsi se mogu kupiti (paketi u storu, od 2026-11-29), ali se nikad ne mijenjaju nazad za novac (tako piše na stranici i u uslovima).
 - Ne koristiti zvanične Google Play / App Store bedževe bez njihovih smjernica (sada su obična dugmad sa tekstom).
+
+## Nova verzija (2026-12-16)
+- `pnpm build` prvo pokrene `scripts/build-id.mjs`: nova oznaka u `public/version.json` (u `.gitignore`), a `next.config.ts` (funkcija po fazi) je ugradi kao `NEXT_PUBLIC_BUILD_ID`; u `next dev` je `dev` i provjere nema.
+- `src/lib/update-watch.ts` (ista kopija u ../website i ../dashboard) provjerava `/version.json` svake minute i kad se prozor vrati u fokus. Nova oznaka: kad se ništa ne radi (nijedno polje promijenjeno od ulaska u njega, nema fokusa u polju, otvorenog prozora `[role=dialog]` ni `[data-update-busy]`, a 8 s bez dodira / tipke / skrola) stranica se osvježi sama i vrati skrol; inače `UpdateBanner` (`src/components/update-banner.tsx`) pokaže plutajuću traku dole sa Osvježi. Klik na link ovog sajta i promjena puta (router) tada idu punim učitavanjem. Ista oznaka se iznova učitava najviše jednom (`update-watch:tried` u sessionStorage), da keš ne napravi petlju.
+- Proba bez deploya: `pnpm build`, pokrenuti build, pa u `public/version.json` (web: `out/version.json`) upisati drugu oznaku.
+- Lokalna proba builda: launch `website-out` (python http.server na `out/`, port 3201).

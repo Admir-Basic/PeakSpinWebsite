@@ -395,3 +395,8 @@ body {
     linear-gradient(180deg, #ffffff08, #ffffff00);
 }
 .group:hover .game-card { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* traka "nova verzija" (update-banner.tsx): izroni odozdo */
+@keyframes update-pop { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
+.update-pop { animation: update-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@media (prefers-reduced-motion: reduce) { .update-pop { animation: none; } }
