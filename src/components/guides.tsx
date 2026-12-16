@@ -134,6 +134,26 @@ const ART: Record<string, React.ReactNode> = {
       <Face x={49} y={56} gap={13} eye={5.5} mouthY={11} cheeks="#e8826a" />
     </g>
   ),
+  // Kremen (en Flint), vodič Planinske staze (Ne ljuti se): kremen sa crvenom vunenom kapom, konopcem i štapom
+  kremen: (
+    <g transform="rotate(2 50 60)">
+      <path d="M88 30 L80 96" stroke="#7a4f1d" strokeWidth={4} strokeLinecap="round" />
+      <path d="M86 26 L90 20 L91 30 Z" fill="#c9ccd6" />
+      <rect x={84} y={36} width={7} height={8} rx={2} fill="#d23a30" />
+      <path d="M18 52 C16 38 28 28 46 27 C66 26 84 34 84 52 L85 74 C85 88 72 94 50 94 C28 94 16 88 16 74 Z" fill="#4b4f5e" transform="translate(2 3)" />
+      <path d="M18 52 C16 38 28 28 46 27 C66 26 84 34 84 52 L85 74 C85 88 72 94 50 94 C28 94 16 88 16 74 Z" fill="#8f93a3" />
+      <path d="M24 46 C30 36 44 32 58 32" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.25} fill="none" />
+      <path d="M26 44 L34 38 L38 46 Z M66 40 L74 46 L66 50 Z M70 76 L78 72 L76 82 Z" fill="#6d7180" />
+      <path d="M20 60 C34 70 56 80 82 88" stroke="#e08a2e" strokeWidth={4.5} strokeLinecap="round" fill="none" />
+      <path d="M22 66 C36 76 56 85 80 93" stroke="#c86f1c" strokeWidth={4.5} strokeLinecap="round" fill="none" />
+      <path d="M22 40 C22 18 38 8 52 8 C66 8 80 18 80 40 Z" fill="#d23a30" />
+      <path d="M30 22 C40 14 62 14 72 22" stroke="#fff" strokeWidth={4} opacity={0.85} fill="none" />
+      <rect x={18} y={36} width={66} height={10} rx={5} fill="#a82a22" />
+      <path d="M24 37 L24 45 M34 37 L34 45 M44 37 L44 45 M54 37 L54 45 M64 37 L64 45 M74 37 L74 45" stroke="#d9574d" strokeWidth={1.6} />
+      <circle cx={52} cy={7} r={7} fill="#fff" />
+      <Face x={50} y={62} gap={13} eye={5.5} mouthY={12} cheeks="#e8826a" />
+    </g>
+  ),
 };
 
 /** Nacrtan vodič (SVG). */

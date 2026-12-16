@@ -4,7 +4,7 @@ import type { Lang } from './site';
  * Kampanje na stranicama igara (PLAN A8): vodič, priča i poglavlja. Brojevi su trenutni sadržaj
  * (`pnpm gen:campaign` u backendu); admin dodaje nivoe u dashboardu, pa piše "i stalno ih je više".
  */
-export type CampaignGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'blockfit' | 'kockice' | 'spinyamb';
+export type CampaignGame = 'peaks' | 'mahjong' | 'freecell' | 'spider' | 'blocks' | 'blockfit' | 'ludo' | 'kockice' | 'spinyamb';
 
 interface CampaignText {
   guide: string;
@@ -80,6 +80,14 @@ export const campaigns: Record<Lang, Record<CampaignGame, CampaignText>> = {
       chapters: ['Radionica', 'Kamenolom', 'Ledara', 'Zlatna žila', 'Ključareva radionica', 'Barutana', 'Majstorski ispit'],
       levels: 70,
     },
+    ludo: {
+      guide: 'Kremen',
+      guideId: 'kremen',
+      quote: 'Polako i sigurno, vrh nas čeka!',
+      story: 'Kremen, stari planinski vodič, vodi te stazom od kampa do vrha nad oblacima. Na putu su odroni, ledene padine, kameni most koji izdrži samo nekoliko prelazaka, žičara, vjetrovita sedla i magla, a na kraju poglavlja lavina. Na vrh se staje tačnim bacanjem.',
+      chapters: ['Brdo iznad sela', 'Šumski greben', 'Ledena padina', 'Kameni most', 'Žičara', 'Vjetrovita sedla', 'Vrh nad oblacima'],
+      levels: 70,
+    },
     kockice: {
       guide: 'Kocko',
       guideId: 'kocko',
@@ -144,6 +152,14 @@ export const campaigns: Record<Lang, Record<CampaignGame, CampaignText>> = {
       quote: 'Every piece has its place.',
       story: 'Timber, the master carpenter, teaches you the craft in the workshop. The road to the master’s exam leads through the quarry, the icehouse, the golden vein, the locksmith’s shop and the powder room, and every chapter brings a new obstacle to the board.',
       chapters: ['The Workshop', 'The Quarry', 'The Icehouse', 'The Golden Vein', 'The Locksmith’s Shop', 'The Powder Room', 'The Master’s Exam'],
+      levels: 70,
+    },
+    ludo: {
+      guide: 'Flint',
+      guideId: 'kremen',
+      quote: 'Slow and steady, the summit is waiting!',
+      story: 'Flint, an old mountain guide, leads you up a trail from the camp to the summit above the clouds. On the way there are rockfalls, icy slopes, a stone bridge that holds only a few crossings, a cable car, windy saddles and fog, and an avalanche at the end of each chapter. You reach the summit with an exact roll.',
+      chapters: ['Hill Above the Village', 'Forest Ridge', 'Icy Slope', 'Stone Bridge', 'Cable Car', 'Windy Saddles', 'Summit Above the Clouds'],
       levels: 70,
     },
     kockice: {

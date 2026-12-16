@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
+import { CampaignSection } from '@/components/campaign-section';
 import { FloatingDeco } from '@/components/deco';
 import { LudoBoard } from '@/components/ludo';
 import { StoreButtons } from '@/components/store-buttons';
@@ -119,6 +120,8 @@ export default async function LudoPage({ params }: PageProps<'/[lang]/ludo'>) {
           </ul>
         </div>
       </section>
+
+      <CampaignSection game="ludo" lang={lang} accent="#f27aa3" />
 
       <section className="mx-auto mt-16 max-w-5xl px-4 sm:px-6">
         <h2 className="reveal text-2xl font-bold">{g.medalsTitle}</h2>
