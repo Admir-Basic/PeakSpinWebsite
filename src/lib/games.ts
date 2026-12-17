@@ -20,7 +20,7 @@ export const games = {
           id: 'tripeaks',
           name: 'TriPeaks',
           text: 'Tri vrha od 28 karata. Slobodna karta ide na odlagalište ako je za jedan veća ili manja (As se veže i sa 2 i sa K). Kad skineš kartu, otkriva se ona ispod.',
-          tips: ['Pokrivene karte su licem dolje: svaki potez je malo iznenađenje', 'Niz od 5 karata otvara drugo odlagalište', 'Ključ otključava karte sa lokotom'],
+          tips: ['Pokrivene karte su licem dolje: svaki potez je malo iznenađenje', 'Niz od 3 karte otvara drugo odlagalište', 'Ključ otključava karte sa lokotom'],
         },
         {
           id: 'golf',
@@ -595,7 +595,7 @@ export const games = {
           id: 'tripeaks',
           name: 'TriPeaks',
           text: 'Three peaks of 28 cards. A free card goes to the pile if it is one higher or lower (Ace connects to both 2 and King). Removing a card reveals the one below.',
-          tips: ['Covered cards are face down: every move is a small surprise', 'A streak of 5 cards opens a second pile', 'A key opens padlocked cards'],
+          tips: ['Covered cards are face down: every move is a small surprise', 'A streak of 3 cards opens a second pile', 'A key opens padlocked cards'],
         },
         {
           id: 'golf',
